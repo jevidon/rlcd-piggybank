@@ -1,0 +1,9 @@
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+dependencies.lock
+.DS_Store
+
+# build and flash logs (they hold local paths and the board's address)
+*.log

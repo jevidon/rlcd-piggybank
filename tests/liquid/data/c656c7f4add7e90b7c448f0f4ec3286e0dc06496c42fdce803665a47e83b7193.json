@@ -1,0 +1,100 @@
+{
+ "fee": 459,
+ "locktime": 0,
+ "sigops": 2,
+ "size": 9883,
+ "status": {
+  "block_hash": "4dab98bc2bf981f749015e86bbbda0facbe56c503a1b9da00d5a50d1d783498b",
+  "block_height": 4155560,
+  "block_time": 1795303150,
+  "confirmed": true
+ },
+ "txid": "c656c7f4add7e90b7c448f0f4ec3286e0dc06496c42fdce803665a47e83b7193",
+ "version": 2,
+ "vin": [
+  {
+   "is_coinbase": false,
+   "is_pegin": false,
+   "issuance": {
+    "asset_blinding_nonce": "f2110c682813359e88ff00ed8a3d8658dce2222a4125b35bb0eb2870802a5d36",
+    "asset_entropy": "5c277ec3b62a42b103a395cc6602583ccd4cad09df3277d8bf42e92bb9f8f293",
+    "asset_id": "12def0b1541dba10fb169f718ac2e730ce32844034fe945f99d5f34bd6dac470",
+    "assetamount": 6822,
+    "is_reissuance": true,
+    "tokenamount": 0
+   },
+   "prevout": {
+    "assetcommitment": "0a20bc9cd4d73cde4241278a434d46253fcd9fa61f0df182da1dcbdbd6db26fbd0",
+    "scriptpubkey": "0014799e6c3484ff6da9fc5e9349364d937bcca1d192",
+    "scriptpubkey_address": "ex1q0x0xcdyylak6nlz7jdynvnvn00x2r5vjuamnye",
+    "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 799e6c3484ff6da9fc5e9349364d937bcca1d192",
+    "scriptpubkey_type": "v0_p2wpkh",
+    "valuecommitment": "095f5d6020d53d349edd1dd70bd5feb83719a1c1240dae4796370c80a75e46041d"
+   },
+   "scriptsig": "",
+   "scriptsig_asm": "",
+   "sequence": 4294967295,
+   "txid": "ddab2f9fb5f1a88b4bf598f60e4a5d5270880194c62337c5ab7d01b7c6342df9",
+   "vout": 1,
+   "witness": [
+    "304402205337ffca66113a0ed9fdece3a8900cf95fe6e49afa3160d23ae8cdc1f713bfe4022079f0e590417d74e2f7f01cf6b2660bd14ff58af0a7031726fe456058a3840b8601",
+    "02f14337060cd329f7f5e9d246074d8b9122e5cf0aa99738bd0e650ed84e30ade8"
+   ]
+  },
+  {
+   "is_coinbase": false,
+   "is_pegin": false,
+   "prevout": {
+    "assetcommitment": "0ae243a9084a5c1d499fc444b526f4c4f2af6f0b68fd2553f587ccbdedb11f574a",
+    "scriptpubkey": "0014332462932f42d327f38f0364830995953c795f07",
+    "scriptpubkey_address": "ex1qxvjx9ye0gtfj0uu0qdjgxzv4j578jhc8n3ewu8",
+    "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 332462932f42d327f38f0364830995953c795f07",
+    "scriptpubkey_type": "v0_p2wpkh",
+    "valuecommitment": "08e6cb787710ee470a5846cfa805acb927c65668d9c52e45f8ff5a2c30e91e9076"
+   },
+   "scriptsig": "",
+   "scriptsig_asm": "",
+   "sequence": 4294967295,
+   "txid": "ddab2f9fb5f1a88b4bf598f60e4a5d5270880194c62337c5ab7d01b7c6342df9",
+   "vout": 2,
+   "witness": [
+    "3044022027a06e36cc2481f83f009695196ab60514c32b6d58ec414514c8528674d3365c0220221613f0e90db4cb28b1a59ebede234d18e10ce982c3ad65495ec8ba35019b1001",
+    "024694af4489fb95ea01bcb12ea87b754c6dde9591555b93405bc44e5f505f0664"
+   ]
+  }
+ ],
+ "vout": [
+  {
+   "assetcommitment": "0a9fadad3aca9743bf7d6d1cfe1f0f70135e1ef48f55f21f82972b7ecf2adafa11",
+   "scriptpubkey": "00140879e0e0203093f48a1136b0edd4e527642cd4f3",
+   "scriptpubkey_address": "ex1qppu7pcpqxzflfzs3x6cwm489yajze48nlmgslv",
+   "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 0879e0e0203093f48a1136b0edd4e527642cd4f3",
+   "scriptpubkey_type": "v0_p2wpkh",
+   "valuecommitment": "08bafbc424b7310a1fe20f958e24b761dc2c7be517f2b3a5feeabbd6038aa08914"
+  },
+  {
+   "assetcommitment": "0baa3b6c6c0bc6485bb7dd3975343fb9899f380ccfcfb2f086a1ea245dd2072b6b",
+   "scriptpubkey": "00146bb98292200357252f68d5c128820661c08876ed",
+   "scriptpubkey_address": "ex1qdwuc9y3qqdtj2tmg6hqj3qsxv8qgsahd3cx2nz",
+   "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 6bb98292200357252f68d5c128820661c08876ed",
+   "scriptpubkey_type": "v0_p2wpkh",
+   "valuecommitment": "0837567415050d4714e0d63e88f06731de074f9c946c03a5be96e91f4b530b778e"
+  },
+  {
+   "assetcommitment": "0ad8c37125d154bfc7d5d25d2dce3cfefdeddc58f5c4c62645a031545cadaf0a22",
+   "scriptpubkey": "00148b8e79b733ca33d8336b14a742e7fc26cf8efe90",
+   "scriptpubkey_address": "ex1q3w88ndenegeasvmtzjn59eluym8cal5s62augy",
+   "scriptpubkey_asm": "OP_0 OP_PUSHBYTES_20 8b8e79b733ca33d8336b14a742e7fc26cf8efe90",
+   "scriptpubkey_type": "v0_p2wpkh",
+   "valuecommitment": "08f99562c8cb54b3163900e8b9bc9d1a299d41c35d2d8bcdd6464a827bcd0311a9"
+  },
+  {
+   "asset": "6f0279e9ed041c3d710a9f57d0c02928416460c4b722ae3457a11eec381c526d",
+   "scriptpubkey": "",
+   "scriptpubkey_asm": "",
+   "scriptpubkey_type": "fee",
+   "value": 459
+  }
+ ],
+ "weight": 11614
+}

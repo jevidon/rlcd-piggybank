@@ -1,0 +1,1609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piggybank</title>
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(/fonts/bc-bold.ttf) format("truetype")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(/fonts/bc-semi.ttf) format("truetype")}
+:root{
+  --bg:#E3E6DF;--surface:#F6F7F2;--inset:#ECEEE7;--ink:#1A1F1B;--ink-2:#556056;--line:#C9CEC4;
+  --accent:#F7931A;--on-accent:#1C1304;--accent-ink:#8F4D00;
+  --good:#2C7A4B;--warn:#8A5A00;--bad:#B0352A;--good-bg:#DCEBDD;--warn-bg:#F3E6C4;--bad-bg:#F4DAD5;
+  --bezel:#24282A;
+  --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --font-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#101310;--surface:#1A1E1A;--inset:#232823;--ink:#E7EBE3;--ink-2:#9AA39A;--line:#353C35;
+  --accent-ink:#F9AC52;--good:#66C28B;--warn:#E2AE45;--bad:#EE8477;--good-bg:#1D3326;--warn-bg:#3A2F12;--bad-bg:#3F1F1B;
+  --bezel:#07090A;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;padding:20px 16px 56px}
+.page{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1,h3{font-family:var(--font-display);margin:0;line-height:1.1}
+p{margin:0}
+code,.mono{font-family:var(--font-mono);font-size:.87em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.banner{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:10px 14px;font-weight:600;overflow-wrap:anywhere}
+.dash{border:2px solid var(--line);border-radius:14px;background:var(--surface);padding:18px 20px 22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (max-width:520px){.dash{padding:14px 14px 18px}}
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dash-head h1{font-size:30px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;overflow-wrap:anywhere}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.good{color:var(--good);background:var(--good-bg)}
+.pill.warn{color:var(--warn);background:var(--warn-bg)}
+.pill.bad{color:var(--bad);background:var(--bad-bg)}
+.tabs-scroll{overflow-x:auto;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:2px;min-width:max-content}
+.tabs button{font:inherit;font-family:var(--font-display);font-size:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:none;border:0;border-bottom:3px solid transparent;color:var(--ink-2);padding:6px 12px 7px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs button.dirty::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-left:6px;vertical-align:.2em}
+.save-row{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}
+.save-row .btn.primary{flex:1 1 14rem;width:auto}
+.panel{display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel h3{font-size:20px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding-top:10px;border-top:1px solid var(--line)}
+.panel h3:first-child{border-top:0;padding-top:0}
+.panel h3 small{font-family:var(--font-body);font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink-2);margin-left:6px}
+.field{display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:4px 16px;align-items:start}
+.field>label,.field>.lbl{font-weight:600;padding-top:6px}
+@media (max-width:640px){.field{grid-template-columns:minmax(0,1fr)}.field>label,.field>.lbl{padding-top:0}}
+.control{display:flex;flex-direction:column;gap:6px;min-width:0}
+.inline{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.inline>input[type="text"]{flex:1;min-width:8rem}
+input[type="text"],input[type="password"],input[type="number"],select,textarea{font:inherit;color:var(--ink);background:var(--inset);border:1px solid var(--line);border-radius:6px;padding:6px 9px;width:100%;min-width:0}
+input[type="number"]{width:7rem}
+select{width:auto;max-width:100%}
+textarea{font-family:var(--font-mono);font-size:13px;line-height:1.45;resize:vertical;overflow-wrap:anywhere}
+.hint{font-size:13px;color:var(--ink-2);max-width:62ch}
+.check{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--accent)}
+.out{font-family:var(--font-mono);font-size:13px;background:var(--inset);border:1px dashed var(--line);border-radius:6px;padding:6px 9px;overflow-wrap:anywhere}
+.btn{font:inherit;font-weight:600;color:var(--ink);background:var(--inset);border:1px solid var(--line);border-radius:6px;padding:6px 14px;cursor:pointer}
+.btn:hover{border-color:var(--ink-2)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);padding:10px 14px;width:100%;font-size:16px}
+.btn.danger{color:var(--bad)}
+.btn.small{padding:3px 10px;font-size:13px;font-weight:500}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.result{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:var(--inset);min-width:0}
+.result.ok{border-color:var(--good)}
+.result.err{border-color:var(--bad)}
+.msg{font-size:14px;display:flex;gap:8px;align-items:flex-start;overflow-wrap:anywhere}
+.msg b{flex:none;font-family:var(--font-display);font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:1px 7px;border-radius:3px;margin-top:1px}
+.msg.e b{color:var(--bad);background:var(--bad-bg)}
+.msg.w b{color:var(--warn);background:var(--warn-bg)}
+.msg.g b{color:var(--good);background:var(--good-bg)}
+dl.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:0;font-size:14px}
+dl.facts dt{color:var(--ink-2)}
+dl.facts dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ov-top{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.thumb{margin:0;display:flex;flex-direction:column;gap:6px;flex:none;max-width:100%}
+.thumb img{display:block;width:230px;max-width:100%;height:auto;image-rendering:pixelated;border:7px solid var(--bezel);border-radius:7px;background:#B7BEAD;aspect-ratio:4/3}
+.thumb figcaption{font-size:13px;color:var(--ink-2)}
+.ov-top dl,.ov-top .grow{flex:1;min-width:220px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:5px 11px;border:1px solid var(--line);border-radius:6px;font-size:14px;font-weight:500;background:var(--surface)}
+.seg input:checked+span{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+ol.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:step}
+@media (max-width:760px){ol.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ol.steps li{counter-increment:step;border-top:2px solid var(--ink);padding-top:8px;font-size:14px;min-width:0;overflow-wrap:anywhere}
+ol.steps li::before{content:counter(step);font-family:var(--font-display);font-weight:700;font-size:22px;display:block;line-height:1}
+ol.steps strong{display:block;margin:2px 0}
+ol.steps span{color:var(--ink-2)}
+.scroll-x{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-family:var(--font-display);font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);text-align:left}
+th,td{padding:6px 12px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
+td.num,th.num{text-align:right}
+td.wrap{white-space:normal;min-width:14rem}
+.muted{color:var(--ink-2)}
+details{border:1px solid var(--line);border-radius:8px;background:var(--inset);min-width:0}
+details summary{cursor:pointer;padding:8px 12px;font-weight:600}
+details pre{margin:0;padding:0 12px 12px;font-family:var(--font-mono);font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.srcs{display:flex;flex-direction:column;gap:8px}
+.src{border:1px solid var(--line);border-radius:8px;background:var(--inset);padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;min-width:0}
+.src.editing{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+.src-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.src-name{font-weight:600;overflow-wrap:anywhere}
+.src-name small{font-weight:500;font-size:13px;color:var(--ink-2);margin-left:6px}
+.src-bal{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.src-state{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.src-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.src-confirm{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+.src-empty{border:1px dashed var(--line);border-radius:8px;padding:12px;color:var(--ink-2)}
+@media (max-width:520px){.src{grid-template-columns:minmax(0,1fr)}.src-actions{justify-content:flex-start}}
+.editor{border:2px solid var(--accent);border-radius:10px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:16px;background:var(--surface);min-width:0}
+.editor h4{font-family:var(--font-display);font-size:19px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:9px 16px;border-radius:8px;font-weight:500;max-width:calc(100% - 32px);z-index:20;box-shadow:0 8px 24px -8px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="banner" id="banner" hidden></div>
+  <div class="dash">
+    <div class="dash-head">
+      <h1 id="dash-name">Piggybank</h1>
+      <span class="pill warn" id="dash-pill">Connecting</span>
+    </div>
+    <div class="tabs-scroll">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="overview" aria-selected="true">Overview</button>
+        <button type="button" role="tab" data-tab="wallet" aria-selected="false">Wallet</button>
+        <button type="button" role="tab" data-tab="mempool" aria-selected="false">Mempool</button>
+        <button type="button" role="tab" data-tab="display" aria-selected="false">Display</button>
+        <button type="button" role="tab" data-tab="device" aria-selected="false">Device</button>
+      </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="panel" id="p-overview">
+      <div class="ov-top">
+        <figure class="thumb"><img class="shot" alt="What the display shows now" width="400" height="300"><figcaption>On the display now</figcaption></figure>
+        <dl class="facts" id="ov-facts"><dt>Status</dt><dd class="muted">Waiting for the device…</dd></dl>
+      </div>
+      <div class="actions"><button class="btn" type="button" id="btn-refresh">Refresh now</button><span class="hint" id="next-refresh"></span></div>
+      <div id="ov-sources-box" hidden>
+        <h3>Wallets</h3>
+        <div class="scroll-x"><table><thead><tr><th>Name</th><th>What</th><th class="num">Sats</th><th>Status</th></tr></thead><tbody id="ov-sources"></tbody></table></div>
+      </div>
+      <h3>How the balance is worked out</h3>
+      <ol class="steps" id="steps"></ol>
+      <h3>Coins found <small id="coin-count"></small></h3>
+      <div class="scroll-x">
+        <table><thead><tr id="coins-head"><th>Path</th><th>Address</th><th class="num">Sats</th><th>Status</th></tr></thead><tbody id="coins"></tbody></table>
+      </div>
+    </div>
+
+    <!-- WALLET -->
+    <div class="panel" id="p-wallet" hidden>
+      <h3>Wallets <small id="src-count"></small></h3>
+      <p class="hint">The display adds these up. Each can be a Bitcoin wallet, a single Bitcoin address or a Liquid wallet. Public keys and addresses only: the device can see balances and can never spend.</p>
+      <div class="srcs" id="src-list"></div>
+      <div class="actions"><button class="btn" type="button" id="btn-add">Add a wallet or address</button><span class="hint" id="add-hint"></span></div>
+      <div class="editor" id="src-editor" hidden>
+        <h4 id="e-title">Add a wallet</h4>
+        <div id="e-gone"></div>
+        <div class="field"><label for="e-label">Name</label><div class="control">
+          <input type="text" id="e-label" maxlength="24" placeholder="Savings">
+          <p class="hint">Shown with its amount on the Details face. With only one wallet, also in the top corner of the display.</p></div></div>
+        <div class="field"><label for="e-text">Paste</label><div class="control">
+          <textarea id="e-text" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          <p class="hint">A watch-only descriptor or a bare xpub, ypub or zpub (in Sparrow: the wallet's Settings tab, under Export), one Bitcoin address, or a Liquid wallet's ct(...) descriptor. The device works out which it is.</p>
+          <div class="result" id="e-result"></div></div></div>
+        <div class="field" id="f-e-script" hidden><label for="e-script">Address type</label><div class="control">
+          <select id="e-script">
+            <option value="wpkh">Native SegWit (bc1q…)</option>
+            <option value="tr">Taproot (bc1p…)</option>
+            <option value="sh-wpkh">Nested SegWit (3…)</option>
+            <option value="pkh">Legacy (1…)</option>
+          </select>
+          <p class="hint">A bare xpub does not say which kind of address it makes. Pick the one your wallet uses.</p></div></div>
+        <div class="field" id="f-e-addrs" hidden><span class="lbl">Check the addresses</span><div class="control">
+          <dl class="facts" id="e-addrs"></dl>
+          <p class="hint" id="e-addrs-hint">These should match the first addresses in your own wallet. If they do not, the descriptor or address type is wrong.</p></div></div>
+        <div class="save-row"><span class="pill warn" id="unsaved-src" hidden>Unsaved changes</span><button class="btn" type="button" id="btn-e-cancel">Cancel</button><button class="btn primary" type="button" id="btn-e-save">Add this wallet</button></div>
+      </div>
+
+      <h3>Scanning</h3>
+      <div class="field"><label for="w-gap">Gap limit</label><div class="control">
+        <input type="number" id="w-gap" data-k="wallet.gap_limit" min="1" max="100" step="1">
+        <p class="hint">Stop looking after this many unused addresses in a row. 20 matches most wallets. A higher number finds coins on addresses you skipped, and each sync takes longer.</p></div></div>
+      <div class="field"><span class="lbl">Include</span><div class="control">
+        <label class="check"><input type="checkbox" id="w-change"><span>Change addresses (<code>/1/*</code>) for descriptors that list receive addresses only</span></label>
+        <label class="check"><input type="checkbox" id="w-unconf" data-k="wallet.include_unconfirmed"><span>Unconfirmed deposits still in the mempool</span></label>
+        <p class="hint" id="change-hint"></p></div></div>
+
+      <h3>Savings goal</h3>
+      <div class="field"><span class="lbl">Goal</span><div class="control">
+        <label class="check"><input type="checkbox" id="w-goal-on" data-k="wallet.goal_enabled"><span>Track progress toward a target</span></label></div></div>
+      <div class="field"><label for="w-goal">Target</label><div class="control">
+        <div class="inline"><input type="number" id="w-goal" data-k="wallet.goal_sats" min="1" step="1000" style="width:11rem"><span>sats</span><span class="muted" id="goal-btc"></span></div></div></div>
+      <div class="field"><label for="w-goal-label">Goal name</label><div class="control">
+        <input type="text" id="w-goal-label" data-k="wallet.goal_label" maxlength="20"></div></div>
+      <div class="save-row"><span class="pill warn" id="unsaved-wallet" hidden>Unsaved changes</span><button class="btn primary" type="button" data-save="wallet">Save scanning and goal</button></div>
+    </div>
+
+    <!-- MEMPOOL -->
+    <div class="panel" id="p-mempool" hidden>
+      <h3>Your mempool instance</h3>
+      <div class="field"><label for="m-url">Server address</label><div class="control">
+        <input type="text" id="m-url" data-k="mempool.url" spellcheck="false" autocapitalize="off" placeholder="http://umbrel.local:3006">
+        <p class="hint">The address you open mempool at in a browser on this network. A name ending in .local or an IP address both work.</p>
+        <div id="url-msg"></div></div></div>
+      <div class="field"><label for="m-net">Network</label><div class="control">
+        <select id="m-net" data-k="mempool.network">
+          <option value="auto">Match each wallet</option>
+          <option value="mainnet">Mainnet</option>
+          <option value="testnet4">Testnet4</option>
+          <option value="signet">Signet</option>
+        </select></div></div>
+      <div class="field"><span class="lbl">Requests go to</span><div class="control"><div class="out" id="api-base"></div></div></div>
+      <div class="field" id="f-tls" hidden><label for="m-tls">Certificate</label><div class="control">
+        <select id="m-tls" data-k="mempool.tls">
+          <option value="verify">Check against public certificate authorities</option>
+          <option value="ca">Check against my own CA certificate</option>
+          <option value="skip">Do not check (self-signed)</option>
+        </select>
+        <textarea id="m-ca" data-k="mempool.ca_pem" rows="4" spellcheck="false" placeholder="-----BEGIN CERTIFICATE-----" hidden></textarea>
+        <p class="hint">Home servers usually sign their own certificate, which the public list does not know. Paste your CA certificate, or turn the check off if the device and server share a trusted network.</p></div></div>
+      <div class="field"><label for="m-every">Refresh</label><div class="control">
+        <div class="inline"><span>Every</span><input type="number" id="m-every" min="1" max="999" step="1" style="width:5.5rem">
+          <select id="m-unit"><option value="min">minutes</option><option value="hour">hours</option></select></div>
+        <p class="hint" id="load-hint"></p></div></div>
+      <div class="field"><label for="m-fiat">Fiat value</label><div class="control">
+        <select id="m-fiat" data-k="mempool.fiat">
+          <option value="off">Off, sats only</option>
+          <option value="USD">US dollar</option><option value="EUR">Euro</option><option value="GBP">Pound sterling</option>
+          <option value="CAD">Canadian dollar</option><option value="CHF">Swiss franc</option><option value="AUD">Australian dollar</option><option value="NZD">New Zealand dollar</option><option value="JPY">Japanese yen</option>
+        </select>
+        <p class="hint">The device asks your mempool instance for the price. Your instance in turn gets it from public exchanges, which is the one lookup that leaves your network. Choose Off to avoid relying on it.</p>
+        <div id="fiat-msg"></div></div></div>
+      <div class="field" id="f-fx" hidden><label for="m-fx">Exchange-rate source</label><div class="control">
+        <input type="text" id="m-fx" data-k="mempool.fx_url" spellcheck="false" autocapitalize="off" placeholder="https://api.frankfurter.dev">
+        <p class="hint">A Frankfurter server. Run your own copy and enter its address here to keep this request on your network. Leave empty for the public one.</p></div></div>
+      <div class="actions"><button class="btn" type="button" id="btn-test">Test connection</button></div>
+      <div id="test-result"></div>
+
+      <h3>What your server needs</h3>
+      <p class="hint">Address lookups must be switched on. That means mempool is running with an Electrum server or Esplora behind it (<code>MEMPOOL_BACKEND</code> set to <code>electrum</code> or <code>esplora</code>). Umbrel, Start9 and RaspiBlitz installs are set up this way. With the backend set to <code>none</code> the address requests fail, and the test above reports it.</p>
+      <div class="scroll-x">
+        <table><thead><tr><th>The device asks</th><th>To learn</th></tr></thead><tbody>
+          <tr><td class="mono">GET /api/blocks/tip/height</td><td class="wrap">The latest block, shown in the footer</td></tr>
+          <tr><td class="mono">GET /api/address/{address}</td><td class="wrap">Whether an address has been used, and what it holds</td></tr>
+          <tr><td class="mono">GET /api/address/{address}/utxo</td><td class="wrap">The individual coins on a used address</td></tr>
+          <tr><td class="mono">GET /api/v1/prices</td><td class="wrap">The fiat price, if switched on</td></tr>
+          <tr><td class="mono">GET /api/v1/fees/recommended</td><td class="wrap">The fee rate on the Details face</td></tr>
+        </tbody></table>
+      </div>
+      <h3>Liquid node <small>For Liquid wallets</small></h3>
+      <p class="hint">Amounts on Liquid are hidden. The device asks your own Elements Core node which coins sit on your Liquid wallets' addresses, then reads each amount itself with the wallet's blinding key, which never leaves the device. Only L-BTC is counted; other Liquid assets are left out.</p>
+      <div class="field"><label for="l-url">Node address</label><div class="control">
+        <input type="text" id="l-url" data-k="liquid.url" spellcheck="false" autocapitalize="off" placeholder="http://192.0.2.10:7041">
+        <p class="hint">The node's RPC address on your network. Elements uses port 7041 for Liquid.</p>
+        <div id="l-url-msg"></div></div></div>
+      <div class="field"><label for="l-user">Username</label><div class="control">
+        <input type="text" id="l-user" data-k="liquid.rpc_user" maxlength="63" spellcheck="false" autocapitalize="off" autocomplete="off"></div></div>
+      <div class="field"><label for="l-pass">Password</label><div class="control">
+        <input type="password" id="l-pass" autocomplete="new-password">
+        <p class="hint">Kept on the device and never shown again.</p></div></div>
+      <div class="actions"><button class="btn" type="button" id="btn-ltest">Test Liquid node</button></div>
+      <div id="ltest-result"></div>
+      <details><summary>What the Liquid node needs</summary><pre>Elements Core with the whole chain, not pruned:
+  prune=0                 (txindex is not needed)
+RPC reachable from the device:
+  rpcbind=&lt;the node's address on your network&gt;
+  rpcallowip=&lt;your network, for example 192.0.2.0/24&gt;
+A user for the device, allowed only what it asks:
+  rpcauth=piggy:&lt;salt and hash from rpcauth.py&gt;
+  rpcwhitelist=piggy:getblockchaininfo,scantxoutset,getblockhash,getrawtransaction
+  (once any rpcwhitelist is set, whitelist your own user too, or add rpcwhitelistdefault=0)
+No wallet is needed on the node, and it never sees the blinding key.
+Leave rpcserialversion at its default.
+
+Each check walks the node's whole list of unspent coins (scantxoutset).
+The device does this at most every 5 minutes. Coins show once they are
+in a block: about a minute on Liquid.</pre></details>
+      <div class="save-row"><span class="pill warn" id="unsaved-mempool" hidden>Unsaved changes</span><button class="btn primary" type="button" data-save="mempool">Save</button></div>
+    </div>
+
+    <!-- DISPLAY -->
+    <div class="panel" id="p-display" hidden>
+      <div class="ov-top">
+        <figure class="thumb"><img class="shot" alt="Display preview" width="400" height="300"><figcaption>Live from the device</figcaption></figure>
+        <div class="control grow">
+          <span class="lbl" style="font-weight:600">Face</span>
+          <div class="seg" id="faces">
+            <label><input type="radio" name="face" id="face-balance" value="balance" data-k="display.face"><span>Balance</span></label>
+            <label><input type="radio" name="face" id="face-goal" value="goal" data-k="display.face"><span>Savings goal</span></label>
+            <label><input type="radio" name="face" id="face-deposit" value="deposit" data-k="display.face"><span>Deposit QR</span></label>
+            <label><input type="radio" name="face" id="face-stats" value="stats" data-k="display.face"><span>Details</span></label>
+            <label><input type="radio" name="face" id="face-price" value="price" data-k="display.face"><span>Price</span></label>
+          </div>
+          <p class="hint" id="face-hint"></p>
+          <p class="hint" id="face-nodata" hidden></p>
+          <p class="hint">Changes on this tab apply straight away.</p>
+        </div>
+      </div>
+      <h3>Layout</h3>
+      <div class="field"><label for="d-unit">Amounts in</label><div class="control">
+        <select id="d-unit" data-k="display.unit"><option value="sats">sats</option><option value="btc">BTC</option><option value="USD">USD</option><option value="NZD">NZD</option></select>
+        <p class="hint" id="unit-hint"></p></div></div>
+      <div class="field"><span class="lbl">Mounting</span><div class="control">
+        <label class="check"><input type="checkbox" id="d-flip" data-k="display.flip"><span>Turn upside down, for mounting with the USB port on the other side</span></label></div></div>
+      <div class="field"><span class="lbl">Show</span><div class="control">
+        <label class="check"><input type="checkbox" id="d-header" data-k="display.show_header"><span>Top bar: wallet name, Wi-Fi and battery</span></label>
+        <label class="check"><input type="checkbox" id="d-footer" data-k="display.show_footer"><span>Bottom bar: block height and time of last update</span></label>
+        <label class="check"><input type="checkbox" id="d-invert" data-k="display.invert"><span>Light on dark</span></label></div></div>
+      <h3>Price and battery</h3>
+      <div class="field"><label for="d-pshow">Price shows as</label><div class="control">
+        <select id="d-pshow" data-k="display.price_show">
+          <option value="off">Off</option>
+          <option value="price">Bitcoin price</option>
+          <option value="sats">Sats per dollar</option>
+          <option value="both">Both</option>
+        </select>
+        <p class="hint" id="pshow-hint"></p></div></div>
+      <div class="field"><label for="d-pin">Price in</label><div class="control">
+        <select id="d-pin" data-k="display.price_in">
+          <option value="usd">US dollar</option>
+          <option value="same">Same as amounts</option>
+        </select>
+        <p class="hint" id="pin-hint"></p></div></div>
+      <div class="field"><label for="d-pwhere">Show it in</label><div class="control">
+        <select id="d-pwhere" data-k="display.price_where">
+          <option value="footer">Bottom bar</option>
+          <option value="line">Line under the balance</option>
+          <option value="strip">Info strip</option>
+          <option value="header">Top bar</option>
+        </select>
+        <p class="hint" id="pwhere-hint"></p></div></div>
+      <div class="field"><label for="d-battery">Battery</label><div class="control">
+        <select id="d-battery" data-k="display.battery">
+          <option value="off">Off</option>
+          <option value="icon">Icon</option>
+          <option value="percent">Icon and percentage</option>
+        </select>
+        <p class="hint" id="battery-hint"></p></div></div>
+      <h3>Privacy and the button</h3>
+      <div class="field"><span class="lbl">Amounts</span><div class="control">
+        <label class="check"><input type="checkbox" id="d-privacy" data-k="display.privacy"><span>Hide amounts on the display</span></label>
+        <p class="hint">Handy when visitors are over. Goal progress stays visible as a percentage.</p></div></div>
+      <div class="field"><label for="d-key">KEY button</label><div class="control">
+        <select id="d-key" data-k="display.key_action">
+          <option value="face">Short press shows the next face</option>
+          <option value="privacy">Short press hides or shows amounts</option>
+          <option value="refresh">Short press refreshes the balance</option>
+        </select>
+        <p class="hint">Holding the button for two seconds always refreshes.</p></div></div>
+    </div>
+
+    <!-- DEVICE -->
+    <div class="panel" id="p-device" hidden>
+      <h3>Wi-Fi</h3>
+      <div class="field"><label for="v-ssid">Network</label><div class="control">
+        <div class="inline"><input type="text" id="v-ssid" data-k="device.wifi_ssid" maxlength="32" spellcheck="false" autocapitalize="off"><button class="btn" type="button" id="btn-scan">Scan</button></div>
+        <div class="seg" id="ssid-list" hidden></div>
+        <p class="hint" id="scan-msg" hidden></p></div></div>
+      <div class="field"><label for="v-wpass">Password</label><div class="control">
+        <input type="password" id="v-wpass" autocomplete="new-password">
+        <p class="hint">2.4 GHz networks only. If the device cannot join, it starts its own setup network again.</p></div></div>
+      <h3>Device</h3>
+      <div class="field"><label for="v-name">Device name</label><div class="control">
+        <input type="text" id="v-name" data-k="device.name" maxlength="24"></div></div>
+      <div class="field"><label for="v-host">Network name</label><div class="control">
+        <div class="inline"><span class="mono">http://</span><input type="text" id="v-host" data-k="device.hostname" maxlength="32" spellcheck="false" autocapitalize="off" style="max-width:12rem"><span class="mono">.local</span></div>
+        <p class="hint">Where this dashboard lives on your network.</p></div></div>
+      <div class="field"><label for="v-pass">Dashboard password</label><div class="control">
+        <div class="inline"><input type="password" id="v-pass" autocomplete="new-password"><button class="btn small" type="button" id="btn-rmpass" hidden>Remove password</button></div>
+        <p class="hint">Recommended. Anyone who can open this page can read your descriptors, and with them every address and payment in your wallets. Your browser asks for it with any user name.</p></div></div>
+      <h3>Time</h3>
+      <div class="field"><label for="v-tz">Time zone</label><div class="control">
+        <input type="text" id="v-tz" data-k="device.timezone" list="tz-list" spellcheck="false" autocapitalize="off"><datalist id="tz-list"></datalist>
+        <div id="tz-msg"></div></div></div>
+      <div class="field"><label for="v-clock">Clock</label><div class="control">
+        <select id="v-clock" data-k="device.clock"><option value="24">24 hour</option><option value="12">12 hour (AM/PM)</option></select></div></div>
+      <div class="field"><label for="v-ntp">Time server</label><div class="control">
+        <input type="text" id="v-ntp" data-k="device.ntp_server" spellcheck="false" autocapitalize="off">
+        <p class="hint">Enter your router's address to keep time requests on your own network.</p></div></div>
+      <h3>Power</h3>
+      <div class="field"><label for="v-power">Running on</label><div class="control">
+        <select id="v-power" data-k="device.power">
+          <option value="usb">USB power, always awake</option>
+          <option value="battery">Battery</option>
+        </select>
+        <p class="hint" id="power-hint"></p></div></div>
+      <div class="field"><span class="lbl">Sleep</span><div class="control">
+        <label class="check"><input type="checkbox" id="v-sleep" data-k="device.sleep"><span>Sleep between refreshes on battery</span></label>
+        <p class="hint" id="sleep-hint"></p></div></div>
+      <div class="field"><label for="v-batmin">Refresh on battery every</label><div class="control">
+        <select id="v-batmin" data-k="device.battery_minutes">
+          <option value="15">15 minutes</option>
+          <option value="30">30 minutes</option>
+          <option value="60">Hour</option>
+          <option value="120">2 hours</option>
+          <option value="240">4 hours</option>
+          <option value="720">12 hours</option>
+        </select>
+        <p class="hint" id="batmin-hint"></p></div></div>
+      <div class="field" id="f-awake" hidden><span class="lbl">Dashboard</span><div class="control">
+        <div class="inline"><span id="awake-text"></span><button class="btn small" type="button" id="btn-awake">Keep awake 30 more minutes</button></div></div></div>
+      <div class="field"><span class="lbl">Battery</span><div class="control">
+        <div id="bat-report"></div></div></div>
+      <div class="save-row"><span class="pill warn" id="unsaved-device" hidden>Unsaved changes</span><button class="btn primary" type="button" data-save="device">Save</button></div>
+      <h3>Maintenance</h3>
+      <div class="actions">
+        <button class="btn" type="button" id="btn-reboot">Restart</button>
+        <button class="btn" type="button" id="btn-fw">Update firmware</button>
+        <button class="btn" type="button" id="btn-export">Export settings</button>
+        <button class="btn danger" type="button" id="btn-reset">Factory reset</button>
+        <input type="file" id="fw-file" accept=".bin,application/octet-stream" hidden>
+      </div>
+      <div id="fw-msg"></div>
+      <div class="result err" id="reset-confirm" hidden>
+        <p>This erases the wallets, Wi-Fi details and every setting. The device restarts in setup mode.</p>
+        <div class="actions"><button class="btn danger" type="button" id="btn-reset-yes">Erase everything</button><button class="btn" type="button" id="btn-reset-no">Cancel</button></div>
+      </div>
+      <dl class="facts" id="about"></dl>
+      <details><summary>Recent log</summary><pre id="log"></pre></details>
+      <details><summary>Settings as stored on the device</summary><pre id="json"></pre></details>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function clamp(n, a, b){ n = Number(n); if (!isFinite(n)) n = a; return Math.max(a, Math.min(b, n)); }
+function fmt(n){ return Math.round(Number(n) || 0).toLocaleString('en-US'); }
+
+var saved = null;        // last config read from the device
+var st = null;           // last state read from the device
+var zones = null;        // IANA name -> POSIX TZ
+var online = false, booted = false, firstState = true, joinMsg = '';
+var lastPower = null;    // the power report of the last answer: tells "asleep" from "not responding"
+var lastSeen = 0;        // when the device last answered (epoch seconds)
+var scanPref = true;     // the user's own choice for "change addresses"
+var chk = null, chkKey = '', chkTimer = null;   // the device's own check of the text in the editor
+/* The wallet editor: null when closed. mode 'add' or 'edit'; id is the source being edited. Its fields are
+   compared with that source as last read from the device, so a field is unsaved only while it differs. */
+var ed = null;
+var det = null;           // what the editor's text was recognised as
+var removing = null;      // id of the source whose Remove is waiting for a yes
+var dirty = {};          // 'section.key' -> true while a field holds an edit the device has not saved
+var seenGen = null;      // config_gen of the settings last read; null makes the next state poll read them again
+var cfgBusy = false, cfgAgain = false, stateBusy = false;
+
+/* ================= talking to the device ================= */
+/* No request waits for ever. The slowest, the connection test, can take about 70 seconds on a slow server. */
+var API_TIMEOUT = 90000;
+function api(method, url, body){
+  var o = { method:method, headers:{}, cache:'no-store' }, timer = null;
+  if (body !== undefined){ o.body = JSON.stringify(body); o.headers['Content-Type'] = 'application/json'; }
+  if (typeof AbortController === 'function'){ var ac = new AbortController(); o.signal = ac.signal; timer = setTimeout(function(){ ac.abort(); }, API_TIMEOUT); }
+  return fetch(url, o).then(function(r){
+    return r.text().then(function(t){
+      clearTimeout(timer);
+      var j; try { j = JSON.parse(t); } catch (e) { j = null; }
+      if (j === null || typeof j !== 'object') j = { ok:false, error:'Unexpected reply from the device (' + r.status + ').' };
+      if (!r.ok && j.ok === undefined){ j.ok = false; if (!j.error) j.error = 'The device answered with error ' + r.status + '.'; }
+      return j;
+    });
+  }).catch(function(e){ clearTimeout(timer); throw e; });
+}
+var NOREPLY = 'The device did not answer. Check it is powered and on this network.';
+
+/* ================= descriptor checking (instant, in the browser) ================= */
+var DS_IN = "0123456789()[],'/*abcdefgh@:$%{}IJKLMNOPQRSTUVWXYZ&+-.;<=>?!^_|~ijklmnopqrstuvwxyzABCDEFGH`#\"\\ ";
+var DS_OUT = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
+function descsum(s){
+  if (typeof BigInt === 'undefined') return null;
+  var GEN = [BigInt('0xf5dee51989'), BigInt('0xa9fdca3312'), BigInt('0x1bab10e32d'), BigInt('0x3706b1677a'), BigInt('0x644d626ffd')];
+  var c = BigInt(1), cls = 0, n = 0, B1 = BigInt(1), B5 = BigInt(5), B35 = BigInt(35), MASK = BigInt('0x7ffffffff');
+  function feed(v){ var top = c >> B35; c = ((c & MASK) << B5) ^ BigInt(v); for (var i = 0; i < 5; i++) if ((top >> BigInt(i)) & B1) c ^= GEN[i]; }
+  for (var k = 0; k < s.length; k++){
+    var pos = DS_IN.indexOf(s[k]); if (pos < 0) return null;
+    feed(pos & 31); cls = cls * 3 + (pos >> 5);
+    if (++n === 3){ feed(cls); cls = 0; n = 0; }
+  }
+  if (n > 0) feed(cls);
+  for (var j = 0; j < 8; j++) feed(0);
+  c ^= B1;
+  var o = '';
+  for (var m = 0; m < 8; m++) o += DS_OUT[Number((c >> BigInt(5 * (7 - m))) & BigInt(31))];
+  return o;
+}
+var SCRIPTS = {
+  'wpkh':    { name:'Native SegWit', fn:'wpkh',     main:'bc1q', test:'tb1q' },
+  'tr':      { name:'Taproot',       fn:'tr',       main:'bc1p', test:'tb1p' },
+  'sh-wpkh': { name:'Nested SegWit', fn:'sh(wpkh)', main:'3',    test:'2' },
+  'pkh':     { name:'Legacy',        fn:'pkh',      main:'1',    test:'m or n' }
+};
+function parseDescriptor(raw, scriptChoice){
+  var r = { ok:false, errors:[], warnings:[], facts:[], bare:false, script:null, bothChains:false, network:'mainnet' };
+  var s = String(raw || '').replace(/\s+/g, '');
+  if (!s){ r.errors.push('Paste a descriptor or an extended public key to start.'); return r; }
+  if (/[xtyzuv]prv/i.test(s)){ r.errors.push('This contains a private key. Paste the watch-only descriptor instead. The device never needs a private key and should never hold one.'); return r; }
+  var given = null, body = s, hash = s.lastIndexOf('#');
+  if (hash >= 0){ given = s.slice(hash + 1); body = s.slice(0, hash); }
+  var inner = body, script = null;
+  var wrap = body.match(/^(sh\(wpkh|wpkh|pkh|tr|wsh|sh|multi|sortedmulti|combo|addr|raw|pk)\((.*)$/);
+  if (wrap){
+    var fn = wrap[1];
+    if (fn === 'wsh' || fn === 'sh' || fn === 'multi' || fn === 'sortedmulti'){ r.errors.push('This looks like a multisig or script wallet. This version watches single-key wallets only: wpkh, tr, sh(wpkh) and pkh.'); return r; }
+    if (fn === 'combo' || fn === 'addr' || fn === 'raw' || fn === 'pk'){ r.errors.push(fn + '() is not supported. Use a wpkh, tr, sh(wpkh) or pkh descriptor with an extended public key.'); return r; }
+    var closes = fn === 'sh(wpkh' ? '))' : ')';
+    if (body.slice(-closes.length) !== closes){ r.errors.push('The brackets do not close properly. Part of the descriptor may have been cut off when copying.'); return r; }
+    inner = wrap[2].slice(0, -closes.length);
+    if (fn === 'tr' && inner.indexOf(',') >= 0){ r.errors.push('Taproot descriptors with a script tree are not supported, only single-key tr().'); return r; }
+    script = fn === 'sh(wpkh' ? 'sh-wpkh' : fn;
+  } else {
+    r.bare = true;
+  }
+  var m = inner.match(/^(?:\[([0-9a-fA-F]{8})((?:\/\d+['hH]?)*)\])?([xyztuvYZUV]pub[1-9A-HJ-NP-Za-km-z]+)((?:\/.*)?)$/);
+  if (!m){ r.errors.push('No extended public key found. A descriptor looks like wpkh([fingerprint/84h/0h/0h]xpub…/<0;1>/*).'); return r; }
+  var fp = m[1], origin = m[2], key = m[3], path = m[4] || '';
+  if (key.length !== 111){ r.errors.push('That key is ' + key.length + ' characters long and an extended public key has 111. Check nothing was lost when copying.'); return r; }
+  var lead = key[0];
+  r.network = /[tuvUV]/.test(lead) ? 'testnet' : 'mainnet';
+  if (r.bare){
+    if (lead === 'z' || lead === 'v') script = 'wpkh';
+    else if (lead === 'y' || lead === 'u') script = 'sh-wpkh';
+    else { script = SCRIPTS[scriptChoice] ? scriptChoice : 'wpkh'; r.needsScript = true; }
+    if (path && path !== '/<0;1>/*' && path !== '/0/*'){ r.errors.push('Remove everything after the key, or paste the full descriptor instead.'); return r; }
+    r.bothChains = true;
+  } else {
+    if (path === '/<0;1>/*') r.bothChains = true;
+    else if (path === '/0/*') r.bothChains = false;
+    else if (path === '/1/*'){ r.changeOnly = true; r.warnings.push('This descriptor covers change addresses only (/1/*). Use /<0;1>/* to watch the whole wallet.'); }
+    else if (path === ''){ r.errors.push('This describes a single key, so it covers one address. Add /<0;1>/* after the key to watch the whole wallet.'); return r; }
+    else { r.errors.push('The path after the key (' + path + ') is not one this device understands. It should end in /<0;1>/* or /0/*.'); return r; }
+  }
+  r.script = script;
+  var sc = SCRIPTS[script];
+  r.facts.push(['Address type', sc.name + ', addresses start ' + (r.network === 'mainnet' ? sc.main : sc.test)]);
+  r.facts.push(['Network', r.network === 'mainnet' ? 'Mainnet' : 'Testnet or signet']);
+  r.facts.push(['Key origin', fp ? fp.toLowerCase() + ' · m' + origin.replace(/['H]/g, 'h') : 'Not included, which is fine for watching']);
+  r.facts.push(['Covers', r.changeOnly ? 'Change addresses only' : (r.bothChains ? 'Receive (/0/*) and change (/1/*) addresses' : 'Receive addresses (/0/*)')]);
+  if (!r.bare){
+    var calc = descsum(body);
+    if (given !== null){
+      if (calc && given !== calc){ r.errors.push('The checksum after # does not match. A character is probably wrong or missing; copy the descriptor again.'); return r; }
+      r.facts.push(['Checksum', '#' + given + (calc ? ' matches' : '')]);
+    } else if (calc){
+      r.facts.push(['Checksum', 'None given. #' + calc + ' will be added']);
+    }
+  }
+  r.ok = true;
+  return r;
+}
+
+/* ================= what pasted text is (instant, in the browser; the device checks again) ================= */
+var LQ_ONLY = 'This device watches ct(slip77(...),elwpkh(...)) and ct(slip77(...),elsh(wpkh(...))) Liquid wallets only.';
+/* A Liquid wallet: the same checks and words as liquid_desc_parse() on the device. */
+function checkLiquid(s, scriptChoice, r){
+  r.kind = 'liquid'; r.name = 'Liquid wallet';
+  function no(msg){ r.errors.push(msg); return r; }
+  var body = s, given = null, hash = s.lastIndexOf('#');
+  if (hash >= 0){ given = s.slice(hash + 1); body = s.slice(0, hash); if (given.length !== 8) return no('The checksum after # should be 8 characters. Part of the descriptor may have been lost when copying.'); }
+  if (!/^ct\(/.test(body)){
+    if (/^(el|wpkh\(|sh\(|tr\(|pkh\()/.test(body)) return no('This is not a confidential Liquid descriptor. It should start with ct(slip77(, which is how Liquid wallets such as Bull Bitcoin export it.');
+    return no('This does not look like a Liquid descriptor. It should start with ct(slip77(.');
+  }
+  if (body.slice(-1) !== ')') return no('The brackets do not close properly. Part of the descriptor may have been cut off when copying.');
+  var bk = body.slice(3);
+  if (!/^slip77\(/.test(bk)){
+    if (/^elip151/.test(bk)) return no('This descriptor uses an elip151 blinding key. This device supports slip77(...) blinding keys only, the kind Bull Bitcoin exports.');
+    if (/^slip77/.test(bk)) return no('slip77() must contain the 64-character master blinding key.');
+    return no("This descriptor's blinding key is a plain key, not slip77(...). This device supports slip77(...) blinding keys only, the kind Bull Bitcoin exports.");
+  }
+  var m = bk.match(/^slip77\(([0-9a-fA-F]*)\)(,?)/);
+  if (!m || m[1].length !== 64) return no('slip77() must contain exactly one master blinding key of 64 hex characters.');
+  if (!m[2]) return no('After slip77(...) there should be a comma and then the wallet part, for example elwpkh(...).');
+  var w = bk.slice(m[0].length, -1), script, rest;
+  if (/^(el)?wpkh\(/.test(w)){ script = 'wpkh'; rest = w.replace(/^(el)?wpkh\(/, ''); }
+  else if (/^(el)?sh\(wpkh\(/.test(w)){ script = 'sh-wpkh'; rest = w.replace(/^(el)?sh\(wpkh\(/, ''); }
+  else if (/^(el)?tr\(/.test(w)) return no('Taproot (eltr) Liquid wallets are not supported yet. This device watches elwpkh and elsh(wpkh) wallets.');
+  else if (/^(el)?(wsh\(|sh\(|multi|sortedmulti)/.test(w)) return no('This looks like a multisig or script wallet. This device watches single-key Liquid wallets only: elwpkh and elsh(wpkh).');
+  else if (/^(el)?pkh\(/.test(w)) return no('Legacy elpkh wallets are not supported. This device watches elwpkh and elsh(wpkh) wallets.');
+  else return no(LQ_ONLY);
+  var key = rest.replace(/^\[[^\]]*\]/, '');
+  if (/^0[234][0-9a-fA-F]{64}/.test(key)) return no('This descriptor has a single public key, not an extended public key (xpub), so it covers one address only. Export the wallet descriptor with its xpub.');
+  if (!/^[xyztuvYZUV]pub/.test(key)) return no('No extended public key found. A Liquid descriptor looks like ct(slip77(...),elwpkh([fingerprint/84h/1776h/0h]xpub.../<0;1>/*)).');
+  var d = parseDescriptor((script === 'wpkh' ? 'wpkh(' : 'sh(wpkh(') + rest, scriptChoice);
+  if (!d.ok){ r.errors = d.errors; return r; }
+  if (given !== null){ var calc = descsum(body); if (calc && calc !== given) return no('The checksum after # does not match. A character is probably wrong or missing; copy the descriptor again.'); }
+  var test = d.network === 'testnet';
+  r.network = test ? 'liquidtestnet' : 'liquid';
+  r.facts.push(['Address type', (script === 'wpkh' ? 'Native SegWit, confidential addresses start ' + (test ? 'tlq1' : 'lq1') : 'Nested SegWit, confidential addresses start ' + (test ? 'vtx' : 'VJL'))]);
+  r.facts.push(['Network', test ? 'Liquid testnet' : 'Liquid']);
+  r.facts.push(['Covers', d.changeOnly ? 'Change addresses only' : (d.bothChains ? 'Receive (/0/*) and change (/1/*) addresses' : 'Receive addresses (/0/*)')]);
+  if (given !== null) r.facts.push(['Checksum', '#' + esc(given) + ' matches']);
+  r.warnings = d.warnings.slice();
+  r.warnings.push('Only L-BTC is counted. Other Liquid assets in this wallet are left out.');
+  if (!(saved && saved.liquid && saved.liquid.url)) r.warnings.push("Add your Liquid node on the Mempool tab so the device can read this wallet's balance.");
+  r.ok = true; return r;
+}
+var B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+var B32 = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l';
+/* SHA-256, for the built-in check of legacy addresses. (The page is served over plain http on the local
+   network, where browsers offer no crypto API.) */
+function sha256(bytes){
+  var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var l = bytes.length, n = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(n), w = new Array(64);
+  m.set(bytes); m[l] = 0x80;
+  var bits = l * 8; m[n - 4] = bits >>> 24; m[n - 3] = bits >>> 16; m[n - 2] = bits >>> 8; m[n - 1] = bits;
+  function rot(x, r){ return (x >>> r) | (x << (32 - r)); }
+  for (var o = 0; o < n; o += 64){
+    for (var i = 0; i < 16; i++) w[i] = (m[o + i * 4] << 24) | (m[o + i * 4 + 1] << 16) | (m[o + i * 4 + 2] << 8) | m[o + i * 4 + 3];
+    for (i = 16; i < 64; i++){
+      var s0 = rot(w[i - 15], 7) ^ rot(w[i - 15], 18) ^ (w[i - 15] >>> 3), s1 = rot(w[i - 2], 17) ^ rot(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+    }
+    var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (i = 0; i < 64; i++){
+      var t1 = (h + (rot(e, 6) ^ rot(e, 11) ^ rot(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+      var t2 = ((rot(a, 2) ^ rot(a, 13) ^ rot(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  var out = new Uint8Array(32);
+  for (i = 0; i < 8; i++){ out[i * 4] = H[i] >>> 24; out[i * 4 + 1] = H[i] >>> 16; out[i * 4 + 2] = H[i] >>> 8; out[i * 4 + 3] = H[i]; }
+  return out;
+}
+var ADDR_TYPES = { p2pkh:['Legacy', '1', 'm or n'], p2sh:['Nested SegWit or script', '3', '2'], p2wpkh:['Native SegWit', 'bc1q', 'tb1q'],
+                   p2wsh:['SegWit script', 'bc1q', 'tb1q'], p2tr:['Taproot', 'bc1p', 'tb1p'] };
+var TYPO = 'The address has a mistake in it: its built-in check fails. A character is probably wrong or missing; copy it again.';
+/* One Bitcoin address: format, built-in check and network, the same rules as the device. */
+function parseAddress(a){
+  var r = { ok:false, error:'', type:'', testnet:false, addr:a };
+  if (/^(bc1|tb1|bcrt1)/i.test(a)){
+    if (a !== a.toLowerCase() && a !== a.toUpperCase()){ r.error = 'The address mixes capital and small letters, which a real address never does. Copy it again.'; return r; }
+    var s = a.toLowerCase(), sep = s.lastIndexOf('1'), hrp = s.slice(0, sep), d = [];
+    if (s.length > 90 || s.length - sep - 1 < 6){ r.error = 'That is not a valid Bitcoin address. Part of it may have been lost when copying.'; return r; }
+    for (var i = sep + 1; i < s.length; i++){ var v = B32.indexOf(s[i]); if (v < 0){ r.error = 'That is not a valid Bitcoin address.'; return r; } d.push(v); }
+    var GEN = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3], chk = 1;
+    function step(v){ var top = chk >>> 25; chk = (((chk & 0x1ffffff) << 5) ^ v) >>> 0; for (var g = 0; g < 5; g++) if ((top >>> g) & 1) chk = (chk ^ GEN[g]) >>> 0; }
+    for (i = 0; i < hrp.length; i++) step(hrp.charCodeAt(i) >> 5);
+    step(0);
+    for (i = 0; i < hrp.length; i++) step(hrp.charCodeAt(i) & 31);
+    d.forEach(step);
+    var enc = chk === 1 ? 1 : chk === 0x2bc830a3 ? 2 : 0;
+    if (!enc){ r.error = TYPO; return r; }
+    if (hrp === 'bcrt'){ r.error = 'That is a regtest address. The device works with mainnet, testnet4 and signet.'; return r; }
+    var ver = d[0], acc = 0, bits = 0, prog = [];
+    for (i = 1; i < d.length - 6; i++){ acc = (acc << 5) | d[i]; bits += 5; while (bits >= 8){ bits -= 8; prog.push((acc >> bits) & 255); } acc &= 0xff; }
+    if (bits >= 5 || ((acc << (8 - bits)) & 255) || prog.length < 2 || prog.length > 40 || ver > 16 || (ver === 0 && prog.length !== 20 && prog.length !== 32)){
+      r.error = 'That is not a valid Bitcoin address. Part of it may have been lost when copying.'; return r; }
+    if ((ver === 0) !== (enc === 1)){ r.error = TYPO; return r; }
+    if (ver === 0) r.type = prog.length === 20 ? 'p2wpkh' : 'p2wsh';
+    else if (ver === 1 && prog.length === 32) r.type = 'p2tr';
+    else { r.error = 'That address uses a newer kind of SegWit that this device does not know yet.'; return r; }
+    r.testnet = hrp === 'tb'; r.addr = s; r.ok = true; return r;
+  }
+  if (a.length < 25 || a.length > 35 || !/^[1-9A-HJ-NP-Za-km-z]+$/.test(a)){ r.error = 'That is not a Bitcoin address.'; return r; }
+  var b = new Array(25).fill(0);
+  for (i = 0; i < a.length; i++){
+    var carry = B58.indexOf(a[i]);
+    for (var j = 24; j >= 0; j--){ carry += 58 * b[j]; b[j] = carry & 255; carry >>= 8; }
+    if (carry){ r.error = 'That is not a valid Bitcoin address. Part of it may have been lost when copying.'; return r; }
+  }
+  var lead = 0; while (a[lead] === '1') lead++;
+  var zeros = 0; while (zeros < 25 && b[zeros] === 0) zeros++;
+  if (lead !== zeros){ r.error = 'That is not a valid Bitcoin address.'; return r; }
+  var h = sha256(sha256(new Uint8Array(b.slice(0, 21))));
+  for (i = 0; i < 4; i++) if (h[i] !== b[21 + i]){ r.error = TYPO; return r; }
+  var kinds = { 0:['p2pkh', false], 5:['p2sh', false], 0x6f:['p2pkh', true], 0xc4:['p2sh', true] }, k = kinds[b[0]];
+  if (!k){ r.error = 'That is not a Bitcoin address.'; return r; }
+  r.type = k[0]; r.testnet = k[1]; r.ok = true; return r;
+}
+var SCRIPT_WORDS = { 'wpkh':'native SegWit', 'tr':'Taproot', 'sh-wpkh':'nested SegWit', 'pkh':'legacy' };
+/* Works out what pasted text is: kind (btc-desc, btc-addr, liquid, or '' when nothing this device knows),
+   a name for it, errors, notes and facts. The same rules as source_detect() on the device. */
+function detectSource(raw, scriptChoice){
+  var s = String(raw || '').replace(/\s+/g, '');
+  var r = { kind:'', name:'', ok:false, errors:[], warnings:[], facts:[], network:'mainnet', needsScript:false, supported:true };
+  if (!s){ r.errors.push('Paste a wallet descriptor, an extended public key or a Bitcoin address.'); return r; }
+  if (/[xtyzuv]prv/i.test(s)){ r.errors.push('This contains a private key. Paste the watch-only descriptor instead. The device never needs a private key and should never hold one.'); return r; }
+  if (/^[5KL9c][1-9A-HJ-NP-Za-km-z]{50,51}$/.test(s)){ r.errors.push('This looks like a private key. Paste an address or a watch-only descriptor instead. The device never needs a private key.'); return r; }
+  if (/^(lnbc|lntb|lnurl|lightning:)/i.test(s)){ r.errors.push('That is a Lightning invoice or link. Lightning balances are not supported yet.'); return r; }
+  if (/^ct\(/.test(s) || /^el[a-z]+\(/.test(s)) return checkLiquid(s, scriptChoice, r);
+  if (/^(lq1|ex1|tlq1|tex1|el1|ert1)/i.test(s) || /^[VC][1-9A-HJ-NP-Za-km-z]{69,}$/.test(s)){
+    r.errors.push("That is a Liquid address. Amounts on Liquid are hidden, so the device needs the wallet's ct(...) descriptor to read them. Paste that instead."); return r; }
+  if (/^(bitcoin:|bc1|tb1|bcrt1)/i.test(s) || /^addr\(/.test(s) || /^[13mn2][1-9A-HJ-NP-Za-km-z]{24,34}$/.test(s)){
+    r.kind = 'btc-addr'; r.name = 'Single Bitcoin address';
+    var a = s.replace(/^bitcoin:/i, '').split('?')[0], m = a.match(/^addr\(([^)]*)\)/);
+    if (m) a = m[1];
+    var p = parseAddress(a);
+    if (!p.ok){ r.errors.push(p.error); return r; }
+    var t = ADDR_TYPES[p.type];
+    r.network = p.testnet ? 'testnet' : 'mainnet';
+    r.facts.push(['Address', '<span class="mono">' + esc(p.addr) + '</span>']);
+    r.facts.push(['Address type', esc(t[0]) + ', starts ' + esc(p.testnet ? t[2] : t[1])]);
+    r.facts.push(['Network', p.testnet ? 'Testnet or signet' : 'Mainnet']);
+    r.ok = true; return r;
+  }
+  if (/^\[/.test(s) || /^[xyztuvYZUV]pub/.test(s) || /^[a-z]+\(/.test(s)){
+    var d = parseDescriptor(s, scriptChoice);
+    r.kind = 'btc-desc'; r.errors = d.errors; r.warnings = d.warnings; r.network = d.network; r.needsScript = !!d.needsScript;
+    r.facts = d.facts.map(function(f){ return [f[0], esc(f[1])]; });
+    r.name = d.ok ? 'Bitcoin ' + (d.network === 'testnet' ? 'testnet ' : '') + 'wallet, ' + SCRIPT_WORDS[d.script] : 'Bitcoin wallet';
+    r.ok = d.ok; return r;
+  }
+  r.errors.push(s.length > 600 ? 'That is too long to be a wallet descriptor or an address.' : 'This is not a wallet descriptor, extended public key or Bitcoin address that this device recognises.');
+  return r;
+}
+function sourceById(id){ var l = saved && saved.sources || []; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+function resultById(id){ var l = st && st.sources || []; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+function sourceName(src){ return src.label || { 'btc-desc':'Wallet', 'btc-addr':'Address', 'liquid':'Liquid' }[src.kind] || 'Wallet'; }
+function sourceWhat(src){ var d = detectSource(src.text, src.script_type); return d.ok ? d.name : (d.name || 'Needs fixing'); }
+
+/* ================= form <-> config ================= */
+/* Each tab saves only the fields edited on it. A field is dirty from the user's first edit until its tab is
+   saved, or until it is changed back to what the device has. Settings read from the device never overwrite
+   a dirty field, so typing survives a change made elsewhere (the KEY button, another browser, USB). */
+var FIELD_KEY = { 'm-every':'mempool.refresh_seconds', 'm-unit':'mempool.refresh_seconds', 'w-change':'wallet.scan_change',
+                  'v-pass':'device.password', 'v-wpass':'device.wifi_password', 'l-pass':'liquid.rpc_pass' };
+var SECRET = { 'device.password':'v-pass', 'device.wifi_password':'v-wpass', 'liquid.rpc_pass':'l-pass' };   // write-only: sent only when typed
+var TAB_SECTIONS = ['wallet', 'mempool', 'device'];                                 // tabs with a Save button
+var TAB_PARTS = { wallet:['wallet'], mempool:['mempool', 'liquid'], device:['device'] };   // the settings sections each saves
+function keyOf(el){ return el && el.dataset && el.dataset.k ? el.dataset.k : (el && FIELD_KEY[el.id]) || ''; }
+function savedValue(key){ var p = key.split('.'); return saved && saved[p[0]] ? saved[p[0]][p[1]] : undefined; }
+/* The value a field would be saved as. */
+function formValue(key){
+  switch (key){
+    case 'wallet.gap_limit': return clamp(Math.floor(Number($('w-gap').value) || 0), 1, 100);
+    case 'wallet.goal_sats': return Math.max(0, Math.floor(Number($('w-goal').value) || 0));
+    case 'wallet.scan_change': return scanPref;
+    case 'mempool.url': return String($('m-url').value).trim();
+    case 'mempool.fx_url': return String($('m-fx').value).trim();
+    case 'liquid.url': return String($('l-url').value).trim().replace(/\/+$/, '');
+    case 'liquid.rpc_user': return String($('l-user').value).trim();
+    case 'liquid.rpc_pass': return $('l-pass').value;
+    case 'mempool.refresh_seconds': return refreshSecs();
+    case 'device.hostname': return String($('v-host').value).trim().toLowerCase();
+    case 'device.timezone': return String($('v-tz').value).trim();
+    case 'device.password': return $('v-pass').value;
+    case 'device.battery_minutes': return Number($('v-batmin').value);
+    case 'device.wifi_password': return $('v-wpass').value;
+  }
+  var els = document.querySelectorAll('[data-k="' + key + '"]');
+  for (var i = 0; i < els.length; i++){
+    var el = els[i];
+    if (el.type === 'checkbox') return el.checked;
+    if (el.type === 'radio'){ if (el.checked) return el.value; continue; }
+    if (el.type === 'number') return Math.floor(Number(el.value) || 0);
+    return el.value;
+  }
+  return undefined;
+}
+function same(a, b){
+  if (typeof a === 'boolean') return a === !!b;
+  if (typeof a === 'number') return a === Number(b);
+  return String(a == null ? '' : a) === String(b == null ? '' : b);
+}
+function isDirty(key){ return SECRET[key] ? formValue(key) !== '' : !saved || !same(formValue(key), savedValue(key)); }
+function markDirty(key){ if (!key) return; if (isDirty(key)) dirty[key] = true; else delete dirty[key]; }
+function dirtyKeys(sec){ return Object.keys(dirty).filter(function(k){ return k.indexOf(sec + '.') === 0; }); }
+function tabDirtyKeys(tab){ var out = []; (TAB_PARTS[tab] || [tab]).forEach(function(sec){ out = out.concat(dirtyKeys(sec)); }); return out; }
+function renderDirty(){
+  var edOn = editorDirty();
+  TAB_SECTIONS.forEach(function(sec){
+    var mine = tabDirtyKeys(sec).length > 0, on = mine || (sec === 'wallet' && edOn), tab = document.querySelector('.tabs button[data-tab="' + sec + '"]');
+    $('unsaved-' + sec).hidden = !mine;
+    tab.classList.toggle('dirty', on);
+    tab.title = on ? 'Unsaved changes' : '';
+  });
+  $('unsaved-src').hidden = !edOn;
+}
+/* Shows the device's settings in every field that is not dirty. */
+function fillForm(c){
+  var els = document.querySelectorAll('[data-k]');
+  for (var i = 0; i < els.length; i++){
+    var el = els[i], p = el.dataset.k.split('.'), v = c[p[0]] ? c[p[0]][p[1]] : undefined;
+    if (dirty[el.dataset.k] || v === undefined || v === null) continue;
+    if (el.type === 'checkbox') el.checked = !!v;
+    else if (el.type === 'radio') el.checked = el.value === v;
+    else el.value = v;
+  }
+  if (!dirty['mempool.refresh_seconds']){
+    var secs = Number(c.mempool && c.mempool.refresh_seconds) || 600;
+    if (secs % 3600 === 0){ $('m-every').value = secs / 3600; $('m-unit').value = 'hour'; }
+    else { $('m-every').value = Math.max(1, Math.round(secs / 60)); $('m-unit').value = 'min'; }
+  }
+  if (!dirty['wallet.scan_change']) scanPref = !(c.wallet && c.wallet.scan_change === false);
+  var d = c.device || {};
+  if (!dirty['device.password']) $('v-pass').value = '';
+  if (!dirty['device.wifi_password']) $('v-wpass').value = '';
+  if (!dirty['liquid.rpc_pass']) $('l-pass').value = '';
+  $('l-pass').placeholder = c.liquid && c.liquid.has_rpc_pass ? 'Unchanged' : 'None set';
+  $('v-pass').placeholder = d.has_password ? 'Unchanged' : 'None set';
+  $('v-wpass').placeholder = d.has_wifi_password ? 'Unchanged' : 'None set';
+  $('btn-rmpass').hidden = !d.has_password;
+  /* No zone saved yet: suggest the browser's. That is an unsaved change on the Device tab until saved. */
+  if (!$('v-tz').value){ try { $('v-tz').value = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {} }
+  /* An edit that now matches the device (changed elsewhere to the same thing) is no longer unsaved. */
+  Object.keys(dirty).forEach(markDirty);
+  markDirty('device.timezone');
+  syncEditor();
+  renderDirty();
+  renderSources();
+}
+function refreshSecs(){ return Math.round(clamp($('m-every').value, 1, 999)) * ($('m-unit').value === 'hour' ? 3600 : 60); }
+function refreshWords(secs){
+  var n, u;
+  if (secs % 3600 === 0){ n = secs / 3600; u = 'hour'; } else { n = Math.max(1, Math.round(secs / 60)); u = 'minute'; }
+  return n + ' ' + u + (n === 1 ? '' : 's');
+}
+function tzPosix(name){
+  if (zones && zones[name]) return zones[name];
+  if (saved && saved.device && name === saved.device.timezone && saved.device.tz_posix) return saved.device.tz_posix;
+  return null;
+}
+
+/* ================= formatting ================= */
+/* USD and NZD as the display unit put the fiat value first on the display, with the sats beneath it. */
+function isFiatUnit(u){ return u === 'USD' || u === 'NZD'; }
+function fiatCur(){ return saved && saved.mempool ? saved.mempool.fiat : 'off'; }
+function fiat(sats){
+  var cur = fiatCur(); if (cur === 'off' || !st || !(st.price > 0)) return '';
+  if (st.price_currency && st.price_currency !== cur) return '';   // the currency changed; the new price comes with the next sync
+  var v = sats / 1e8 * st.price;
+  try { return new Intl.NumberFormat('en-US', { style:'currency', currency:cur, maximumFractionDigits: cur === 'JPY' ? 0 : 2 }).format(v); }
+  catch (e) { return cur + ' ' + v.toFixed(2); }
+}
+function clock(epoch){
+  var d = new Date(epoch * 1000), dev = saved && saved.device ? saved.device : {};
+  var o = { hour:'numeric', minute:'2-digit' };
+  if (dev.clock === '12') o.hour12 = true; else { o.hourCycle = 'h23'; o.hour = '2-digit'; }
+  if ((Date.now() / 1000 - epoch) > 20 * 3600){ o.month = 'short'; o.day = 'numeric'; }
+  try { if (dev.timezone) o.timeZone = dev.timezone; return new Intl.DateTimeFormat('en-US', o).format(d); }
+  catch (e) { delete o.timeZone; return new Intl.DateTimeFormat('en-US', o).format(d); }
+}
+function uptime(s){
+  s = Math.max(0, Math.floor(s || 0));
+  var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  return (d ? d + ' d ' : '') + (d || h ? h + ' h ' : '') + m + ' min';
+}
+function shortAddr(a){ a = String(a || ''); return a.length > 20 ? a.slice(0, 10) + '…' + a.slice(-6) : a; }
+function apiBase(url, network, descNet){
+  var u = String(url || '').trim();
+  if (!u) return { ok:false, msg:'Enter the address of your mempool instance.' };
+  var p;
+  try { p = new URL(u); } catch (e) { return { ok:false, msg:'That is not a full address. Start with http:// or https://, for example http://umbrel.local:3006.' }; }
+  if (p.protocol !== 'http:' && p.protocol !== 'https:') return { ok:false, msg:'The address must start with http:// or https://.' };
+  if (/\.onion$/i.test(p.hostname)) return { ok:false, msg:'The device cannot reach Tor addresses. Use the address your server has on your local network.' };
+  var base = p.origin + p.pathname.replace(/\/+$/, '').replace(/\/api$/, '');
+  var net = network === 'auto' || !network ? (descNet === 'testnet' ? 'testnet4' : 'mainnet') : network;
+  return { ok:true, https:p.protocol === 'https:', host:p.hostname, api: base + (net === 'mainnet' ? '' : '/' + net) + '/api' };
+}
+/* The network of the first Bitcoin wallet, which "Match each wallet" uses for the address shown. */
+function firstNetwork(){ var l = st && st.sources || []; for (var i = 0; i < l.length; i++) if (l[i].network && l[i].kind !== 'liquid') return l[i].network; return 'mainnet'; }
+function formUrl(){ return apiBase($('m-url').value, $('m-net').value, firstNetwork()); }
+function msgs(list, cls, tag){ return list.map(function(m){ return '<div class="msg ' + cls + '"><b>' + tag + '</b><span>' + esc(m) + '</span></div>'; }).join(''); }
+function factsHtml(rows){ return rows.map(function(r){ return '<dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd>'; }).join(''); }
+
+/* ================= rendering: areas that follow the form ================= */
+/* ---- the wallet list ---- */
+var STATUS = {
+  ok:['good', 'Up to date'], syncing:['warn', 'Checking…'], waiting:['warn', 'Waiting to be checked'], stale:['bad', 'Not updated'],
+  failed:['bad', 'Could not check'], invalid:['bad', 'Needs fixing'], unsupported:['warn', 'Not counted yet'], incomplete:['warn', 'Incomplete']
+};
+var listHtml = '';
+function renderSources(){
+  var list = saved && saved.sources || [], max = saved && saved.max_sources || 6, html;
+  $('src-count').textContent = list.length ? list.length + ' of ' + max : '';
+  $('btn-add').disabled = !booted || list.length >= max || !!(ed && ed.mode === 'add');
+  $('add-hint').textContent = list.length >= max ? 'Six is the most this device adds up. Remove one to add another.' : '';
+  if (!saved) html = '';
+  else if (!list.length) html = '<div class="src-empty">No wallets yet. Add one to start.</div>';
+  else html = list.map(function(src, i){
+    var r = resultById(src.id) || {}, stt = STATUS[r.status] || STATUS.waiting, f = r.have_data ? fiat(r.total) : '', more = '';
+    var bal = r.have_data ? '<strong>' + fmt(r.total) + ' sats</strong>' + (f ? ' <span class="muted">≈ ' + esc(f) + '</span>' : '')
+      : '<span class="muted">' + (r.status === 'unsupported' ? 'Not counted in the total' : r.status === 'invalid' ? 'No balance' : 'No balance yet') + '</span>';
+    if (r.status === 'syncing' && st.syncing_source === src.id && st.progress) more = 'Address ' + st.progress + (st.progress_of ? ' of about ' + st.progress_of : '');
+    else if (r.status === 'ok' && r.last_good) more = 'Checked ' + esc(clock(r.last_good));
+    else if (r.status === 'stale') more = esc(r.error) + (r.last_good ? (/[.!?]$/.test(r.error || '') ? ' ' : '. ') + 'Showing the amount from ' + esc(clock(r.last_good)) + '.' : '');
+    else if (r.error) more = esc(r.error);
+    var mine = ed && ed.mode === 'edit' && ed.id === src.id;
+    return '<div class="src' + (mine ? ' editing' : '') + '" data-id="' + src.id + '">' +
+      '<div class="src-main"><div class="src-name">' + esc(sourceName(src)) + '<small>' + esc(sourceWhat(src)) + '</small></div>' +
+      '<div class="src-bal">' + bal + '</div>' +
+      '<div class="src-state"><span class="pill ' + stt[0] + '">' + stt[1] + '</span>' + (more ? '<span>' + more + '</span>' : '') + '</div></div>' +
+      '<div class="src-actions">' +
+        '<button class="btn small" type="button" data-act="up" title="Move up" aria-label="Move ' + esc(sourceName(src)) + ' up"' + (i ? '' : ' disabled') + '>↑</button>' +
+        '<button class="btn small" type="button" data-act="down" title="Move down" aria-label="Move ' + esc(sourceName(src)) + ' down"' + (i < list.length - 1 ? '' : ' disabled') + '>↓</button>' +
+        '<button class="btn small" type="button" data-act="edit"' + (mine ? ' disabled' : '') + '>Edit</button>' +
+        '<button class="btn small danger" type="button" data-act="remove">Remove</button></div>' +
+      (removing === src.id ? '<div class="src-confirm"><span>Remove <strong>' + esc(sourceName(src)) + '</strong>? Its balance stops counting toward the total.</span>' +
+        '<button class="btn small danger" type="button" data-act="remove-yes">Remove</button><button class="btn small" type="button" data-act="remove-no">Keep it</button></div>' : '') +
+      '</div>';
+  }).join('');
+  if (html !== listHtml){ listHtml = html; $('src-list').innerHTML = html; }   // unchanged: leave the buttons alone
+}
+
+/* ---- the editor ---- */
+function edValues(){ return { label:String($('e-label').value).trim(), text:String($('e-text').value).replace(/\s+/g, ''), script_type:$('e-script').value }; }
+function edKey(){ var v = edValues(); return v.text + '|' + v.script_type; }
+/* What Save would send: the fields that differ from the wallet as the device has it (everything filled in when adding). */
+function edChanges(){
+  if (!ed) return {};
+  var v = edValues(), b = ed.base, out = {};
+  if (ed.mode === 'add'){ if (v.label) out.label = v.label; if (v.text){ out.text = v.text; out.script_type = v.script_type; } return out; }
+  if (v.label !== b.label) out.label = v.label;
+  if (v.text !== b.text) out.text = v.text;
+  if (v.script_type !== b.script_type && detectSource(v.text, v.script_type).needsScript) out.script_type = v.script_type;
+  return out;
+}
+function editorDirty(){ return !!ed && Object.keys(edChanges()).length > 0; }
+function openEditor(id){
+  var src = id ? sourceById(id) : null;
+  ed = { mode:src ? 'edit' : 'add', id:src ? src.id : 0, gone:false,
+         base:src ? { label:src.label, text:src.text, script_type:src.script_type || 'wpkh' } : { label:'', text:'', script_type:'wpkh' } };
+  $('e-label').value = ed.base.label; $('e-text').value = ed.base.text; $('e-script').value = ed.base.script_type;
+  removing = null; chk = null; chkKey = '';
+  $('src-editor').hidden = false;
+  renderEditor(); renderSources(); renderDirty(); scheduleCheck(true);
+  (src ? $('e-label') : $('e-text')).focus();
+}
+function closeEditor(){ ed = null; det = null; chk = null; chkKey = ''; $('src-editor').hidden = true; renderSources(); renderDirty(); }
+/* After the settings are read again: fields that are not being edited follow the device; a wallet removed
+   elsewhere turns the editor into "add", so the typing is not lost. */
+function syncEditor(){
+  if (!ed || ed.mode !== 'edit') return;
+  var src = sourceById(ed.id);
+  if (!src){ ed.mode = 'add'; ed.gone = true; ed.base = { label:'', text:'', script_type:'wpkh' }; renderEditor(); return; }
+  var v = edValues(), now = { label:src.label, text:src.text, script_type:src.script_type || 'wpkh' };
+  if (v.label === ed.base.label) $('e-label').value = now.label;
+  if (v.text === ed.base.text && v.text !== now.text) $('e-text').value = now.text;
+  if (v.script_type === ed.base.script_type) $('e-script').value = now.script_type;
+  ed.base = now;
+  renderEditor(); scheduleCheck(false);
+}
+function renderEditor(){
+  if (!ed) return;
+  var v = edValues();
+  det = detectSource($('e-text').value, v.script_type);
+  var src = ed.mode === 'edit' ? sourceById(ed.id) : null;
+  $('e-title').textContent = src ? 'Edit ' + sourceName(src) : 'Add a wallet';
+  $('btn-e-save').textContent = src ? 'Save this wallet' : 'Add this wallet';
+  $('e-gone').innerHTML = ed.gone ? msgs(['This wallet was removed on another page or device. Saving adds it again, as a new wallet.'], 'w', 'Note') : '';
+  var box = $('e-result'), dev = chk && chkKey === edKey() ? chk : null;
+  var devErr = det.ok && dev && dev.done && !dev.ok && !dev.net ? [dev.error || 'The device could not use this.'] : [];
+  var good = det.ok && !devErr.length;
+  if (!v.text){ box.className = 'result'; box.innerHTML = '<span class="muted">Paste it above and this says what it is.</span>'; }
+  else {
+    box.className = 'result ' + (good ? (det.supported ? 'ok' : '') : 'err');
+    box.innerHTML = (good ? msgs([det.name + (det.supported ? '. It can be watched.' : '.')], det.supported ? 'g' : 'w', 'Found')
+                          : (det.kind ? msgs([det.name + ', but something is wrong with it.'], 'w', 'Found') : '') + msgs(det.errors.concat(devErr), 'e', 'Fix')) +
+      msgs(good ? det.warnings : [], 'w', 'Note') + (good && det.facts.length ? '<dl class="facts">' + factsHtml(det.facts) + '</dl>' : '');
+  }
+  $('f-e-script').hidden = !(det.kind === 'btc-desc' && det.ok && det.needsScript);
+  $('f-e-addrs').hidden = det.kind !== 'btc-desc' && det.kind !== 'liquid';
+  $('e-addrs-hint').textContent = det.kind === 'liquid'
+    ? 'These should match the first confidential addresses in your Liquid wallet app (in Bull Bitcoin: Receive, Liquid). If they do not, the descriptor is wrong.'
+    : 'These should match the first addresses in your own wallet. If they do not, the descriptor or address type is wrong.';
+  if (det.kind === 'btc-desc' || det.kind === 'liquid'){
+    var rows, labels = ['Receive #0', 'Receive #1', 'Change #0'];
+    var all = function(html){ return labels.map(function(l){ return [l, html]; }); };
+    if (!det.ok) rows = [[labels[0], '<span class="muted">Needs a valid descriptor</span>']];
+    else if (!dev || !dev.done) rows = all('<span class="muted">Asking the device…</span>');
+    else if (dev.net) rows = all('<span class="muted">The device did not answer. It checks again when you save.</span>');
+    else if (!dev.ok) rows = all('<span class="muted">Not available</span>');
+    else rows = labels.map(function(l, i){ var a = dev.addresses && dev.addresses[i]; return [l, a ? '<span class="mono">' + esc(a) + '</span>' : '<span class="muted">Not covered by this descriptor</span>']; });
+    $('e-addrs').innerHTML = factsHtml(rows);
+  }
+}
+function renderWalletGlobals(){
+  var ch = $('w-change');
+  ch.checked = scanPref;
+  $('change-hint').textContent = 'Descriptors ending in /<0;1>/* and bare keys always include change addresses. This is for descriptors that list receive addresses only (/0/*): leave it on unless such a wallet only ever receives.';
+  var gs = Math.max(0, Math.floor(Number($('w-goal').value)) || 0);
+  $('goal-btc').textContent = gs ? '= ' + parseFloat((gs / 1e8).toFixed(8)) + ' BTC' : '';
+}
+function renderMempoolForm(){
+  var lu = String($('l-url').value).trim();
+  $('l-url-msg').innerHTML = lu && !/^https?:\/\/[^\/]+/i.test(lu) ? msgs(['Start with http://, for example http://192.0.2.10:7041.'], 'e', 'Fix') : '';
+  var u = formUrl();
+  $('url-msg').innerHTML = u.ok ? '' : msgs([u.msg], 'e', 'Fix');
+  $('api-base').textContent = u.ok ? u.api : 'Waiting for a valid server address';
+  $('f-tls').hidden = !(u.ok && u.https);
+  $('m-ca').hidden = $('m-tls').value !== 'ca';
+  var nzd = $('m-fiat').value === 'NZD';
+  $('f-fx').hidden = !nzd;
+  $('fiat-msg').innerHTML = nzd ? msgs(["Mempool has no NZD price. The device multiplies your instance's USD price by a USD/NZD rate it fetches about once a day from the source below (Frankfurter, European Central Bank reference rates). That one request goes to a public service."], 'w', 'Note') : '';
+  var secs = refreshSecs(), words = refreshWords(secs);
+  $('load-hint').textContent = st && st.have_data && st.checked > 0
+    ? 'Each refresh makes about ' + st.checked + ' small requests to your server, roughly ' + fmt(st.checked * 3600 / secs) + ' an hour at this setting. A new deposit shows up within ' + words + '.'
+    : 'A new deposit shows up within ' + words + '.';
+}
+function renderDisplayForm(){
+  var f = (document.querySelector('input[name="face"]:checked') || {}).value;
+  $('face-hint').textContent = {
+    balance: 'Your balance large, readable from across the room, with the bitcoin price small beneath it. It is the Price face turned round, so the KEY button flips between the two. The price is in the currency chosen under Price in, and is left out until the device has one. Hide amounts hides the balance, not the price.',
+    goal: $('w-goal-on').checked ? 'The pig fills up as the balance approaches your target.' : 'Switch on a savings goal on the Wallet tab to use this face.',
+    deposit: 'A scannable code for the next unused receive address of the first wallet that has one, so anyone can feed the pig.',
+    stats: 'Balance, value, coin count, unconfirmed deposits and the current fee rate. With more than one wallet, each one and its amount.',
+    price: 'The bitcoin price large, sats per dollar beneath it, and your balance small: the Balance face turned round. Hide amounts hides the balance, not the price. The price is in the currency chosen under Price in.'
+  }[f] || '';
+  renderPriceHints();
+  var u = $('d-unit').value;
+  $('unit-hint').textContent = isFiatUnit(u)
+    ? 'The ' + u + ' value is the main number, with the sats shown smaller beneath it. Fiat value on the Mempool tab is set to ' + u + ' to match.'
+    : 'Choose USD or NZD to lead with the fiat value and show the sats beneath it.';
+  var onBat = $('v-power').value === 'battery', sleepOn = $('v-sleep').checked;
+  $('power-hint').textContent = onBat
+    ? 'The top bar shows the charge level (Battery on the Display tab sets how).' + (sleepOn ? '' : ' The device stays awake unless Sleep below is on.')
+    : 'The dashboard is always reachable. Best when the device lives on a shelf near a charger.';
+  $('sleep-hint').textContent = !onBat
+    ? 'Only on battery: set Running on to Battery to use it. On USB power the device stays awake.'
+    : (sleepOn
+      ? 'Between refreshes the chip and Wi-Fi sleep and the display keeps showing the last balance. It wakes to refresh on the interval below, and on the KEY or BOOT button: a short press shows the next face without joining Wi-Fi; holding a button for two seconds refreshes and opens this dashboard for 5 minutes, and using it keeps it open. A page that is only left open keeps it awake at most 15 minutes after the last change or test made on it, and not at all when it wakes by itself to refresh; Keep awake gives longer. While it sleeps this page cannot reach it. Connected to a computer by USB it stays awake as before; a plain USB charger cannot be told apart from the battery, so on a charger it still sleeps. After a reset it stays awake for 5 minutes first.'
+      : 'Off: the device stays awake on battery, and the battery lasts a day or so.') ;
+  $('batmin-hint').textContent = !(onBat && sleepOn) ? 'Used only while sleeping on battery.'
+    : 'New deposits show up at the next refresh. Each refresh joins Wi-Fi and checks every wallet (up to ' + (hasLiquid() ? '3 minutes with a Liquid wallet' : '90 seconds') + ', then it sleeps with the last numbers). Below about 3.45 V it stops refreshing and the display says the battery is low.';
+}
+/* Help for the price and battery settings: what each choice shows, and what the panel shortens where it is tight. */
+function renderPriceHints(){
+  var show = $('d-pshow').value, inCur = $('d-pin').value, where = $('d-pwhere').value, bat = $('d-battery').value;
+  var fiat = $('m-fiat').value, fiatOn = fiat && fiat !== 'off', same = inCur === 'same' && fiatOn, both = show === 'both';
+  var mark = same ? (fiat === 'USD' ? '$' : fiat) : (fiatOn && fiat === 'USD' ? '$' : 'US$'), code = same ? fiat : 'USD';
+  $('pshow-hint').textContent = {
+    off: 'No price on the Savings goal, Deposit QR and Details faces. The Balance and Price faces show it anyway.',
+    price: 'The price of one bitcoin.',
+    sats: 'How many sats one dollar buys, shown as 1,250 SATS PER ' + code + ': 100,000,000 divided by the price, to the nearest sat.',
+    both: 'The price and how many sats one dollar buys. Where both do not fit, the panel shortens or leaves out sats per dollar, as described under Show it in.'
+  }[show] + ' The price comes from your mempool server in the same answer as the fiat value, so a US dollar price needs no extra request.' +
+    (fiatOn ? '' : ' With fiat value off (Mempool tab), the device asks your server for the price only while it is shown (always on the Balance and Price faces).') +
+    ' Nothing is shown until the device has a price. Hide amounts does not hide the price.';
+  $('pin-hint').textContent = same
+    ? 'In ' + fiat + ', the currency your amounts use, and written the way they are written.'
+    : (inCur === 'same' ? 'Fiat value is off on the Mempool tab, so the price is in US dollars. ' : '') +
+      (mark === '$' ? 'Written with a plain $, as your amounts are in US dollars too.'
+                    : 'Written US$ so it is not taken for ' + (fiatOn ? 'your ' + fiat + ' amounts' : 'another currency') + '.');
+  $('pwhere-hint').textContent = {
+    footer: 'In place of the block height. ' + (both ? 'If both do not fit beside the time, sats per dollar is shortened (1,250 SATS/' + code + '), then the time loses the word UPDATED, then sats per dollar is left out. ' : '') +
+      'While a wallet is not updated or a node cannot be reached, the bar shows that message instead. Needs the bottom bar switched on.',
+    line: 'A line under the progress on the Savings goal face.' + (both ? ' Both goes on two lines, as the text beside the pig is narrow.' : ''),
+    strip: 'A row of cells above the bottom bar: the price, sats per dollar, and the battery when it is shown (the battery then leaves the top bar, and the percentage shows only with Icon and percentage). Not on the Deposit QR face, which needs the room for its code.',
+    header: 'Beside the Wi-Fi bars, rounded to three figures (80.0K). ' + (both ? 'Sats per dollar is added (1,250/' + code + ') when the wallet name still fits beside it; otherwise the price shows alone. ' : '') +
+      'A long wallet name is shortened. Needs the top bar switched on.'
+  }[where] + ' Not used on the Balance and Price faces, which show the price themselves.';
+  var onBattery = $('v-power').value === 'battery';
+  $('battery-hint').textContent = !onBattery ? 'Shown only when Running on (Device tab) is set to Battery. It is set to USB power now.'
+    : bat === 'percent' ? 'The percentage is estimated from the battery voltage (3.0 V empty, 4.12 V full), so take it as a guide.'
+    : bat === 'icon' ? 'An icon in the top bar that fills with the charge.' : 'No battery level on the display.';
+}
+function hasLiquid(){ return ((saved && saved.sources) || []).some(function(x){ return x.kind === 'liquid'; }); }
+/* The battery readings the device keeps when it sleeps between refreshes, and a plain estimate from them. */
+/* When the device goes to sleep with this page open: a page left open keeps it awake only limit_minutes after the
+   last change or test made here (0.5.2); Keep awake gives longer. */
+function sleepsAt(p){ return p ? (p.sleeps_at > 0 ? p.sleeps_at : p.awake_until) : 0; }
+function renderPower(){
+  var p = st && st.power, at = sleepsAt(p);
+  $('f-awake').hidden = !(online && p && p.sleep_mode && !p.usb && at > 0);      // not while it is asleep: that time is past
+  if (p && at > 0) $('awake-text').textContent = 'The device goes to sleep at ' + clock(at) + ', even with this page open' +
+    (p.limit_minutes ? ' (a page left open keeps it awake ' + p.limit_minutes + ' minutes after the last change or test made here)' : '') +
+    '. To wake it again, hold KEY on the device for 2 seconds. ';
+  var b = p && p.battery;
+  if (!b){ $('bat-report').innerHTML = '<span class="muted">Not reported by this firmware.</span>'; return; }
+  var h = b.history || [], lines = [];
+  if (b.mv > 0) lines.push('Now ' + (b.mv / 1000).toFixed(2) + ' V, about ' + b.pct + '% (estimated from the voltage)' + (b.level === 'low' ? ' · low' : b.level === 'empty' ? ' · nearly empty' : '') + '.');
+  if (b.days_left !== null && b.days_left !== undefined) lines.push('At the rate of the last few days (' + b.pct_per_day.toFixed(1) + '% a day) it lasts about ' + Math.round(b.days_left) + ' more days.');
+  else if (h.length) lines.push('No estimate yet: it needs a day of readings on battery since the last charge (' + h.length + ' readings kept).');
+  else lines.push('No readings yet. The device keeps one at each wake while it sleeps between refreshes on battery.');
+  if (h.length){
+    var last = h.slice(-6).reverse().map(function(e){ return clock(e[0]) + ' ' + (e[1] / 1000).toFixed(2) + ' V ' + e[2] + '%' + (e[3] ? ' (USB)' : ''); });
+    lines.push('<span class="muted">Latest: ' + esc(last.join(' · ')) + '</span>');
+  }
+  if (p.sleep_mode && p.next_refresh > 0 && !p.usb) lines.push('<span class="muted">Next refresh about ' + esc(clock(p.next_refresh)) + '.</span>');
+  $('bat-report').innerHTML = lines.map(function(l){ return '<div>' + l + '</div>'; }).join('');
+}
+function renderForm(){
+  renderEditor(); renderWalletGlobals(); renderMempoolForm(); renderDisplayForm();
+}
+
+/* ================= rendering: areas that follow the device ================= */
+var PILLS = { setup:['warn','Setup mode'], nowallet:['warn','No wallet'], starting:['warn','Starting'], syncing:['warn','Syncing'], offline:['bad','Node unreachable'],
+              connecting:['warn','Connecting to Wi-Fi'], refreshing:['warn','Refreshing'],
+              partial:['warn','Some wallets not updated'], waiting:['warn','Waiting for the Liquid node'] };
+var LQ_WHY = { 'liquid-syncing':'Syncing', 'liquid-starting':'Starting', 'liquid-busy':'Busy', 'liquid-unreachable':'Unreachable', 'liquid-login':'Refused the login',
+               'liquid-denied':'Denied access', 'liquid-chain':'On another chain', 'liquid-pruned':'Pruned', 'liquid-error':'Error', 'liquid-not-set':'Not set' };
+/* What the pill says: the overall status, worded for what is actually wrong. */
+function pillFor(){
+  var list = (st && st.sources) || [], why = function(w){ return list.some(function(x){ return x.why === w; }); };
+  if (st.status === 'nowallet' && list.length) return why('liquid-not-set') ? ['warn', 'Liquid node not set'] : ['warn', 'Wallet needs fixing'];
+  if (st.status === 'offline' && st.net && !st.net.connected && !st.net.setup_ap) return ['bad', 'No Wi-Fi'];
+  if (st.status === 'offline'){
+    var hard = list.filter(function(x){ return (x.status === 'stale' || x.status === 'failed') && !/^liquid-(syncing|starting|busy)$/.test(x.why); })[0];
+    if (hard && hard.why === 'liquid-not-set') return ['warn', 'Liquid node not set'];
+    if (hard && /^liquid-/.test(hard.why)) return ['bad', 'Liquid node: ' + (LQ_WHY[hard.why] || 'error').toLowerCase()];
+  }
+  return PILLS[st.status];
+}
+/* Sleeping between refreshes on battery, seen from an open page: asleep (no answer), or awake only for a refresh
+   (refresh_only: it answers, but sleeps again as soon as the refresh is done; this page's own requests do not
+   keep it awake). The numbers and picture shown are from its last answer. */
+function asleepText(p, refreshing){
+  var now = Date.now() / 1000, every = p.interval_minutes ? ' every ' + (p.interval_minutes % 60 ? p.interval_minutes + ' minutes' :
+    p.interval_minutes === 60 ? 'hour' : p.interval_minutes / 60 + ' hours') : '';
+  var wake = ' To use this page, hold KEY on the device for 2 seconds.';
+  if (refreshing) return 'The device woke by itself to refresh and goes back to sleep as soon as that is done, to save its battery. This page shows what it finds.' + wake;
+  return 'The device is asleep' + (lastSeen ? ' since about ' + clock(lastSeen) : '') + ', to save its battery. It wakes by itself' + every +
+    ' to refresh' + (p.next_refresh > now ? ' (next about ' + clock(p.next_refresh) + ')' : '') + ', then sleeps again; this page shows the new numbers when it does.' +
+    wake + ' The page picks it up again as soon as it is awake.';
+}
+function renderState(){
+  var pill = $('dash-pill'), name = saved && saved.device && saved.device.name ? saved.device.name : 'Piggybank';
+  $('dash-name').textContent = name; document.title = name;
+  /* It sleeps between refreshes on battery: no answer then is sleep, not a fault. */
+  var asleep = !online && lastPower && lastPower.sleep_mode && !lastPower.usb;
+  var refreshing = online && lastPower && lastPower.sleep_mode && !lastPower.usb && lastPower.refresh_only;
+  if (!online){ pill.className = 'pill ' + (asleep ? 'warn' : 'bad'); pill.textContent = asleep ? 'Asleep' : 'Device not responding'; }
+  else if (refreshing){ pill.className = 'pill warn'; pill.textContent = 'Awake to refresh'; }
+  else if (st){
+    var pl = pillFor();
+    if (pl){ pill.className = 'pill ' + pl[0]; pill.textContent = pl[1]; }
+    else { pill.className = 'pill good'; pill.textContent = st.last_sync ? 'Synced ' + clock(st.last_sync) : 'Synced'; }
+  }
+  var banner = $('banner'), net = st ? st.net || {} : {};
+  if (joinMsg){ banner.hidden = false; banner.textContent = joinMsg; }
+  else if (asleep || refreshing){ banner.hidden = false; banner.textContent = asleepText(lastPower, refreshing); }
+  else if (st && net.setup_ap && !net.connected){ banner.hidden = false; banner.textContent = 'Setup mode: join this device to your Wi-Fi on the Device tab, then add your wallet.'; }
+  else banner.hidden = true;
+  if (!st || !saved) return;
+
+  var bal = st.balance || {}, inc = saved.wallet.include_unconfirmed, list = saved.sources || [], multi = list.length > 1;
+  /* One row per server, each from the wallets that use it, so a Liquid node problem never reads as the mempool server's. */
+  var res = st.sources || [], btcRes = res.filter(function(x){ return x.kind !== 'liquid'; }), lqRes = res.filter(function(x){ return x.kind === 'liquid'; });
+  /* After a start, nothing is called unreachable before this start has asked (0.5.2): what the rows said before is not news. */
+  var trying = st.status === 'connecting' || st.status === 'refreshing';
+  var srvDown = trying ? null : btcRes.filter(function(x){ return x.why === 'server'; })[0];
+  var node = srvDown ? '<span class="pill bad">Unreachable</span>' : st.status === 'connecting' && btcRes.length ? '<span class="pill warn">Waiting for Wi-Fi</span>'
+    : (st.status === 'syncing' || st.status === 'refreshing') && btcRes.length ? '<span class="pill warn">Checking</span>'
+    : btcRes.some(function(x){ return x.status === 'ok'; }) ? '<span class="pill good">Connected</span>' : btcRes.length ? '<span class="pill warn">Starting</span>'
+    : '<span class="muted">No Bitcoin wallet uses it</span>';
+  var sb = apiBase(saved.mempool.url, saved.mempool.network, firstNetwork());
+  if (sb.ok) node += ' <span class="muted mono">' + esc(sb.host) + '</span>';
+  if (srvDown) node += '<br><span class="muted">' + esc(srvDown.error) + '</span>';
+  var lqNode = '';
+  if (lqRes.length || (saved.liquid && saved.liquid.url)){
+    var lqBad = trying ? null : lqRes.filter(function(x){ return /^liquid-/.test(x.why) && x.status !== 'ok' && x.status !== 'syncing'; })[0];
+    var wait = lqBad && /^liquid-(syncing|starting|busy)$/.test(lqBad.why);
+    if (!(saved.liquid && saved.liquid.url)) lqNode = '<span class="pill warn">Not set</span> <span class="muted">Add it on the Mempool tab.</span>';
+    else if (lqBad) lqNode = '<span class="pill ' + (wait ? 'warn' : 'bad') + '">' + esc(LQ_WHY[lqBad.why] || 'Error') +
+      (lqBad.why === 'liquid-syncing' && lqBad.sync_progress != null ? ' ' + esc(lqBad.sync_progress.toFixed(1)) + '%' : '') + '</span><br><span class="muted">' + esc(lqBad.error) + '</span>';
+    else if (trying && lqRes.length) lqNode = st.status === 'connecting' ? '<span class="pill warn">Waiting for Wi-Fi</span>' : '<span class="pill warn">Checking</span>';
+    else lqNode = lqRes.some(function(x){ return x.status === 'ok' || x.status === 'incomplete'; }) ? '<span class="pill good">Connected</span>' : '<span class="pill warn">Checking</span>';
+    try { if (saved.liquid && saved.liquid.url) lqNode += ' <span class="muted mono">' + esc(new URL(saved.liquid.url).host) + '</span>'; } catch (e) {}
+  }
+  var rows = [];
+  if (!list.length) rows.push(['Balance', '<span class="muted">No wallet yet. Add one on the Wallet tab.</span>']);
+  else if (!st.wallet_ok) rows.push(['Balance', '<span class="muted">' + esc(st.error || 'None of the wallets can be counted yet. See the Wallet tab.') + '</span>']);
+  else if (!st.have_data) rows.push(['Balance', '<span class="muted">' + ((st.status === 'waiting' || st.status === 'offline') && st.error ? esc(st.error)
+    : st.status === 'connecting' ? 'Connecting to Wi-Fi…' : st.status === 'syncing' || st.status === 'refreshing' ? 'First sync in progress…' : 'Not synced yet') + '</span>']);
+  else {
+    var f = fiat(bal.total), fails = Number(bal.sources_failing) || 0;
+    rows.push(['Balance', '<strong>' + fmt(bal.total) + ' sats</strong>' + (f ? ' <span class="muted">≈ ' + esc(f) + '</span>' : '') +
+      (multi ? '<br><span class="muted">Total of ' + bal.sources_counted + ' ' + (bal.sources_counted === 1 ? 'wallet' : 'wallets') +
+        (fails ? ', ' + fails + ' showing ' + (fails === 1 ? 'its' : 'their') + ' last known amount' : '') + '</span>' : '')]);
+    var pend = Number(bal.pending) || 0, note = '';
+    if (pend > 0) note = ', ' + fmt(pend) + ' sats unconfirmed' + (inc ? '' : ' and not counted');
+    else if (pend < 0) note = ', an outgoing payment is unconfirmed';
+    rows.push(['Coins', st.coins_counted + ' unspent' + note]);
+  }
+  var fx = st.fx || {};
+  if (fx.rate > 0) rows.push(['Rate', '1 USD = ' + esc(Number(fx.rate).toFixed(4)) + ' ' + esc(fx.currency) + (fx.date ? ' (' + esc(fx.date) + ')' : '')]);
+  if (st.wallet_ok) rows.push(['Addresses', st.status === 'syncing' ? 'Checking address ' + (st.progress || 1) + '…' : (st.have_data ? st.checked + ' checked, ' + st.used + ' used' : '<span class="muted">Not checked yet</span>')]);
+  rows.push(['Last sync', st.last_sync ? esc(clock(st.last_sync)) + (st.tip ? ' · block ' + fmt(st.tip) : '') : 'Never']);
+  rows.push(['Mempool server', node]);
+  if (lqNode) rows.push(['Liquid node', lqNode]);
+  rows.push(['Wi-Fi', net.connected ? esc(net.ssid) + ' <span class="muted">· ' + esc(String(net.rssi).replace('-', '−')) + ' dBm</span>' : (net.setup_ap ? 'Own setup network <span class="mono">' + esc(net.ap_ssid) + '</span>' : 'Not connected')]);
+  rows.push(['Power', saved.device.power === 'battery' && st.battery ? 'Battery, ' + st.battery.pct + '%' + (saved.device.sleep ? ', sleeping between refreshes' : '') : 'USB']);
+  $('ov-facts').innerHTML = factsHtml(rows);
+  renderPower();
+
+  $('ov-sources-box').hidden = !multi;
+  $('ov-sources').innerHTML = !multi ? '' : list.map(function(src){
+    var r = resultById(src.id) || {}, stt = STATUS[r.status] || STATUS.waiting;
+    return '<tr><td>' + esc(sourceName(src)) + '</td><td class="muted">' + esc(sourceWhat(src)) + '</td><td class="num">' + (r.have_data ? fmt(r.total) : '—') +
+      '</td><td><span class="pill ' + stt[0] + '">' + stt[1] + '</span></td></tr>';
+  }).join('');
+
+  var words = refreshWords(Number(saved.mempool.refresh_seconds) || 600);
+  $('next-refresh').textContent = 'Refreshes on its own every ' + words + '.';
+  var gap = saved.wallet.gap_limit, results = st.sources || [];
+  var descs = list.filter(function(x){ return x.kind === 'btc-desc'; }), addrs = list.filter(function(x){ return x.kind === 'btc-addr'; });
+  var derive;
+  if (!descs.length && !addrs.length) derive = list.length ? 'Nothing to derive yet: Liquid wallets are not counted by this firmware.' : 'Needs a wallet first.';
+  else if (!descs.length) derive = 'Nothing to derive: ' + (addrs.length === 1 ? 'a single address is' : 'single addresses are') + ' used as they are.';
+  else if (descs.length === 1){
+    var r0 = resultById(descs[0].id) || {}, sc = SCRIPTS[r0.script], both = r0.both_chains || saved.wallet.scan_change;
+    derive = 'On the device, from the public key.' + (sc ? ' ' + sc.name + (both ? ', receive and change.' : ', receive only.') : '') + (addrs.length ? ' Single addresses are used as they are.' : '');
+  } else derive = "On the device, from each wallet's public key." + (addrs.length ? ' Single addresses are used as they are.' : '');
+  $('steps').innerHTML = [
+    ['Derive addresses', derive],
+    ['Ask your node', (st.have_data ? st.checked + ' requests' : 'One request per address') + ' to <code>' + esc(sb.ok ? sb.api : '{your server}/api') + '/address/…</code>, stopping after ' + esc(gap) + ' unused in a row.'],
+    ['Add up the coins', (st.have_data ? st.coins_counted + ' unspent ' + (st.coins_counted === 1 ? 'output' : 'outputs') + ' on ' + st.used + ' used ' + (st.used === 1 ? 'address' : 'addresses') : 'Unspent outputs only') +
+      (multi && st.have_data ? ', across ' + bal.sources_counted + ' wallets' : '') + (inc ? ', mempool included.' : ', confirmed only.')],
+    ['Draw the screen', 'Then wait ' + words + ' and repeat.']
+  ].map(function(x){ return '<li><strong>' + x[0] + '</strong><span>' + x[1] + '</span></li>'; }).join('');
+  var coins = st.coins || [], cols = multi ? 5 : 4;
+  $('coins-head').innerHTML = (multi ? '<th>Wallet</th>' : '') + '<th>Path</th><th>Address</th><th class="num">Sats</th><th>Status</th>';
+  $('coin-count').textContent = st.wallet_ok && st.have_data ? String(coins.length) : '';
+  $('coins').innerHTML = !coins.length ? '<tr><td colspan="' + cols + '" class="muted">' + (st.wallet_ok ? (st.have_data ? 'No unspent coins found.' : 'Nothing to show until the first sync finishes.') : 'Nothing to show until a wallet is added.') + '</td></tr>'
+    : coins.map(function(c){
+        var src = sourceById(c.source) || {}, path = src.kind === 'btc-addr' ? '—' : '/' + esc(c.chain) + '/' + esc(c.idx);
+        var tip = (resultById(c.source) || {}).tip || st.tip;
+        var s = c.height > 0 ? (tip >= c.height ? fmt(tip - c.height + 1) + ' confirmations' : 'Confirmed') : '<span class="pill warn">' + (inc ? 'Unconfirmed' : 'Unconfirmed, not counted') + '</span>';
+        return '<tr>' + (multi ? '<td>' + esc(src.kind ? sourceName(src) : '') + '</td>' : '') + '<td class="mono">' + path + '</td><td class="mono" title="' + esc(c.addr) + '">' + esc(shortAddr(c.addr)) +
+          '</td><td class="num">' + fmt(c.sats) + '</td><td>' + s + '</td></tr>';
+      }).join('');
+  $('about').innerHTML = factsHtml([
+    ['Firmware', esc(st.fw)], ['Board', 'ESP32-S3, 16 MB flash, 8 MB PSRAM'],
+    ['Wi-Fi address', '<span class="mono">' + esc(net.mac) + '</span>'], ['IP address', net.ip ? '<span class="mono">' + esc(net.ip) + '</span>' : 'None'],
+    ['Free memory', ((Number(st.heap) || 0) / 1048576).toFixed(1) + ' MB'], ['Running for', uptime(st.uptime)]
+  ]);
+  $('log').textContent = (st.log || []).join('\n') || 'Nothing logged yet.';
+  /* A face change is saved at once, but the display shows a status message until there is a balance to show. */
+  var nodata = !st.have_data && !(net.setup_ap && !net.connected);
+  var lqSync = (st.sources || []).filter(function(x){ return x.why === 'liquid-syncing'; })[0];
+  $('face-nodata').hidden = !nodata;
+  $('face-nodata').textContent = !nodata ? '' : lqSync
+    ? 'The display shows that the Liquid node is still syncing, and switches to the face chosen here as soon as there is a balance to show.'
+    : 'There is no balance to show yet, so the display shows a status message for now and switches to the face chosen here once there is one.';
+  $('json').textContent = JSON.stringify(saved, null, 2);
+  renderSources();
+}
+
+/* ================= preview image ================= */
+var shotBusy = false;
+function refreshShot(){
+  if (shotBusy || document.hidden) return;
+  shotBusy = true;
+  var im = new Image(), src = '/screen.bmp?t=' + Date.now();
+  im.onload = function(){
+    shotBusy = false;
+    var els = document.querySelectorAll('img.shot');
+    for (var i = 0; i < els.length; i++) els[i].src = src;
+  };
+  im.onerror = function(){ shotBusy = false; };
+  im.src = src;
+}
+function shotSoon(){ setTimeout(refreshShot, 600); setTimeout(refreshShot, 2200); }
+
+/* ================= loading ================= */
+function loadState(){
+  if (stateBusy) return Promise.resolve();   // one at a time: the device answers slowly while it runs a test
+  stateBusy = true;
+  return api('GET', '/api/state').then(function(j){
+    stateBusy = false;
+    if (!j || j.status === undefined) throw new Error('bad state');
+    st = j; online = true; lastPower = j.power || null; lastSeen = Date.now() / 1000;
+    if (firstState){ firstState = false; if (j.net && j.net.setup_ap && !j.net.connected) showTab('device'); }
+    if (joinMsg && j.net && j.net.connected && !j.net.setup_ap) joinMsg = '';
+    /* The settings changed (here, by the KEY button, in another browser or over USB): read them again. */
+    if (booted && j.config_gen !== seenGen){ seenGen = j.config_gen; loadConfig().catch(function(){}); }
+    renderState(); if (booted) renderMempoolForm();
+  }).catch(function(){ stateBusy = false; online = false; renderState(); });
+}
+/* Reads the settings back after this page changed them. */
+function rereadConfig(){ seenGen = null; loadState(); }
+function loadConfig(){
+  if (cfgBusy){ cfgAgain = true; return Promise.resolve(); }
+  cfgBusy = true;
+  return api('GET', '/api/config').then(function(j){
+    cfgBusy = false;
+    if (!j || !j.wallet || !j.device) throw new Error('bad config');
+    saved = j; fillForm(j); booted = true; renderForm(); scheduleCheck(true); renderState();
+    if (cfgAgain){ cfgAgain = false; loadConfig().catch(function(){}); }
+  }, function(e){ cfgBusy = false; throw e; });
+}
+function boot(){
+  fetch('/zones.json').then(function(r){ return r.json(); }).then(function(z){
+    zones = z;
+    $('tz-list').innerHTML = Object.keys(z).map(function(k){ return '<option value="' + esc(k) + '">'; }).join('');
+  }).catch(function(){});
+  loadConfig().catch(function(){ online = false; renderState(); setTimeout(function(){ if (!booted) loadConfig().catch(function(){}); }, 3000); });
+  loadState(); refreshShot();
+  setInterval(function(){
+    if (document.hidden) return;
+    loadState(); refreshShot();
+    if (!booted) loadConfig().catch(function(){});
+  }, 3000);
+}
+
+/* ================= device-side check of the editor's text ================= */
+function scheduleCheck(now){
+  clearTimeout(chkTimer);
+  if (!ed || !det || !det.kind || !det.ok){ chk = null; chkKey = ''; return; }
+  var key = edKey();
+  if (chk && chkKey === key && (chk.done ? !chk.net : true)) return;
+  chk = { done:false }; chkKey = key;
+  chkTimer = setTimeout(function(){
+    api('POST', '/api/check', { text:key.slice(0, key.lastIndexOf('|')), script_type:key.slice(key.lastIndexOf('|') + 1) }).then(function(j){
+      if (chkKey !== key) return;
+      j.done = true; chk = j; renderEditor();
+    }).catch(function(){ if (chkKey !== key) return; chk = { done:true, net:true }; renderEditor(); });
+  }, now ? 0 : 500);
+}
+
+/* ================= actions ================= */
+var toastTimer = null;
+function toast(msg, long){ var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.hidden = true; }, long ? 7000 : 3400); }
+function busy(btn, on, label){ if (!btn) return; if (on){ btn.dataset.label = btn.textContent; btn.textContent = label; btn.disabled = true; } else { btn.textContent = btn.dataset.label || btn.textContent; btn.disabled = false; } }
+
+/* Saves the edited fields of one tab, and nothing else. A tab can hold more than one settings section
+   (the Mempool tab: mempool and liquid); each edited field goes in its own section. */
+function saveSection(tab, btn){
+  if (!booted) return toast('Still loading the settings from the device.');
+  var keys = tabDirtyKeys(tab), body = {};
+  if (!keys.length) return toast('Nothing to save. This tab already matches the device.');
+  keys.forEach(function(k){ var p = k.split('.'); (body[p[0]] = body[p[0]] || {})[p[1]] = formValue(k); });
+  if (body.device){
+    var part = body.device;
+    $('tz-msg').innerHTML = '';
+    if ('timezone' in part){
+      var posix = tzPosix(part.timezone);
+      if (!posix){
+        $('tz-msg').innerHTML = msgs([zones ? 'That time zone is not in the list. Pick one such as Europe/London or America/New_York.' : 'The time zone list did not load, so a new zone cannot be saved yet. Reload the page and try again.'], 'e', 'Fix');
+        $('v-tz').focus();
+        return toast('Not saved: fix the time zone first.');
+      }
+      part.tz_posix = posix;
+    }
+  }
+  var wasSetup = st && st.net && st.net.setup_ap && !st.net.connected, unitBefore = saved.display.unit;
+  busy(btn, true, 'Saving…');
+  api('POST', '/api/config', body).then(function(j){
+    busy(btn, false);
+    if (!j.ok) return toast('Not saved. ' + (j.error || ''), true);
+    /* These fields now match the device, unless they were edited again while saving. */
+    keys.forEach(function(k){
+      var p = k.split('.');
+      if (!same(formValue(k), body[p[0]][p[1]])) return;
+      delete dirty[k];
+      if (SECRET[k]) $(SECRET[k]).value = ''; else (saved[p[0]] = saved[p[0]] || {})[p[1]] = body[p[0]][p[1]];
+    });
+    renderDirty();
+    if (j.wifi_changed){
+      joinMsg = 'The device is joining ' + ($('v-ssid').value.trim() || 'your network') + '. Reconnect this phone or computer to that network and open http://' + (formValue('device.hostname') || 'piggybank') + '.local';
+      renderState();
+      toast(wasSetup ? 'Saved. The device is leaving setup mode.' : 'Saved. The device is switching networks.', true);
+    } else if (body.mempool && 'fiat' in body.mempool && isFiatUnit(unitBefore) && body.mempool.fiat !== unitBefore){
+      /* The device puts a fiat display unit back to sats when the price currency no longer matches it. */
+      var fiatNow = body.mempool.fiat;
+      toast(fiatNow === 'off' ? 'Fiat is off, so the display shows amounts in sats again.' : 'The price is now in ' + fiatNow + ', so the display shows amounts in sats again.', true);
+    } else if (body.liquid) toast('Saved. The device checks the Liquid wallets with these node settings.');
+    else toast('Saved. The display refreshes with the new settings.');
+    shotSoon();
+    rereadConfig();
+  }).catch(function(){ busy(btn, false); toast(NOREPLY, true); });
+}
+/* Display settings apply as soon as they change, sending only the one that changed. */
+function applyDisplay(key){
+  if (!booted) return;
+  var name = key.slice('display.'.length), v = formValue(key);
+  if (v === undefined) return;
+  var body = { display:{} }, keys = [key];
+  body.display[name] = v;
+  /* A fiat unit needs the price in that same currency, so both change in one request. */
+  if (name === 'unit' && isFiatUnit(v)){ body.mempool = { fiat:v }; $('m-fiat').value = v; keys.push('mempool.fiat'); renderMempoolForm(); }
+  keys.forEach(function(k){ dirty[k] = true; });   // until the device has it
+  renderDirty();
+  function done(ok){
+    keys.forEach(function(k){ var p = k.split('.'); if (!ok || same(formValue(k), body[p[0]][p[1]])) delete dirty[k]; });
+    if (!ok) fillForm(saved);   // put the controls back to what the device has
+    renderDirty(); renderForm();
+  }
+  api('POST', '/api/config', body).then(function(j){
+    if (!j.ok){ toast('The display setting was not applied. ' + (j.error || ''), true); return done(false); }
+    saved.display[name] = v;
+    if (body.mempool) saved.mempool.fiat = v;
+    done(true);
+    shotSoon(); renderState();
+    rereadConfig();
+  }).catch(function(){ toast(NOREPLY, true); done(false); });
+}
+
+document.addEventListener('input', function(e){
+  var el = e.target, key = keyOf(el);
+  if (el.id === 'w-change' && !el.disabled) scanPref = el.checked;
+  if (el.id === 'v-tz') $('tz-msg').innerHTML = '';
+  if (key && key.indexOf('display.') !== 0){ markDirty(key); renderDirty(); }
+  if (!booted) return;
+  renderForm();
+  if (el.id === 'e-text' || el.id === 'e-script') scheduleCheck(false);
+  if (el.id === 'e-label' || el.id === 'e-text' || el.id === 'e-script') renderDirty();
+});
+document.addEventListener('change', function(e){
+  var el = e.target, key = keyOf(el);
+  if (el.id === 'w-change' && !el.disabled) scanPref = el.checked;
+  if (key && key.indexOf('display.') !== 0){ markDirty(key); renderDirty(); }
+  if (!booted) return;
+  renderForm();
+  if (el.id === 'e-text' || el.id === 'e-script') scheduleCheck(false);
+  if (el.id === 'e-label' || el.id === 'e-text' || el.id === 'e-script') renderDirty();
+  if (key.indexOf('display.') === 0) applyDisplay(key);
+});
+
+/* ================= the wallet list: add, edit, remove, reorder ================= */
+/* Each change names one wallet by its id (or, for a new order, lists every id the page knows). A page that
+   is out of date cannot undo another page's change: the device refuses with "stale" and the page reloads. */
+function sourceOp(body, btn, label, done){
+  if (!booted) return toast('Still loading the settings from the device.');
+  busy(btn, true, label);
+  api('POST', '/api/config', body).then(function(j){
+    busy(btn, false);
+    if (!j.ok){ toast((j.stale ? '' : 'Not saved. ') + (j.error || ''), true); rereadConfig(); return; }
+    done(j); renderSources(); renderDirty(); shotSoon(); rereadConfig();
+  }).catch(function(){ busy(btn, false); toast(NOREPLY, true); });
+}
+function saveEditor(btn){
+  if (!ed) return;
+  var ch = edChanges(), mode = ed.mode;
+  if (mode === 'add' && !ch.text) return toast('Paste a wallet descriptor, an extended public key or an address first.');
+  if (!Object.keys(ch).length) return toast('Nothing to save. This wallet already matches the device.');
+  if (mode === 'add' && (saved.sources || []).length >= (saved.max_sources || 6)) return toast('Six is the most this device adds up. Remove one first.', true);
+  var body = {};
+  if (mode === 'add') body.source_add = ch;
+  else body.source_update = Object.assign({ id:ed.id }, ch);
+  sourceOp(body, btn, 'Saving…', function(){
+    closeEditor();
+    toast(mode === 'add' ? 'Added. The device is checking it now.' : (ch.text || ch.script_type) ? 'Saved. The device is checking this wallet again.' : 'Saved.');
+  });
+}
+$('btn-add').addEventListener('click', function(){ openEditor(0); });
+$('btn-e-cancel').addEventListener('click', closeEditor);
+$('btn-e-save').addEventListener('click', function(){ saveEditor(this); });
+$('src-list').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!b || b.disabled) return;
+  var id = Number(b.closest('.src').dataset.id), act = b.dataset.act;
+  if (act === 'edit') openEditor(id);
+  else if (act === 'remove'){ removing = id; renderSources(); }
+  else if (act === 'remove-no'){ removing = null; renderSources(); }
+  else if (act === 'remove-yes'){
+    var name = sourceName(sourceById(id) || {});
+    sourceOp({ source_remove:id }, b, 'Removing…', function(){
+      removing = null;
+      saved.sources = (saved.sources || []).filter(function(x){ return x.id !== id; });
+      if (ed && ed.mode === 'edit' && ed.id === id) closeEditor();
+      toast('Removed ' + name + '. The total no longer counts it.');
+    });
+  } else if (act === 'up' || act === 'down'){
+    var ids = (saved.sources || []).map(function(x){ return x.id; }), i = ids.indexOf(id), j = i + (act === 'up' ? -1 : 1);
+    if (i < 0 || j < 0 || j >= ids.length) return;
+    ids.splice(j, 0, ids.splice(i, 1)[0]);
+    sourceOp({ source_order:ids }, b, '…', function(){
+      saved.sources = ids.map(sourceById);
+      toast('Moved. The Details face and the deposit code follow this order.');
+    });
+  }
+});
+
+var tabs = document.querySelectorAll('.tabs button');
+function showTab(name){
+  for (var i = 0; i < tabs.length; i++){ var on = tabs[i].dataset.tab === name; tabs[i].setAttribute('aria-selected', on ? 'true' : 'false'); $('p-' + tabs[i].dataset.tab).hidden = !on; }
+}
+for (var ti = 0; ti < tabs.length; ti++) tabs[ti].addEventListener('click', function(){ showTab(this.dataset.tab); });
+var saves = document.querySelectorAll('[data-save]');
+for (var si = 0; si < saves.length; si++) saves[si].addEventListener('click', function(){ saveSection(this.dataset.save, this); });
+
+$('btn-awake').addEventListener('click', function(){
+  var btn = this;
+  busy(btn, true, 'Asking…');
+  api('POST', '/api/awake', { minutes:30 }).then(function(j){
+    busy(btn, false);
+    if (!j.ok) return toast('The device did not take it. ' + (j.error || ''), true);
+    if (j.power) { st.power = j.power; renderPower(); }
+    toast('The device stays awake until ' + clock(sleepsAt(j.power)) + '.');
+  }).catch(function(){ busy(btn, false); toast(NOREPLY, true); });
+});
+$('btn-refresh').addEventListener('click', function(){
+  var b = this; busy(b, true, 'Refreshing…');
+  api('POST', '/api/refresh').then(function(j){
+    busy(b, false); toast(j.ok ? 'Refresh started.' : 'Could not start a refresh. ' + (j.error || ''));
+    loadState(); shotSoon();
+  }).catch(function(){ busy(b, false); toast(NOREPLY, true); });
+});
+$('btn-test').addEventListener('click', function(){
+  var b = this, box = $('test-result'), u = formUrl();
+  if (!u.ok){ box.innerHTML = '<div class="result err">' + msgs([u.msg], 'e', 'Fix') + '</div>'; return; }
+  busy(b, true, 'Testing…');
+  box.innerHTML = '<div class="result"><span class="muted">Asking ' + esc(u.host) + '. A slow server can take up to a minute to answer.</span></div>';
+  /* Tests what is in the form now, saved or not. */
+  api('POST', '/api/test', { url:$('m-url').value.trim(), network:$('m-net').value, tls:$('m-tls').value, ca_pem:$('m-ca').value,
+                             fiat:$('m-fiat').value, fx_url:$('m-fx').value.trim() }).then(function(j){
+    busy(b, false);
+    var steps = j.steps || [], html = steps.map(function(s){ return msgs([s.text], s.ok ? 'g' : 'e', s.ok ? 'OK' : 'Fix'); }).join('');
+    if (!steps.length) html = msgs([j.ok ? 'The server answered.' : (j.error || 'The test could not run.')], j.ok ? 'g' : 'e', j.ok ? 'OK' : 'Fix');
+    box.innerHTML = '<div class="result ' + (j.ok ? 'ok' : 'err') + '">' + html + '</div>';
+  }).catch(function(){ busy(b, false); box.innerHTML = '<div class="result err">' + msgs([NOREPLY], 'e', 'Fix') + '</div>'; });
+});
+$('btn-ltest').addEventListener('click', function(){
+  var b = this, box = $('ltest-result'), url = String($('l-url').value).trim();
+  if (!/^https?:\/\/[^\/]+/i.test(url)){ box.innerHTML = '<div class="result err">' + msgs(['Enter the node address first, for example http://192.0.2.10:7041.'], 'e', 'Fix') + '</div>'; return; }
+  busy(b, true, 'Testing…');
+  box.innerHTML = '<div class="result"><span class="muted">Asking the node. This takes a few seconds.</span></div>';
+  /* What is in the form now; the stored password unless a new one is typed. */
+  var q = { url:url, rpc_user:String($('l-user').value).trim() };
+  if ($('l-pass').value) q.rpc_pass = $('l-pass').value;
+  api('POST', '/api/test-liquid', q).then(function(j){
+    busy(b, false);
+    var steps = j.steps || [], html = steps.map(function(x){ return msgs([x.text], x.ok ? 'g' : 'e', x.ok ? 'OK' : 'Fix'); }).join('');
+    if (!steps.length) html = msgs([j.error || 'The test could not run.'], 'e', 'Fix');
+    box.innerHTML = '<div class="result ' + (j.ok ? 'ok' : 'err') + '">' + html + '</div>';
+  }).catch(function(){ busy(b, false); box.innerHTML = '<div class="result err">' + msgs([NOREPLY], 'e', 'Fix') + '</div>'; });
+});
+$('btn-scan').addEventListener('click', function(){
+  var b = this, list = $('ssid-list'), msg = $('scan-msg');
+  busy(b, true, 'Scanning…'); msg.hidden = false; msg.textContent = 'Looking for networks. This takes a few seconds.';
+  api('GET', '/api/wifi/scan').then(function(j){
+    busy(b, false);
+    var seen = {}, nets = (j.networks || []).filter(function(n){ return n && n.ssid; }).sort(function(a, c){ return c.rssi - a.rssi; })
+      .filter(function(n){ if (seen[n.ssid]) return false; seen[n.ssid] = 1; return true; });
+    if (!nets.length){ list.hidden = true; msg.textContent = j.error || 'No networks found. Move the device closer to your router and scan again, or type the name.'; return; }
+    list.hidden = false;
+    list.innerHTML = nets.map(function(n){ return '<button class="btn small" type="button" data-ssid="' + esc(n.ssid) + '">' + esc(n.ssid) + (n.secure ? '' : ' (open)') + ' <span class="muted">' + esc(String(n.rssi).replace('-', '−')) + '</span></button>'; }).join('');
+    msg.textContent = 'Pick your network, then enter its password. Stronger signals are listed first.';
+  }).catch(function(){ busy(b, false); msg.textContent = NOREPLY; });
+});
+$('ssid-list').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-ssid]') : null; if (!b) return;
+  $('v-ssid').value = b.dataset.ssid; markDirty('device.wifi_ssid'); renderDirty(); $('v-wpass').focus();
+});
+$('btn-rmpass').addEventListener('click', function(){
+  api('POST', '/api/config', { device:{ password:'' } }).then(function(j){
+    toast(j.ok ? 'Dashboard password removed.' : 'Could not remove the password. ' + (j.error || ''), !j.ok);
+    rereadConfig();
+  }).catch(function(){ toast(NOREPLY, true); });
+});
+$('btn-reboot').addEventListener('click', function(){
+  api('POST', '/api/restart').then(function(j){ toast(j.ok ? 'Restarting. The dashboard is back in a few seconds.' : 'Could not restart. ' + (j.error || ''), true); })
+    .catch(function(){ toast(NOREPLY, true); });
+});
+$('btn-export').addEventListener('click', function(){
+  api('GET', '/api/config').then(function(j){
+    var a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(j, null, 2)], { type:'application/json' }));
+    a.href = url; a.download = 'piggybank-settings.json'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  }).catch(function(){ toast(NOREPLY, true); });
+});
+$('btn-reset').addEventListener('click', function(){ $('reset-confirm').hidden = false; });
+$('btn-reset-no').addEventListener('click', function(){ $('reset-confirm').hidden = true; });
+$('btn-reset-yes').addEventListener('click', function(){
+  $('reset-confirm').hidden = true;
+  api('POST', '/api/factory-reset').then(function(j){
+    if (!j.ok) return toast('Could not reset. ' + (j.error || ''), true);
+    joinMsg = 'Erased. The device is restarting in setup mode. Join the Wi-Fi network shown on its screen to set it up again.'; renderState();
+  }).catch(function(){ toast(NOREPLY, true); });
+});
+$('btn-fw').addEventListener('click', function(){ $('fw-file').value = ''; $('fw-file').click(); });
+$('fw-file').addEventListener('change', function(){
+  var f = this.files && this.files[0]; if (!f) return;
+  var box = $('fw-msg'), b = $('btn-fw'), sent = false;
+  function say(text, cls, tag){ box.innerHTML = '<div class="result' + (cls === 'e' ? ' err' : cls === 'g' ? ' ok' : '') + '">' + (tag ? msgs([text], cls, tag) : '<span class="muted">' + esc(text) + '</span>') + '</div>'; }
+  if (f.size < 100000 || f.size > 4194304) return say('That file is ' + fmt(f.size) + ' bytes, which is not the size of a firmware image for this device.', 'e', 'Fix');
+  busy(b, true, 'Uploading…'); say('Uploading ' + f.name + '… 0%');
+  var x = new XMLHttpRequest();
+  x.open('POST', '/api/ota'); x.setRequestHeader('Content-Type', 'application/octet-stream');
+  x.upload.onprogress = function(e){ if (e.lengthComputable){ sent = e.loaded >= e.total; say('Uploading ' + f.name + '… ' + Math.round(e.loaded / e.total * 100) + '%. Keep this page open.'); } };
+  x.onload = function(){
+    busy(b, false);
+    var j; try { j = JSON.parse(x.responseText); } catch (e) { j = { ok:false, error:'Unexpected reply from the device (' + x.status + ').' }; }
+    if (j.ok) say('Installed. The device is restarting and this page reconnects by itself.', 'g', 'OK');
+    else say('The update was not installed. ' + (j.error || ''), 'e', 'Fix');
+  };
+  x.onerror = function(){
+    busy(b, false);
+    if (sent) say('The upload finished but the device did not confirm. If it restarts, the update worked; check the firmware version below.', 'w', 'Note');
+    else say('The upload was interrupted. The old firmware is still running; try again.', 'e', 'Fix');
+  };
+  x.send(f);
+});
+document.addEventListener('visibilitychange', function(){ if (!document.hidden){ loadState(); refreshShot(); } });
+
+renderForm(); renderState(); boot();
+})();
+</script>
+</body>
+</html>
