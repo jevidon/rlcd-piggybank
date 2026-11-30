@@ -340,6 +340,7 @@ void net_get_info(net_info_t *out)
     out->connected = host_net_connected;
     out->joining = !host_net_connected && host_net_joining;
     out->rssi = -58;
+    strcpy(out->ssid, "HomeNet");          // made-up network name, as in the fixtures
     strcpy(out->hostname, "piggybank");
     strcpy(out->ip, "192.0.2.10");
 }

@@ -1,8 +1,51 @@
 # RLCD Piggybank
 
-A watch-only Bitcoin "piggy bank" for the Waveshare ESP32-S3-RLCD-4.2. It adds up the on-chain balances of up to six wallets and addresses, shows the total on the 4.2-inch reflective LCD, and serves a small settings dashboard on your network. All lookups go to your own mempool instance, except the NZD exchange rate (see below).
+**A piggy bank for bitcoin: it sits on a shelf and shows how much is in it.**
 
-The device holds public keys only. It can see balances and can never spend.
+<p align="center">
+  <img src="docs/images/case-concept.png" width="720" alt="A white pig-shaped case with a reflective LCD in its side showing a balance of $17.28, 12,345 sats, and the bitcoin price beneath">
+</p>
+
+Piggybank is firmware for the Waveshare ESP32-S3-RLCD-4.2, a small Wi-Fi board with a 4.2-inch reflective LCD. You give it the public keys of your wallets. It adds up what they hold and keeps the total on a screen that reads like paper, needs no backlight and holds its picture while the device sleeps. Everything is looked up on your own mempool instance and Liquid node, so no outside service learns which addresses are yours.
+
+- **Watch-only.** The device holds public keys and addresses, never private keys. It can see balances and can never spend.
+- **Your own nodes.** Balances come from your self-hosted mempool instance, and Liquid balances from your own Elements node. The only request to a public service is a daily USD to NZD rate, and only if you show amounts in NZD (the clock's time server aside).
+- **Bitcoin and Liquid, up to six wallets.** Paste a descriptor, an xpub, a single address or a Liquid `ct(...)` descriptor; the device works out which it is and adds them into one total.
+- **Five faces.** Balance, Savings goal, Deposit QR, Details and Price, in sats, BTC, USD or NZD. A button steps through them.
+- **Runs on a battery.** On an 18650 cell it sleeps between refreshes with the picture still showing, and wakes on a timer or a button press. How long a charge lasts has not been measured yet.
+- **Set up from a browser.** The device serves its own dashboard on your network. There is no app, no account and no cloud.
+
+## What it looks like
+
+Every figure in these pictures is made-up sample data.
+
+### The display
+
+The panel is 400 × 300 pixels in two colours. These are the five faces exactly as the firmware draws them.
+
+| Balance | Savings goal |
+|:-:|:-:|
+| <img src="docs/images/display-balance.png" width="400" alt="Balance face: $17.28 in large figures, 12,345 sats beneath, and the bitcoin price below a rule"> | <img src="docs/images/display-goal.png" width="400" alt="Savings goal face: a piggy bank drawing beside a progress bar at 12.3% of a goal"> |
+| **Deposit QR** | **Details** |
+| <img src="docs/images/display-deposit.png" width="400" alt="Deposit face: a QR code beside the wallet's next receive address"> | <img src="docs/images/display-stats.png" width="400" alt="Details face: balance, sats, coin count, unconfirmed amount, price and fee rate as a list"> |
+| **Price** | |
+| <img src="docs/images/display-price.png" width="400" alt="Price face: the bitcoin price in large figures with the balance small beneath"> | The Price face is the Balance face turned round, so one button press flips between what you have and what it is worth. |
+
+### The dashboard
+
+The device serves this page itself. The Overview shows what is on the display, each wallet's amount and every coin found. These pictures come from the on-computer emulator in `tests/host/`, which runs the firmware's own web server against a stand-in mempool server.
+
+<p align="center">
+  <img src="docs/images/dashboard-overview.png" width="800" alt="Dashboard Overview tab: a live copy of the display, a total of 2,199,458 sats across three wallets, and a table of the coins found">
+</p>
+
+| Wallet tab | Display tab |
+|:-:|:-:|
+| <img src="docs/images/dashboard-wallet.png" width="400" alt="Wallet tab: three wallets with their amounts, the gap limit and the savings goal"> | <img src="docs/images/dashboard-display.png" width="400" alt="Display tab: face picker, layout, price and battery settings"> |
+
+### The case
+
+The picture at the top is the concept for "Truffle", a 3D-printable pig-shaped case that is still being designed. The print files are not in this repository yet.
 
 ## How it works
 
