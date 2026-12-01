@@ -1,0 +1,12 @@
+# The library's machine: an Original Prusa i3 MK3, PLA, one colour per print.
+# nurb 0.26.0 ships no MK3 profile (its Prusas are prusa_mini, prusa_mk4s, prusa_xl).
+# prusa_mk4s is the nearest: the same 250 x 210 bed. The MK3's own build volume
+# overrides it below, because the MK3 is 10mm shorter in Z than the MK4S.
+profile = "prusa_mk4s"
+bed = [250.0, 210.0, 210.0]
+material = "pla"
+# The user's rule for this project: no bridge longer than 15mm.
+bridge_limit = 15.0
+
+[export]
+formats = ["stl"]

@@ -1,0 +1,202 @@
+# Waveshare ESP32-S3-RLCD-4.2 (V1), in the device frame:
+# +X right and +Y up as you look at the screen, +Z toward the viewer,
+# origin at the centre of the screen's picture area. Millimetres.
+# Ranges are [min, max].
+
+[glass_x]
+value = [-43.9, 47.1]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[glass_y]
+value = [-33.8, 33.8]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[glass_z]
+value = [-0.75, 0.75]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (front of glass is +0.75; fragile)"
+
+[picture_width]
+value = 84.8
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (active area, centred on origin)"
+
+[picture_height]
+value = 63.6
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (active area, centred on origin)"
+
+[pcb_x]
+value = [-44.66, 47.86]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[pcb_y]
+value = [-34.56, 34.56]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[pcb_z]
+value = [-3.0, -1.4]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[standoff_x]
+value = [-41.15, 44.35]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (M2.5 brass standoff centres, pattern 85.5 x 62.1)"
+
+[standoff_y]
+value = [-31.05, 31.05]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[standoff_dia]
+value = 5.5
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[standoff_z]
+value = [-10.0, -3.0]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (soldered to the PCB, threaded from the back)"
+
+[back_plate_x]
+value = [-44.65, 47.85]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (acrylic back plate)"
+
+[back_plate_y]
+value = [-35.55, 34.55]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[back_plate_z]
+value = [-12.75, -10.0]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (2.75 thick; stock screw heads sit proud of the back face)"
+
+[battery_holder_x]
+value = [-41.9, 45.1]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (18650 holder bounding box)"
+
+[battery_holder_y]
+value = [-29.95, -8.85]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[battery_holder_back_z]
+value = -18.2
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (back surface of the empty holder)"
+
+[cell_back_z]
+value = -22.5
+unit = "mm"
+how = "estimated, not measured: 18650 cell (dia 18.5, axis along X, centre about Y -19.4, Z -13) seated in the holder; the STEP has no cell"
+provisional = true
+
+[cell_dia]
+value = 18.5
+unit = "mm"
+how = "18650 nominal diameter; real cells run 18.3 to 18.7"
+provisional = true
+
+[cell_centre_y]
+value = -19.4
+unit = "mm"
+how = "estimated from the holder's centre line in the Waveshare V1 STEP, 2025-12-08; no cell in the model"
+provisional = true
+
+[button_x]
+value = [-8.4, 1.6, 11.6]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (KEY, PWR, BOOT side-press switch centres)"
+
+[button_tip_y]
+value = 34.4
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (about; actuators pressed in -Y)"
+
+[button_z]
+value = [-4.8, -2.6]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (switch body, centre -3.7)"
+
+[button_width]
+value = 4.55
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[usb_x]
+value = [40.1, 47.8]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (USB-C socket, mouth at X 47.8)"
+
+[usb_y]
+value = [-4.8, 4.8]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[usb_z]
+value = [-6.25, -2.1]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (centre -4.2)"
+
+[sd_x]
+value = [31.8, 46.8]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (microSD slot; not used, may be covered)"
+
+[sd_y]
+value = [11.1, 27.2]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[sd_z]
+value = [-4.85, -2.4]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[speaker_x]
+value = [-18.4, 21.6]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (fires toward the back)"
+
+[speaker_y]
+value = [-4.0, 26.0]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[speaker_z]
+value = [-10.0, -6.5]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[header_x]
+value = [-9.0, 12.0]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (2x8 header)"
+
+[header_y]
+value = [-4.0, 2.6]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[header_back_z]
+value = -11.7
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"
+
+[antenna_x]
+value = [-44.0, -37.0]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08 (Wi-Fi antenna; keep metal away)"
+
+[antenna_y]
+value = [3.5, 21.5]
+unit = "mm"
+how = "Waveshare ESP32-S3-RLCD-4.2 V1 STEP, 2025-12-08"

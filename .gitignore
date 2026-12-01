@@ -7,3 +7,9 @@ dependencies.lock
 
 # build and flash logs (they hold local paths and the board's address)
 *.log
+
+# The case's print files are exported into case/build and are committed;
+# nurb's build cache there is not.
+!case/build/
+case/build/fingerprints.json
+__pycache__/

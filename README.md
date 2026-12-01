@@ -3,7 +3,7 @@
 **A piggy bank for bitcoin: it sits on a shelf and shows how much is in it.**
 
 <p align="center">
-  <img src="docs/images/case-concept.png" width="720" alt="A white pig-shaped case with a reflective LCD in its side showing a balance of $17.28, 12,345 sats, and the bitcoin price beneath">
+  <img src="docs/images/case-truffle.png" width="720" alt="A white pig-shaped case with rounded ears and a grey bitcoin coin on its back, standing in a grey base, with a reflective LCD in its side showing a balance of $17.28, 12,345 sats, and the bitcoin price beneath">
 </p>
 
 Piggybank is firmware for the Waveshare ESP32-S3-RLCD-4.2, a small Wi-Fi board with a 4.2-inch reflective LCD. You give it the public keys of your wallets. It adds up what they hold and keeps the total on a screen that reads like paper, needs no backlight and holds its picture while the device sleeps. Everything is looked up on your own mempool instance and Liquid node, so no outside service learns which addresses are yours.
@@ -45,7 +45,9 @@ The device serves this page itself. The Overview shows what is on the display, e
 
 ### The case
 
-The picture at the top is the concept for "Truffle", a 3D-printable pig-shaped case that is still being designed. The print files are not in this repository yet.
+The picture at the top is "Truffle", a 3D-printable pig-shaped case, rendered from its CAD model with the firmware's Balance face on the screen. The coin on its back is the button that changes faces, and the pig leans back in its base so the screen tilts up toward you. It prints as seven parts, each under four hours on a Prusa i3 MK3, and needs four M2.5 × 8 mm screws. None of it has been printed yet.
+
+The print files and instructions are in [`case/`](case/README.md): STLs for every part, print settings, a 16-minute test ring to print first, and how to put it together. The design itself is editable there too.
 
 ## How it works
 
