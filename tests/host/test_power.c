@@ -22,6 +22,22 @@ int main(void)
           pw_battery_level(3450, PW_BAT_EMPTY) == PW_BAT_LOW && pw_battery_level(3560, PW_BAT_EMPTY) == PW_BAT_OK, "");
     CHECK("battery: a fine one dipping to 3.50 V is still fine", pw_battery_level(3500, PW_BAT_OK) == PW_BAT_OK, "");
 
+    /* ---------- battery percent (0.5.3: a curve, not 3.0 to 4.12 V in a line) ---------- */
+    CHECK("percent: 4.06 V and above full, on the charger too", pw_battery_pct(4060) == 100 && pw_battery_pct(4095) == 100, "%d", pw_battery_pct(4060));
+    CHECK("percent: 3.30 V and below empty, no reading 0", pw_battery_pct(3300) == 0 && pw_battery_pct(3100) == 0 && pw_battery_pct(0) == 0, "");
+    CHECK("percent: about 5% where it stops joining Wi-Fi (was 39%)", pw_battery_pct(PW_LOW_MV) == 5 && pw_battery_pct(3447) == 4,
+          "%d %d", pw_battery_pct(PW_LOW_MV), pw_battery_pct(3447));
+    CHECK("percent: 4.00 V 85%, 3.60 V 28%, 3.80 V half way", pw_battery_pct(4000) == 85 && pw_battery_pct(3600) == 28 && pw_battery_pct(3800) == 56,
+          "%d %d %d", pw_battery_pct(4000), pw_battery_pct(3600), pw_battery_pct(3800));
+    {
+        bool mono = true;
+        for (int mv = 3000; mv <= 4300; mv++) {
+            int p = pw_battery_pct(mv), q = pw_battery_pct(mv - 1);
+            mono &= p >= 0 && p <= 100 && p >= q;
+        }
+        CHECK("percent: never falls as the voltage rises, always 0 to 100", mono, "");
+    }
+
     /* ---------- what a wake does: every wake x setting x USB x battery x KEY action ---------- */
     struct { pw_wake_t w; bool sm, usb; pw_battery_t b; const char *key; pw_run_t want; } P[] = {
         // the setting off, or a USB host there: always as before 0.5.0
@@ -101,7 +117,9 @@ int main(void)
           pw_sleep_seconds(t0 + 5000, t0, 3600, PW_BAT_OK));
     CHECK("sleep: no clock yet: a whole interval", pw_sleep_seconds(0, 0, 1800, PW_BAT_OK) == 1800, "");
     CHECK("sleep: never refreshed: a whole interval", pw_sleep_seconds(t0, 0, 900, PW_BAT_OK) == 900, "");
-    CHECK("sleep: low battery keeps the interval (the wake only reads the battery)", pw_sleep_seconds(t0 + 10, t0, 3600, PW_BAT_LOW) == 3590, "");
+    CHECK("sleep: low battery: a whole interval (the wake only reads the battery)", pw_sleep_seconds(t0 + 10, t0, 3600, PW_BAT_LOW) == 3600, "");
+    CHECK("sleep: low battery, last refresh long ago: still a whole interval, not 60 s (0.5.3)",
+          pw_sleep_seconds(t0 + 5 * 3600, t0, 1800, PW_BAT_LOW) == 1800, "%u", pw_sleep_seconds(t0 + 5 * 3600, t0, 1800, PW_BAT_LOW));
     CHECK("sleep: empty: six hours, only to read the battery", pw_sleep_seconds(t0 + 10, t0, 3600, PW_BAT_EMPTY) == PW_EMPTY_CHECK_S, "");
     CHECK("sleep: never less than 60 s, never more than the interval", pw_sleep_seconds(t0 + 3590, t0, 3600, PW_BAT_OK) == 60 &&
           pw_sleep_seconds(t0 - 100, t0, 3600, PW_BAT_OK) == 3600, "");
@@ -113,7 +131,8 @@ int main(void)
     /* ---------- a day on battery, wake by wake ---------- */
     {
         int64_t clock = t0, last = 0;
-        int refreshes = 0, faces = 0;
+        int refreshes = 0, faces = 0, low_wakes = 0;
+        bool low_sleeps_ok = true;
         pw_battery_t bat = PW_BAT_OK;
         int mv = 3700;
         bool ok = true;
@@ -133,9 +152,12 @@ int main(void)
             else clock += 1;
             if (h == 4) { faces += pw_plan(PW_WAKE_SHORT, true, false, bat, "face") == PW_RUN_FACE; }
             s = pw_sleep_seconds(clock, last, 3600, bat);
+            if (r == PW_RUN_LOW) { low_wakes++; low_sleeps_ok &= s == 3600; }
         }
         CHECK("a day: 3.70 V falling 12 mV an hour: refreshes until it is low, then stops joining Wi-Fi", ok && refreshes > 0 &&
               refreshes < 24 && bat == PW_BAT_LOW && faces == 1, "refreshes %d bat %d mv %d", refreshes, bat, mv);
+        CHECK("a day:   and once low it still wakes only hourly, not every minute (0.5.3)", low_wakes > 1 && low_sleeps_ok,
+              "low wakes %d", low_wakes);
     }
 
     /* ---------- the battery estimate ---------- */

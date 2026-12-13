@@ -67,8 +67,7 @@ void battery_read(int *mv, int *pct)
     if (adc_oneshot_read(s_adc, BAT_ADC_CHANNEL, &raw) != ESP_OK) return;
     adc_cali_raw_to_voltage(s_cali, raw, &v);
     *mv = v * 3;                               // the board divides the battery voltage by three
-    int p = (*mv - 3000) * 100 / 1120;         // 3.0 V empty, 4.12 V full
-    *pct = p < 0 ? 0 : p > 100 ? 100 : p;
+    *pct = pw_battery_pct(*mv);                // a curve from this board's own discharge (power_policy.h)
 }
 
 void ui_render_state(const config_t *c, const app_state_t *s, const net_info_t *n)

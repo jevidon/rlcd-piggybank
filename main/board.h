@@ -9,4 +9,4 @@
 #define PIN_KEY       18
 #define PIN_BOOT      0
 #define BAT_ADC_CHANNEL 3   // ADC1 channel 3 = GPIO4, battery through a 3:1 divider
-#define FW_VERSION "0.5.2"
+#define FW_VERSION "0.5.3"

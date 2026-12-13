@@ -37,6 +37,13 @@ typedef enum {
 
 typedef enum { PW_BAT_OK, PW_BAT_LOW, PW_BAT_EMPTY } pw_battery_t;
 
+// The charge left, in percent, from a reading at rest (0.5.3). Not a straight line from 3.0 V to 4.12 V as before,
+// which said 39% where the cell had about 5% left: a lithium cell holds most of its charge between about 4.0 and
+// 3.6 V and then falls quickly. The points are this board's own readings over a discharge at a steady 30-minute
+// refresh (December 2026): 4.06 V just off the charger is full, 3.45 V (PW_LOW_MV) leaves about 5%, and 3.30 V
+// (PW_EMPTY_MV) is taken as empty. Between 4.00 and 3.60 V there were no readings kept, so that stretch is a line.
+int pw_battery_pct(int mv);
+
 // The battery level from a reading, with hysteresis from the level before (PW_BAT_OK when the reading is 0, unknown).
 pw_battery_t pw_battery_level(int mv, pw_battery_t before);
 

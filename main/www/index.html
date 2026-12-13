@@ -1069,7 +1069,7 @@ function renderPriceHints(){
   }[where] + ' Not used on the Balance and Price faces, which show the price themselves.';
   var onBattery = $('v-power').value === 'battery';
   $('battery-hint').textContent = !onBattery ? 'Shown only when Running on (Device tab) is set to Battery. It is set to USB power now.'
-    : bat === 'percent' ? 'The percentage is estimated from the battery voltage (3.0 V empty, 4.12 V full), so take it as a guide.'
+    : bat === 'percent' ? 'The percentage is estimated from the battery voltage on a curve measured on this board (4.06 V full, about 5% at 3.45 V where it stops updating, empty at 3.30 V), so take it as a guide.'
     : bat === 'icon' ? 'An icon in the top bar that fills with the charge.' : 'No battery level on the display.';
 }
 function hasLiquid(){ return ((saved && saved.sources) || []).some(function(x){ return x.kind === 'liquid'; }); }

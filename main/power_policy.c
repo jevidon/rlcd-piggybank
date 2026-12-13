@@ -2,6 +2,18 @@
 #include "power_policy.h"
 #include <string.h>
 
+int pw_battery_pct(int mv)
+{
+    static const struct { int mv, pct; } T[] = {     // highest first; see power_policy.h for where they come from
+        { 4060, 100 }, { 4000, 85 }, { 3600, 28 }, { 3560, 20 }, { 3525, 13 }, { 3490, 9 }, { PW_LOW_MV, 5 }, { PW_EMPTY_MV, 0 },
+    };
+    const int n = sizeof T / sizeof T[0];
+    if (mv >= T[0].mv) return 100;
+    for (int i = 1; i < n; i++)
+        if (mv >= T[i].mv) return T[i].pct + (mv - T[i].mv) * (T[i - 1].pct - T[i].pct) / (T[i - 1].mv - T[i].mv);
+    return 0;
+}
+
 pw_battery_t pw_battery_level(int mv, pw_battery_t before)
 {
     if (mv <= 0) return PW_BAT_OK;                       // no reading: do not hold back on a guess
@@ -97,6 +109,9 @@ uint32_t pw_sleep_seconds(int64_t now, int64_t last_refresh, int interval_s, pw_
 {
     if (bat == PW_BAT_EMPTY) return PW_EMPTY_CHECK_S;
     if (interval_s < PW_MIN_SLEEP_S) interval_s = PW_MIN_SLEEP_S;
+    // A low wake only reads the battery and redraws. It never refreshes, so the last refresh only gets older and
+    // every wake after the first would count as overdue: before 0.5.3 that meant a wake every 60 s while low.
+    if (bat == PW_BAT_LOW) return (uint32_t)interval_s;
     if (now <= 0 || last_refresh <= 0 || last_refresh > now) return (uint32_t)interval_s;
     int64_t d = last_refresh + interval_s - now;
     if (d < PW_MIN_SLEEP_S) d = PW_MIN_SLEEP_S;          // overdue: refresh soon, but not straight away
