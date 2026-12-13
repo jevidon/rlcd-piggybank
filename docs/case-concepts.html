@@ -1,0 +1,1891 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Piggybank Case Concepts</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fredoka:wght@500;600&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;1,6..12,400&display=swap">
+<style>
+/* Layout: toy catalogue on a pale drafting-blue ground. One studio stage is the hero object, the info rail sits beside it, and the measured board below is a drawing sheet. */
+:root {
+  --bg: #edf1f7;
+  --bg-2: #e2e8f1;
+  --surface: #f9fbfd;
+  --ink: #16223c;
+  --ink-2: #48546d;
+  --line: #c9d2e0;
+  --line-2: #95a3ba;
+  --pink: #d64a74;
+  --pink-ink: #b02f58;
+  --pink-soft: #fbe3ea;
+  --gold: #b9860f;
+  --gold-soft: #f6e8bf;
+  --gold-ink: #7d5a06;
+  --stage-hi: #e4eaf2;
+  --stage-lo: #aab8cc;
+  --stage-ink: #2b3753;
+  --sheet: #f4f7fb;
+  --sheet-grid: #e1e7f0;
+  --dwg-glass: #1d2433;
+  --dwg-screen: #c3c9b6;
+  --dwg-pcb: #3a4660;
+  --dwg-plate: #5d6880;
+  --dwg-holder: #8592a8;
+  --dwg-brass: #c49a3a;
+  --dwg-metal: #b8c0cc;
+  --shadow-a: 0.24;
+  --contact-a: 0.34;
+  --rim: 0.9;
+  --font-display: "Fredoka", "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1628;
+    --bg-2: #121e35;
+    --surface: #16233c;
+    --ink: #e8eef8;
+    --ink-2: #a9b6cc;
+    --line: #2a3957;
+    --line-2: #4d5f82;
+    --pink: #f07a9b;
+    --pink-ink: #f7a0b8;
+    --pink-soft: #3a2036;
+    --gold: #e3b54a;
+    --gold-soft: #3a2f16;
+    --gold-ink: #f0cd78;
+    --stage-hi: #44587e;
+    --stage-lo: #121d33;
+    --stage-ink: #dce4f2;
+    --sheet: #111c31;
+    --sheet-grid: #1a2742;
+    --dwg-glass: #05080f;
+    --dwg-screen: #aeb4a1;
+    --dwg-pcb: #4a5878;
+    --dwg-plate: #6e7a94;
+    --dwg-holder: #8e9ab0;
+    --dwg-brass: #d6ad4f;
+    --dwg-metal: #c4cbd6;
+    --shadow-a: 0.5;
+    --contact-a: 0.55;
+    --rim: 1.5;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1628;
+  --bg-2: #121e35;
+  --surface: #16233c;
+  --ink: #e8eef8;
+  --ink-2: #a9b6cc;
+  --line: #2a3957;
+  --line-2: #4d5f82;
+  --pink: #f07a9b;
+  --pink-ink: #f7a0b8;
+  --pink-soft: #3a2036;
+  --gold: #e3b54a;
+  --gold-soft: #3a2f16;
+  --gold-ink: #f0cd78;
+  --stage-hi: #44587e;
+  --stage-lo: #121d33;
+  --stage-ink: #dce4f2;
+  --sheet: #111c31;
+  --sheet-grid: #1a2742;
+  --dwg-glass: #05080f;
+  --dwg-screen: #aeb4a1;
+  --dwg-pcb: #4a5878;
+  --dwg-plate: #6e7a94;
+  --dwg-holder: #8e9ab0;
+  --dwg-brass: #d6ad4f;
+  --dwg-metal: #c4cbd6;
+  --shadow-a: 0.5;
+  --contact-a: 0.55;
+  --rim: 1.5;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+.page {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.mono, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; border-radius: 6px; }
+
+/* Header */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .masthead { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; }
+}
+.masthead h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.1rem, 5.4vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.masthead h1 .pig { color: var(--pink-ink); }
+.lede { margin-top: 14px; max-width: 58ch; font-size: 1.08rem; color: var(--ink-2); }
+.lede strong { color: var(--ink); font-weight: 700; }
+.titleblock {
+  min-width: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.35;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.titleblock div { padding: 6px 10px; border-bottom: 1px solid var(--line-2); min-width: 0; }
+.titleblock div:nth-child(odd) { border-right: 1px solid var(--line-2); color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.68rem; display: flex; align-items: center; }
+.titleblock div:nth-last-child(-n+2) { border-bottom: 0; }
+
+/* Viewer */
+.viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+@media (min-width: 980px) {
+  .viewer {
+    grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+    grid-template-areas: "stage side" "picker side";
+    align-items: start;
+    column-gap: 28px;
+  }
+  .stage-card { grid-area: stage; }
+  .picker { grid-area: picker; }
+  .side { grid-area: side; }
+}
+.stage-card {
+  min-width: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  max-width: 100%;
+  background: radial-gradient(ellipse 70% 62% at 50% 44%, var(--stage-hi) 0%, var(--stage-lo) 100%);
+  background:
+    radial-gradient(ellipse 70% 62% at 50% 44%, var(--stage-hi) 0%, color-mix(in srgb, var(--stage-hi) 55%, var(--stage-lo)) 55%, var(--stage-lo) 100%);
+  touch-action: pan-y;
+  cursor: grab;
+  outline: none;
+}
+.stage.dragging { cursor: grabbing; }
+.stage:focus-visible { box-shadow: inset 0 0 0 3px var(--pink); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (max-width: 600px) { .stage { aspect-ratio: 1 / 1; } }
+.stage-tag {
+  position: absolute;
+  left: 14px; top: 12px;
+  display: flex; flex-direction: column; gap: 0;
+  pointer-events: none;
+  color: var(--stage-ink);
+}
+.stage-tag b { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1.1; }
+.stage-tag span { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.02em; opacity: 0.85; }
+.stage-msg {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  padding: 24px; text-align: center;
+  color: var(--stage-ink);
+  font-weight: 600;
+}
+.stage-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+}
+.stage-bar .hint { margin-right: auto; color: var(--ink-2); font-size: 0.88rem; min-width: 0; }
+.btn {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1.5px solid var(--line-2);
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn:hover { border-color: var(--ink); }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn svg { width: 16px; height: 16px; flex: none; }
+
+/* Concept picker */
+.picker {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 760px) {
+  .picker {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(148px, 40%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+  }
+  .picker .pick { scroll-snap-align: start; }
+}
+.pick {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  min-width: 0;
+  background: transparent;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 6px 6px 10px;
+  cursor: pointer;
+  display: flex; flex-direction: column; gap: 4px;
+  position: relative;
+}
+.pick:hover { border-color: var(--line-2); background: var(--surface); }
+.pick .thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 9px;
+  background: radial-gradient(ellipse at 50% 45%, var(--stage-hi), var(--stage-lo));
+  object-fit: cover;
+}
+.pick .pname { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; line-height: 1.15; padding: 2px 4px 0; }
+.pick .ptag { font-size: 0.78rem; line-height: 1.3; color: var(--ink-2); padding: 0 4px; }
+.pick .pweight { margin-top: auto; padding: 2px 4px 0; font-size: 0.74rem; color: var(--ink-2); }
+.pick[aria-pressed="true"] {
+  border-color: var(--pink);
+  background: var(--pink-soft);
+  box-shadow: 0 0 0 2px var(--pink);
+}
+.pick[aria-pressed="true"]::after {
+  content: "Showing";
+  position: absolute; top: 10px; right: 10px;
+  font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--pink); color: var(--surface);
+  border-radius: 999px; padding: 2px 8px;
+}
+
+/* Side rail */
+.side { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.info h2 { font-family: var(--font-display); font-weight: 600; font-size: 2rem; line-height: 1.05; }
+.info .pitch { margin-top: 8px; font-size: 1.02rem; color: var(--ink-2); max-width: 46ch; }
+.facts { margin: 16px 0 0; display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr); border-top: 1px solid var(--line); }
+.facts dt, .facts dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.facts dt { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); padding-right: 12px; padding-top: 10px; }
+.facts dd { font-size: 0.95rem; }
+.facts .num { font-size: 0.88rem; }
+.flag {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-left: 6px;
+  padding: 1px 8px 1px 6px;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+  font-size: 0.74rem; font-weight: 800; white-space: nowrap;
+  vertical-align: 1px;
+}
+.flag svg { width: 12px; height: 12px; }
+.small-note { margin-top: 10px; font-size: 0.82rem; color: var(--ink-2); }
+
+.colours { border-top: 2px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column; gap: 14px; }
+.colours h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; }
+.colours .why { font-size: 0.88rem; color: var(--ink-2); margin-top: 4px; }
+.swrow { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.swrow > .rowlabel { font-weight: 800; font-size: 0.9rem; }
+.swrow > .rowlabel span { font-weight: 600; color: var(--ink-2); }
+.swgroups { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.swgroup { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.swglabel { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); }
+.sws { display: flex; flex-wrap: wrap; gap: 6px; }
+.sw {
+  width: 32px; height: 32px;
+  padding: 0;
+  border: 1.5px solid var(--line-2);
+  cursor: pointer;
+  position: relative;
+}
+.sw.lib { border-radius: 50%; }
+.sw.paint { border-radius: 8px; width: 28px; height: 28px; margin: 2px; }
+.sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
+.sw[aria-pressed="true"]::after {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: 8px; height: 8px; margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+}
+
+/* Side by side */
+.cmp { display: flex; flex-direction: column; gap: 12px; max-width: 760px; min-width: 0; }
+.cmp h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.7rem; line-height: 1.1; }
+.cmp-wrap { overflow-x: auto; }
+.cmptable { border-collapse: collapse; width: 100%; font-size: 0.94rem; }
+.cmptable th, .cmptable td { padding: 9px 0 9px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.cmptable th:first-child { padding-left: 0; text-align: left; }
+.cmptable thead th { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); text-align: right; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+.cmptable thead th:first-child { text-align: left; }
+.cmptable tbody th { font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; }
+.cmptable td { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.cmptable .flag { margin: 0; font-family: var(--font-body); }
+.cmptable .lc { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; }
+@media (max-width: 560px) {
+  .cmptable { font-size: 0.88rem; }
+  .cmptable th, .cmptable td { padding-left: 10px; }
+  .cmptable .lc { flex-direction: column-reverse; align-items: flex-end; gap: 4px; }
+  .cmptable .flag { font-size: 0.68rem; }
+}
+
+/* Prose sections */
+.prose { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 760px; align-content: start; }
+.prose h2, .sheet-head h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.7rem; line-height: 1.1; }
+.prose p { max-width: 65ch; }
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ticks li { position: relative; padding-left: 28px; max-width: 65ch; }
+.ticks li::before {
+  content: "";
+  position: absolute; left: 4px; top: 0.42em;
+  width: 10px; height: 10px;
+  border: 2px solid var(--pink);
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+.ticks .num { font-size: 0.92em; }
+.twocol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; align-items: start; }
+@media (min-width: 980px) { .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; } }
+.lib-badge {
+  display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-2);
+}
+.lib-badge i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--line-2); display: inline-block; }
+
+/* Drawing sheet */
+.sheet { display: flex; flex-direction: column; gap: 16px; }
+.sheet-head { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: baseline; }
+.sheet-head p { color: var(--ink-2); max-width: 60ch; }
+.dwg-wrap {
+  overflow-x: auto;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(var(--sheet-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sheet-grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.dwg { display: block; width: 100%; min-width: 680px; height: auto; color: var(--ink); }
+.dwg text { font-family: var(--font-mono); font-size: 11.5px; fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 3.5px; stroke-linejoin: round; }
+.dwg .t-head { font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: 0.04em; }
+.dwg .t-key { fill: var(--pink-ink); font-weight: 500; }
+.dwg .t-small { font-size: 10px; fill: var(--ink-2); }
+.dwg .t-dim { font-size: 11.5px; font-weight: 500; }
+.dwg .t-screen { fill: var(--dwg-glass); stroke: none; font-size: 12px; }
+.dwg .o { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.dwg .h { fill: none; stroke: currentColor; stroke-width: 1; stroke-dasharray: 4 3; }
+.dwg .d { fill: none; stroke: var(--ink-2); stroke-width: 0.9; }
+.dwg .lead { fill: none; stroke: var(--ink-2); stroke-width: 0.8; }
+.dwg .ar { fill: var(--ink-2); stroke: none; }
+.dwg .f-board { fill: var(--surface); }
+.dwg .f-glass { fill: var(--dwg-glass); }
+.dwg .f-screen { fill: var(--dwg-screen); }
+.dwg .f-pcb { fill: var(--dwg-pcb); }
+.dwg .f-plate { fill: var(--dwg-plate); }
+.dwg .f-holder { fill: var(--dwg-holder); }
+.dwg .f-brass { fill: var(--dwg-brass); }
+.dwg .f-metal { fill: var(--dwg-metal); }
+.dwg .f-key { fill: var(--pink); }
+.dwg .f-btn { fill: var(--line-2); }
+.dwg .f-none { fill: none; }
+.dwg .cell { fill: none; stroke: var(--pink); stroke-width: 1.3; stroke-dasharray: 5 3; }
+.dwg .cl { fill: none; stroke: var(--ink-2); stroke-width: 0.6; stroke-dasharray: 8 2 2 2; }
+.numtable-wrap { overflow-x: auto; }
+.numtable { border-collapse: collapse; width: 100%; max-width: 760px; font-size: 0.94rem; }
+.numtable th, .numtable td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.numtable th { font-weight: 600; }
+.numtable td { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.86rem; white-space: nowrap; }
+.numtable td.note { font-family: var(--font-body); white-space: normal; color: var(--ink-2); font-size: 0.86rem; }
+.caption { font-size: 0.84rem; color: var(--ink-2); }
+
+.next {
+  border-top: 2px solid var(--ink);
+  padding-top: 20px;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 760px; align-content: start;
+}
+.next h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.7rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+</style>
+
+<div class="page">
+
+<header class="masthead">
+  <div>
+    <h1><span class="pig">Piggybank</span> Case Concepts</h1>
+    <p class="lede">Five case ideas, each built around the real, measured board. <strong>Drag a model to spin it</strong>, try some colours, then pick a favourite or mix parts from two. The screen shows the Piggybank's real Balance screen with sample numbers, not real savings.</p>
+  </div>
+  <div class="titleblock" aria-label="Drawing details">
+    <div>Board</div><div>Waveshare ESP32-S3-RLCD-4.2</div>
+    <div>Screen</div><div>4.2 in reflective LCD, 400 × 300</div>
+    <div>Units</div><div>mm, true scale</div>
+    <div>Status</div><div>Concepts, not print files</div>
+  </div>
+</header>
+
+<section class="viewer" aria-label="Case viewer">
+  <div class="stage-card">
+    <div class="stage" id="stage" tabindex="0" role="img" aria-label="3D model of the selected case. Drag, or use the arrow keys, to turn it.">
+      <div class="stage-tag" aria-hidden="true"><b id="stage-name">Truffle</b><span id="stage-size">166 × 123 × 48 mm</span></div>
+      <div class="stage-msg" id="stage-msg" hidden>3D preview needs WebGL</div>
+    </div>
+    <div class="stage-bar">
+      <span class="hint" id="stage-hint">Drag to spin. Arrow keys work too.</span>
+      <button type="button" class="btn" id="reset-view">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2.2 2.2v3.6h3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Reset view
+      </button>
+      <button type="button" class="btn" id="see-inside" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.4 1.6"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+        See inside
+      </button>
+    </div>
+  </div>
+
+  <div class="picker" id="picker" aria-label="Choose a concept"></div>
+
+  <div class="side">
+    <div class="info" id="info" aria-live="polite">
+      <h2 id="info-name">Truffle</h2>
+      <p class="pitch" id="info-pitch"></p>
+      <dl class="facts" id="info-facts"></dl>
+      <p class="small-note">Estimates. See Side by side for how they are worked out.</p>
+    </div>
+
+    <div class="colours">
+      <div>
+        <h3>Try colours</h3>
+        <p class="why">The library prints in white, grey or black. Body and accent are separate prints, so they can be different colours. A white print takes acrylic paint well, so you can add colour afterwards.</p>
+      </div>
+      <div class="swrow" role="group" aria-labelledby="row-body">
+        <div class="rowlabel" id="row-body">Body</div>
+        <div class="swgroups">
+          <div class="swgroup"><span class="swglabel">Library filament</span><div class="sws" id="sw-body-lib"></div></div>
+          <div class="swgroup"><span class="swglabel">If you paint it</span><div class="sws" id="sw-body-paint"></div></div>
+        </div>
+      </div>
+      <div class="swrow" role="group" aria-labelledby="row-accent">
+        <div class="rowlabel" id="row-accent">Accent <span id="accent-parts">(coin)</span></div>
+        <div class="swgroups">
+          <div class="swgroup"><span class="swglabel">Library filament</span><div class="sws" id="sw-accent-lib"></div></div>
+          <div class="swgroup"><span class="swglabel">If you paint it</span><div class="sws" id="sw-accent-paint"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cmp" aria-labelledby="h-cmp">
+  <h2 id="h-cmp">Side by side</h2>
+  <div class="cmp-wrap">
+    <table class="cmptable">
+      <thead><tr><th scope="col">Design</th><th scope="col">Weight</th><th scope="col">Prints</th><th scope="col">Total time</th><th scope="col">Longest print</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Truffle</th><td>110 g</td><td>3</td><td>8.5 h</td><td><span class="lc"><span class="flag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2 11.2 10.6H.8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 4.6v2.7M6 8.8v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Ask staff</span><span>5 h</span></span></td></tr>
+        <tr><th scope="row">Vault</th><td>110 g</td><td>3</td><td>8.5 h</td><td><span class="lc"><span class="flag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2 11.2 10.6H.8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 4.6v2.7M6 8.8v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Ask staff</span><span>5 h</span></span></td></tr>
+        <tr><th scope="row">Mint</th><td>135 g</td><td>4</td><td>10.5 h</td><td><span class="lc"><span class="flag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2 11.2 10.6H.8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 4.6v2.7M6 8.8v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Ask staff</span><span>5 h</span></span></td></tr>
+        <tr><th scope="row">Pennybot</th><td>130 g</td><td>4</td><td>10 h</td><td><span class="lc"><span>4 h</span></span></td></tr>
+        <tr><th scope="row">Ledger</th><td>70 g</td><td>3</td><td>5.5 h</td><td><span class="lc"><span>3 h</span></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">Weights assume PLA, 2 mm walls and a hollow inside. Times assume about 13 g an hour, which is typical for a Prusa MK3 at 0.2 mm layers. Both are estimates, likely within about a quarter either way, until a design is modelled and sliced.</p>
+</section>
+
+<div class="twocol">
+  <section class="prose" aria-labelledby="h-shared">
+    <h2 id="h-shared">What every design shares</h2>
+    <ul class="ticks">
+      <li>A screen window of <span class="num">86.8 × 65.6</span> mm. That is the picture plus 1 mm all round, because other builders found the picture sits about 1 mm away from where Waveshare's drawing puts it.</li>
+      <li>Nothing touches the glass. The front of the case stops <span class="num">0.4</span> mm short of it.</li>
+      <li>Four M2.5 × 8 screws go through the case back into the board's own brass standoffs. No glue and no metal inserts.</li>
+      <li>A door on the back for the 18650 battery.</li>
+      <li>Every part is shaped to print without supports. The details are under Printing at the library.</li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="h-library">
+    <h2 id="h-library">Printing at the library</h2>
+    <p class="lib-badge" aria-label="Library filament colours: white, grey, black"><i style="background:#ecebe6"></i>White <i style="background:#8d9299"></i>Grey <i style="background:#26282c"></i>Black</p>
+    <ul class="ticks">
+      <li>The printers are Prusa i3 MK3s with a <span class="num">250 × 210 × 210</span> mm bed. Every part of every design fits.</li>
+      <li>One colour per print: black, white or grey. Parts printed separately can be different colours. Paint adds the rest.</li>
+      <li>The files will be STL, one per part, each already lying the way it should print, flat side down.</li>
+      <li>Print at 100% scale. Do not resize anything, because the board has to fit inside.</li>
+      <li>No supports and no raft needed.</li>
+      <li>Each design is split so most parts stay under the library's 4 hour guide. Truffle, Vault and Mint each have one main shell that is likely about an hour over, so expect a chat with staff or a slimmer version.</li>
+    </ul>
+  </section>
+</div>
+
+<section class="sheet" aria-labelledby="h-board">
+  <div class="sheet-head">
+    <h2 id="h-board">The board, measured</h2>
+    <p>Drawn to scale. Dashed outlines are parts on the back of the board. All sizes in millimetres.</p>
+  </div>
+  <div class="dwg-wrap">
+<svg class="dwg" viewBox="0 0 840 392" role="img" aria-labelledby="dwg-title dwg-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="dwg-title">The board, measured: front view and side view, to scale</title>
+<desc id="dwg-desc">Front view: board 92.5 by 69.1 mm, picture 84.8 by 63.6 mm inside 91.0 by 67.6 mm glass, four mounting holes on an 85.5 by 62.1 mm pattern, buttons KEY, PWR and BOOT on the top edge 10 mm apart, USB-C and microSD on the right edge. Side view: 13.5 mm from glass front to back plate, 18.95 mm to the back of the battery holder, about 23 mm with a cell fitted (estimate).</desc>
+<text x="20.0" y="380.0" text-anchor="start" class="t-head">FRONT VIEW</text>
+<text x="118.0" y="380.0" text-anchor="start" class="t-small">as you look at the screen</text>
+<rect class="f-board" x="107.1" y="79.4" width="296.1" height="221.2" rx="2"/>
+<rect class="o" x="107.1" y="79.4" width="296.1" height="221.2" rx="2"/>
+<rect class="f-glass" x="109.5" y="81.8" width="291.2" height="216.3" rx="1"/>
+<rect class="f-screen" x="114.3" y="88.2" width="271.4" height="203.5" rx="0"/>
+<text x="250.0" y="170.8" text-anchor="middle" class="t-screen">Picture (active area)</text>
+<text x="250.0" y="201.2" text-anchor="middle" class="t-screen">84.8 × 63.6</text>
+<text x="250.0" y="226.8" text-anchor="middle" class="t-screen t-small">in glass 91.0 × 67.6</text>
+<path class="cl" d="M96.4 190.0H154.0M346.0 190.0H416.4M250.0 68.4V113.2M250.0 266.8V311.6"/>
+<circle class="h" cx="118.3" cy="289.4" r="8.8"/>
+<circle class="o" cx="118.3" cy="289.4" r="4.0"/>
+<circle class="h" cx="118.3" cy="90.6" r="8.8"/>
+<circle class="o" cx="118.3" cy="90.6" r="4.0"/>
+<circle class="h" cx="391.9" cy="289.4" r="8.8"/>
+<circle class="o" cx="391.9" cy="289.4" r="4.0"/>
+<circle class="h" cx="391.9" cy="90.6" r="8.8"/>
+<circle class="o" cx="391.9" cy="90.6" r="4.0"/>
+<rect class="f-key" x="215.8" y="79.9" width="14.6" height="11.8" rx="1"/>
+<rect class="o" x="215.8" y="79.9" width="14.6" height="11.8" rx="1"/>
+<text x="223.1" y="57.4" text-anchor="middle" class="t-key">KEY</text>
+<path class="lead" d="M223.1 62.4V75.4"/>
+<path class="ar" d="M223.1 76.4L225.5 70.4L220.7 70.4Z"/>
+<rect class="f-btn" x="247.8" y="79.9" width="14.6" height="11.8" rx="1"/>
+<rect class="o" x="247.8" y="79.9" width="14.6" height="11.8" rx="1"/>
+<text x="255.1" y="57.4" text-anchor="middle">PWR</text>
+<path class="lead" d="M255.1 62.4V75.4"/>
+<path class="ar" d="M255.1 76.4L257.5 70.4L252.7 70.4Z"/>
+<rect class="f-btn" x="279.8" y="79.9" width="14.6" height="11.8" rx="1"/>
+<rect class="o" x="279.8" y="79.9" width="14.6" height="11.8" rx="1"/>
+<text x="287.1" y="57.4" text-anchor="middle">BOOT</text>
+<path class="lead" d="M287.1 62.4V75.4"/>
+<path class="ar" d="M287.1 76.4L289.5 70.4L284.7 70.4Z"/>
+<path class="d" d="M223.1 33.4H255.1"/>
+<path class="ar" d="M223.1 33.4L229.1 35.8L229.1 31.0Z"/>
+<path class="ar" d="M255.1 33.4L249.1 31.0L249.1 35.8Z"/>
+<text x="239.1" y="28.4" text-anchor="middle" class="t-dim">10</text>
+<path class="d" d="M255.1 33.4H287.1"/>
+<path class="ar" d="M255.1 33.4L261.1 35.8L261.1 31.0Z"/>
+<path class="ar" d="M287.1 33.4L281.1 31.0L281.1 35.8Z"/>
+<text x="271.1" y="28.4" text-anchor="middle" class="t-dim">10</text>
+<text x="309.1" y="57.4" text-anchor="start" class="t-small">pressed down from above</text>
+<rect class="f-metal" x="378.3" y="174.6" width="24.6" height="30.7" rx="1"/>
+<rect class="h" x="378.3" y="174.6" width="24.6" height="30.7" rx="1"/>
+<rect class="f-metal" x="351.8" y="103.0" width="48.0" height="51.5" rx="1"/>
+<rect class="h" x="351.8" y="103.0" width="48.0" height="51.5" rx="1"/>
+<path class="lead" d="M403.0 190.0L437.2 190.0"/>
+<circle class="ar" cx="403.0" cy="190.0" r="1.8"/>
+<text x="441.2" y="194.0" text-anchor="start">USB-C</text>
+<path class="lead" d="M399.8 128.7L437.2 128.7"/>
+<circle class="ar" cx="399.8" cy="128.7" r="1.8"/>
+<text x="441.2" y="132.7" text-anchor="start">microSD</text>
+<text x="441.2" y="207.0" text-anchor="start" class="t-small">middle of right edge</text>
+<path class="d" d="M118.3 292.4V330.6M391.9 292.4V330.6"/>
+<path class="d" d="M118.3 326.6H391.9"/>
+<path class="ar" d="M118.3 326.6L124.3 329.0L124.3 324.2Z"/>
+<path class="ar" d="M391.9 326.6L385.9 324.2L385.9 329.0Z"/>
+<text x="255.1" y="321.6" text-anchor="middle" class="t-dim">85.5 hole pattern</text>
+<path class="d" d="M107.1 303.6V360.6M403.2 303.6V360.6"/>
+<path class="d" d="M107.1 356.6H403.2"/>
+<path class="ar" d="M107.1 356.6L113.1 359.0L113.1 354.2Z"/>
+<path class="ar" d="M403.2 356.6L397.2 354.2L397.2 359.0Z"/>
+<text x="255.1" y="351.6" text-anchor="middle" class="t-dim">92.5 board</text>
+<path class="d" d="M115.3 90.6H81.1M115.3 289.4H81.1"/>
+<path class="d" d="M85.1 90.6V289.4"/>
+<path class="ar" d="M85.1 90.6L82.7 96.6L87.5 96.6Z"/>
+<path class="ar" d="M85.1 289.4L87.5 283.4L82.7 283.4Z"/>
+<text x="79.1" y="190.0" text-anchor="middle" class="t-dim" transform="rotate(-90 79.1 190.0)">62.1</text>
+<path class="d" d="M104.1 79.4H53.1M104.1 300.6H53.1"/>
+<path class="d" d="M57.1 79.4V300.6"/>
+<path class="ar" d="M57.1 79.4L54.7 85.4L59.5 85.4Z"/>
+<path class="ar" d="M57.1 300.6L59.5 294.6L54.7 294.6Z"/>
+<text x="51.1" y="190.0" text-anchor="middle" class="t-dim" transform="rotate(-90 51.1 190.0)">69.1</text>
+<text x="130.3" y="293.4" text-anchor="start" class="t-small">M2.5</text>
+<text x="520.0" y="380.0" text-anchor="start" class="t-head">SIDE VIEW</text>
+<text x="608.0" y="380.0" text-anchor="start" class="t-small">from the right, front on the left</text>
+<rect class="f-plate" x="634.4" y="79.4" width="8.8" height="138.9" rx="0"/>
+<rect class="f-plate" x="634.4" y="285.8" width="8.8" height="17.9" rx="0"/>
+<rect class="o" x="634.4" y="79.4" width="8.8" height="138.9" rx="0"/>
+<rect class="o" x="634.4" y="285.8" width="8.8" height="17.9" rx="0"/>
+<rect class="f-brass" x="612.0" y="280.6" width="22.4" height="17.6" rx="0"/>
+<rect class="o" x="612.0" y="280.6" width="22.4" height="17.6" rx="0"/>
+<rect class="f-brass" x="612.0" y="81.8" width="22.4" height="17.6" rx="0"/>
+<rect class="o" x="612.0" y="81.8" width="22.4" height="17.6" rx="0"/>
+<rect class="f-holder" x="612.0" y="218.3" width="48.6" height="67.5" rx="1.5"/>
+<rect class="o" x="612.0" y="218.3" width="48.6" height="67.5" rx="1.5"/>
+<circle class="cell" cx="644.0" cy="252.1" r="29.4"/>
+<rect class="f-pcb" x="606.9" y="79.4" width="5.1" height="221.2" rx="0"/>
+<rect class="o" x="606.9" y="79.4" width="5.1" height="221.2" rx="0"/>
+<rect class="f-glass" x="600.0" y="81.8" width="4.8" height="216.3" rx="0"/>
+<rect class="f-key" x="610.7" y="79.9" width="7.0" height="11.8" rx="0.8"/>
+<rect class="o" x="610.7" y="79.9" width="7.0" height="11.8" rx="0.8"/>
+<rect class="f-metal" x="609.1" y="174.6" width="13.3" height="30.7" rx="1.5"/>
+<rect class="o" x="609.1" y="174.6" width="13.3" height="30.7" rx="1.5"/>
+<path class="lead" d="M602.4 106.8L568.4 49.2"/>
+<circle class="ar" cx="602.4" cy="106.8" r="1.8"/>
+<text x="564.4" y="53.2" text-anchor="end">Glass</text>
+<path class="lead" d="M609.4 273.2L575.4 330.8"/>
+<circle class="ar" cx="609.4" cy="273.2" r="1.8"/>
+<text x="571.4" y="334.8" text-anchor="end">PCB</text>
+<path class="lead" d="M614.2 84.4L717.4 58.8"/>
+<circle class="ar" cx="614.2" cy="84.4" r="1.8"/>
+<text x="721.4" y="62.8" text-anchor="start" class="t-key">Buttons</text>
+<path class="lead" d="M623.2 90.6L717.4 97.2"/>
+<circle class="ar" cx="623.2" cy="90.6" r="1.8"/>
+<text x="721.4" y="101.2" text-anchor="start">Brass standoffs</text>
+<path class="lead" d="M638.9 145.2L717.4 142.0"/>
+<circle class="ar" cx="638.9" cy="145.2" r="1.8"/>
+<text x="721.4" y="146.0" text-anchor="start">Back plate</text>
+<path class="lead" d="M615.8 190.0L717.4 183.6"/>
+<circle class="ar" cx="615.8" cy="190.0" r="1.8"/>
+<text x="721.4" y="187.6" text-anchor="start">USB-C</text>
+<path class="lead" d="M655.2 225.2L717.4 222.0"/>
+<circle class="ar" cx="655.2" cy="225.2" r="1.8"/>
+<text x="721.4" y="226.0" text-anchor="start">Battery holder</text>
+<path class="lead" d="M668.3 265.2L717.4 266.8"/>
+<circle class="ar" cx="668.3" cy="265.2" r="1.8"/>
+<text x="721.4" y="270.8" text-anchor="start">18650 cell</text>
+<text x="721.4" y="283.8" text-anchor="start" class="t-small">estimated</text>
+<path class="d" d="M600.0 71.2V38.2M643.2 71.2V38.2"/>
+<path class="d" d="M600.0 42.2H643.2"/>
+<path class="ar" d="M600.0 42.2L606.0 44.6L606.0 39.8Z"/>
+<path class="ar" d="M643.2 42.2L637.2 39.8L637.2 44.6Z"/>
+<text x="621.6" y="37.2" text-anchor="middle" class="t-dim">13.5</text>
+<path class="d" d="M600.0 43.2V10.2M660.6 43.2V10.2"/>
+<path class="d" d="M600.0 14.2H660.6"/>
+<path class="ar" d="M600.0 14.2L606.0 16.6L606.0 11.8Z"/>
+<path class="ar" d="M660.6 14.2L654.6 11.8L654.6 16.6Z"/>
+<text x="630.3" y="9.2" text-anchor="middle" class="t-dim">18.95</text>
+<path class="d" d="M660.6 44.2V215.3"/>
+<path class="d" d="M600.0 308.8V341.8M673.4 308.8V341.8"/>
+<path class="d" d="M600.0 337.8H673.4"/>
+<path class="ar" d="M600.0 337.8L606.0 340.2L606.0 335.4Z"/>
+<path class="ar" d="M673.4 337.8L667.4 335.4L667.4 340.2Z"/>
+<text x="636.7" y="351.8" text-anchor="middle" class="t-dim">about 23 with cell</text>
+<path class="d" d="M673.4 252.1V333.8"/>
+</svg>
+  </div>
+  <div class="numtable-wrap">
+    <table class="numtable">
+      <thead><tr><th scope="col">Part</th><th scope="col">Size (mm)</th><th scope="col">Note</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Board outline</th><td>92.5 × 69.1</td><td class="note">The back plate is 92.5 × 70.1.</td></tr>
+        <tr><th scope="row">Glass</th><td>91.0 × 67.6</td><td class="note"></td></tr>
+        <tr><th scope="row">Picture (active area)</th><td>84.8 × 63.6</td><td class="note">Centred left to right on the glass. The board itself is 1.6 wider on the USB side.</td></tr>
+        <tr><th scope="row">Case window</th><td>86.8 × 65.6</td><td class="note">Picture plus 1 mm each side.</td></tr>
+        <tr><th scope="row">Mounting holes</th><td>85.5 × 62.1</td><td class="note">Four M2.5 threaded standoffs, screwed from the back.</td></tr>
+        <tr><th scope="row">Button spacing</th><td>10</td><td class="note">KEY, PWR, BOOT on the top edge, left to right from the front.</td></tr>
+        <tr><th scope="row">Glass front to back plate</th><td>13.5</td><td class="note"></td></tr>
+        <tr><th scope="row">Glass front to battery holder</th><td>18.95</td><td class="note"></td></tr>
+        <tr><th scope="row">With a cell fitted</th><td>about 23</td><td class="note">Estimate. Measure this one.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">From Waveshare's V1 CAD (STEP dated 8 Dec 2025).</p>
+</section>
+
+<div class="twocol">
+  <section class="prose" aria-labelledby="h-check">
+    <h2 id="h-check">Check before printing</h2>
+    <p>Three things to measure with calipers before the real case is drawn.</p>
+    <ul class="ticks">
+      <li><strong>Where the picture sits in the glass.</strong> Other builders found it about 1 mm away from where the drawing says. The window allows for that, but a real measurement is better.</li>
+      <li><strong>How deep the board is with the battery fitted.</strong> The estimate is about 23 mm from the glass front to the back of the cell.</li>
+      <li><strong>The plug on your USB-C cable.</strong> Measure the plastic part around the plug, because it has to fit through the hole in the case wall.</li>
+    </ul>
+  </section>
+
+  <section class="next" aria-labelledby="h-next">
+    <h2 id="h-next">Next step</h2>
+    <p>Pick one, or mix parts, like the pig with the robot's antenna. Then the real printable parts get modelled in CAD.</p>
+    <p>The first print will be a small bezel ring, about 15 minutes, to prove the window lines up with the picture before printing the full case.</p>
+  </section>
+</div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+'use strict';
+
+var DEG = Math.PI / 180;
+var ZF = 2.75;          // case front face
+var BTN_Z = -3.7;       // Z of the board's top-edge buttons
+var HAS3D = typeof THREE !== 'undefined';
+
+/* ---------- 2D contour helpers ---------- */
+function dedupe(p) {
+  var out = [];
+  for (var i = 0; i < p.length; i++) {
+    var q = out[out.length - 1];
+    if (!q || Math.hypot(p[i][0] - q[0], p[i][1] - q[1]) > 1e-4) out.push(p[i]);
+  }
+  if (out.length > 2 && Math.hypot(out[0][0] - out[out.length - 1][0], out[0][1] - out[out.length - 1][1]) < 1e-4) out.pop();
+  return out;
+}
+function area(p) {
+  var s = 0;
+  for (var i = 0; i < p.length; i++) { var j = (i + 1) % p.length; s += p[i][0] * p[j][1] - p[j][0] * p[i][1]; }
+  return s / 2;
+}
+function ccw(p) { return area(p) < 0 ? p.slice().reverse() : p; }
+function rrect(x0, x1, y0, y1, r, seg) {
+  r = Math.min(r, (x1 - x0) / 2 - 1e-3, (y1 - y0) / 2 - 1e-3);
+  seg = seg || Math.max(4, Math.min(18, Math.round(r * 1.1)));
+  var pts = [], cs = [[x1 - r, y0 + r, -90], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, 90], [x0 + r, y0 + r, 180]];
+  cs.forEach(function (c) {
+    for (var i = 0; i <= seg; i++) {
+      var a = (c[2] + 90 * i / seg) * DEG;
+      pts.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]);
+    }
+  });
+  return dedupe(pts);
+}
+function circle(cx, cy, r, n) {
+  var pts = [];
+  for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+  return pts;
+}
+/* Round the corners of a convex polygon. radii: number or array per vertex. */
+function roundPoly(P, radii, seg) {
+  P = ccw(P); seg = seg || 8;
+  var out = [], n = P.length;
+  for (var i = 0; i < n; i++) {
+    var r = Array.isArray(radii) ? radii[i] : radii;
+    var p = P[i], a = P[(i - 1 + n) % n], b = P[(i + 1) % n];
+    if (!r) { out.push(p); continue; }
+    var ux = a[0] - p[0], uy = a[1] - p[1], ul = Math.hypot(ux, uy); ux /= ul; uy /= ul;
+    var vx = b[0] - p[0], vy = b[1] - p[1], vl = Math.hypot(vx, vy); vx /= vl; vy /= vl;
+    var th = Math.acos(Math.max(-1, Math.min(1, ux * vx + uy * vy)));
+    var d = r / Math.tan(th / 2);
+    d = Math.min(d, ul * 0.48, vl * 0.48);
+    var rr = d * Math.tan(th / 2);
+    var bx = ux + vx, by = uy + vy, bl = Math.hypot(bx, by); bx /= bl; by /= bl;
+    var h = rr / Math.sin(th / 2);
+    var cx = p[0] + bx * h, cy = p[1] + by * h;
+    var sx = p[0] + ux * d, sy = p[1] + uy * d, ex = p[0] + vx * d, ey = p[1] + vy * d;
+    var a0 = Math.atan2(sy - cy, sx - cx), a1 = Math.atan2(ey - cy, ex - cx);
+    var da = a1 - a0;
+    while (da <= -Math.PI) da += 2 * Math.PI;
+    while (da > Math.PI) da -= 2 * Math.PI;
+    for (var k = 0; k <= seg; k++) {
+      var t = a0 + da * k / seg;
+      out.push([cx + rr * Math.cos(t), cy + rr * Math.sin(t)]);
+    }
+  }
+  return dedupe(out);
+}
+function vnormals(p) {
+  var n = p.length, out = [];
+  for (var i = 0; i < n; i++) {
+    var a = p[(i - 1 + n) % n], c = p[i], b = p[(i + 1) % n];
+    var e1x = c[0] - a[0], e1y = c[1] - a[1], l1 = Math.hypot(e1x, e1y) || 1;
+    var e2x = b[0] - c[0], e2y = b[1] - c[1], l2 = Math.hypot(e2x, e2y) || 1;
+    var n1x = e1y / l1, n1y = -e1x / l1, n2x = e2y / l2, n2y = -e2x / l2;
+    var mx = n1x + n2x, my = n1y + n2y, ml = Math.hypot(mx, my) || 1;
+    mx /= ml; my /= ml;
+    var d = Math.max(0.35, mx * n1x + my * n1y);
+    out.push([mx / d, my / d]);
+  }
+  return out;
+}
+function offset(p, nrm, d) { return p.map(function (q, i) { return [q[0] + nrm[i][0] * d, q[1] + nrm[i][1] * d]; }); }
+
+/* ---------- geometry builders ---------- */
+function sweep(contour, nrm, profile) {
+  var n = contour.length, m = profile.length;
+  var pos = new Float32Array(n * m * 3), idx = [];
+  for (var i = 0; i < m; i++) {
+    for (var j = 0; j < n; j++) {
+      var k = (i * n + j) * 3;
+      pos[k] = contour[j][0] + nrm[j][0] * profile[i][0];
+      pos[k + 1] = contour[j][1] + nrm[j][1] * profile[i][0];
+      pos[k + 2] = profile[i][1];
+    }
+  }
+  for (i = 0; i < m - 1; i++) {
+    for (j = 0; j < n; j++) {
+      var a = i * n + j, b = (i + 1) * n + j, c = (i + 1) * n + (j + 1) % n, d = i * n + (j + 1) % n;
+      idx.push(a, b, c, a, c, d);
+    }
+  }
+  var g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+function v2(p) { return new THREE.Vector2(p[0], p[1]); }
+function cap(outer, holes, z) {
+  var s = new THREE.Shape(outer.map(v2));
+  holes.forEach(function (h) { s.holes.push(new THREE.Path(h.map(v2))); });
+  var g = new THREE.ShapeGeometry(s);
+  g.translate(0, 0, z);
+  return g;
+}
+function merge(geos) {
+  var n = 0;
+  var list = geos.map(function (g) {
+    var ng = g.index ? g.toNonIndexed() : g;
+    if (!ng.attributes.normal) ng.computeVertexNormals();
+    n += ng.attributes.position.count;
+    return ng;
+  });
+  var pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), o = 0;
+  list.forEach(function (g) {
+    pos.set(g.attributes.position.array, o);
+    nor.set(g.attributes.normal.array, o);
+    o += g.attributes.position.count * 3;
+  });
+  var out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  out.computeBoundingBox(); out.computeBoundingSphere();
+  return out;
+}
+/* A slab with rounded front/back edges, optional through-holes with a front chamfer.
+   o: zF, zB, rF (in-plane inset of front round), dF (depth of front round), rB, dB, ch, backClosed, seg */
+function slab(outer, holes, o) {
+  outer = ccw(dedupe(outer));
+  holes = (holes || []).map(function (h) { return ccw(dedupe(h)); });
+  var rF = o.rF || 0, dF = o.dF != null ? o.dF : rF, rB = o.rB || 0, dB = o.dB != null ? o.dB : rB;
+  var seg = o.seg || 6, sF = rF > 0 ? seg : 0, sB = rB > 0 ? seg : 0;
+  var nO = vnormals(outer), prof = [], k, a;
+  for (k = 0; k <= sF; k++) { a = sF ? k / sF * Math.PI / 2 : Math.PI / 2; prof.push([-rF + rF * Math.sin(a), o.zF - dF + dF * Math.cos(a)]); }
+  for (k = 0; k <= sB; k++) { a = sB ? k / sB * Math.PI / 2 : 0; prof.push([-rB + rB * Math.cos(a), o.zB + dB - dB * Math.sin(a)]); }
+  var geos = [sweep(outer, nO, prof)];
+  var ch = o.ch || 0;
+  var frontHoles = holes.map(function (h) { return offset(h, vnormals(h), ch); });
+  geos.push(cap(offset(outer, nO, -rF), frontHoles, o.zF));
+  geos.push(cap(offset(outer, nO, -rB), o.backClosed ? [] : holes, o.zB));
+  holes.forEach(function (h) {
+    var nh = vnormals(h);
+    if (ch > 0) geos.push(sweep(h, nh, [[ch, o.zF], [0, o.zF - ch]]));
+    geos.push(sweep(h, nh, [[0, o.zF - ch], [0, o.zB]]));
+  });
+  return merge(geos);
+}
+function boxGeo(x0, x1, y0, y1, z0, z1) {
+  var g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
+  g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  return g;
+}
+function rboxGeo(x0, x1, y0, y1, z0, z1, r, rz) {
+  return slab(rrect(x0, x1, y0, y1, r), [], { zF: z1, zB: z0, rF: rz, rB: rz, seg: 4 });
+}
+function cylZ(cx, cy, z0, z1, r, seg) {
+  var g = new THREE.CylinderGeometry(r, r, z1 - z0, seg || 32);
+  g.rotateX(Math.PI / 2); g.translate(cx, cy, (z0 + z1) / 2); return g;
+}
+function cylY(cx, cz, y0, y1, r, seg) {
+  var g = new THREE.CylinderGeometry(r, r, y1 - y0, seg || 32);
+  g.translate(cx, (y0 + y1) / 2, cz); return g;
+}
+function cylX(cy, cz, x0, x1, r, seg) {
+  var g = new THREE.CylinderGeometry(r, r, x1 - x0, seg || 32);
+  g.rotateZ(-Math.PI / 2); g.translate((x0 + x1) / 2, cy, cz); return g;
+}
+/* Lathe around Y with crisp corners (each interior profile point doubled). */
+function lathe(profile, seg) {
+  var pts = [];
+  profile.forEach(function (p, i) {
+    pts.push(new THREE.Vector2(p[0], p[1]));
+    if (i > 0 && i < profile.length - 1 && !p[2]) pts.push(new THREE.Vector2(p[0], p[1]));
+  });
+  return new THREE.LatheGeometry(pts, seg || 40);
+}
+/* A disc of radius r, thickness t, edge round b, axis along Y. */
+function discGeo(r, t, b, seg) {
+  var h = t / 2;
+  return lathe([[0, h], [r - b, h], [r - b * 0.3, h - b * 0.3, 1], [r, h - b], [r, -h + b], [r - b * 0.3, -h + b * 0.3, 1], [r - b, -h], [0, -h]], seg || 48);
+}
+/* Knurled cylinder (fluted), axis Y. */
+function knurlGeo(r, h, flutes, depth) {
+  var g = new THREE.CylinderGeometry(r, r, h, flutes * 2, 1);
+  var p = g.attributes.position;
+  for (var i = 0; i < p.count; i++) {
+    var x = p.getX(i), z = p.getZ(i), rr = Math.hypot(x, z);
+    if (rr < 1e-3) continue;
+    var ang = Math.atan2(z, x), f = 1 + depth * Math.cos(flutes * ang);
+    p.setX(i, x * f); p.setZ(i, z * f);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+function hexGeo(acrossFlats, h) {
+  var R = acrossFlats / Math.sqrt(3);
+  return new THREE.CylinderGeometry(R, R, h, 6, 1, false, Math.PI / 6);
+}
+function domeGeo(r, flat) {
+  var g = new THREE.SphereGeometry(r, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2);
+  if (flat) g.scale(1, flat, 1);
+  return g;
+}
+function placed(geo, x, y, z, rx, ry, rz) {
+  var g = geo.clone();
+  if (rx) g.rotateX(rx);
+  if (ry) g.rotateY(ry);
+  if (rz) g.rotateZ(rz);
+  g.translate(x, y, z);
+  return g;
+}
+
+/* ---------- colours & materials ---------- */
+function lin(hex) { return new THREE.Color(hex).convertSRGBToLinear(); }
+function std(hex, rough, extra) {
+  var m = new THREE.MeshStandardMaterial(Object.assign({ color: lin(hex), roughness: rough, metalness: 0, envMapIntensity: 0.8 }, extra || {}));
+  return m;
+}
+function shadeHex(hex, f) {
+  var c = new THREE.Color(hex), hsl = {};
+  c.getHSL(hsl);
+  var lum = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+  if (lum < 0.22) c.lerp(new THREE.Color('#ffffff'), (1 - f) * 0.55);
+  else c.multiplyScalar(f);
+  return '#' + c.getHexString();
+}
+function caseMats() {
+  var side = { side: THREE.DoubleSide };
+  return {
+    body: std('#ffffff', 0.62, side),
+    bodyShade: std('#ffffff', 0.64, side),
+    bodyDeep: std('#ffffff', 0.68, side),
+    accent: std('#ffffff', 0.45, side),
+    accentShade: std('#ffffff', 0.5, side),
+    hole: std('#121318', 0.9, side)
+  };
+}
+function paintMats(M, body, accent) {
+  M.body.color.copy(lin(body));
+  M.bodyShade.color.copy(lin(shadeHex(body, 0.84)));
+  M.bodyDeep.color.copy(lin(shadeHex(body, 0.66)));
+  M.accent.color.copy(lin(accent));
+  M.accentShade.color.copy(lin(shadeHex(accent, 0.8)));
+}
+
+/* ---------- screen picture: the firmware's real Balance face ---------- */
+var BALANCE_PNG = 'data:image/png;base64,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';
+var picMat = null;
+function pictureMat() {
+  if (!picMat) {
+    picMat = new THREE.MeshBasicMaterial({ color: lin('#b7bead'), toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  }
+  return picMat;
+}
+/* Decode the face once; call done() when it is on the material (or the plain panel colour is). */
+function loadScreen(done) {
+  var img = new Image(), finished = false;
+  function finish(ok) {
+    if (finished) return;
+    finished = true;
+    if (ok) {
+      var t = new THREE.Texture(img);
+      t.encoding = THREE.sRGBEncoding;
+      t.magFilter = THREE.NearestFilter;
+      t.minFilter = THREE.LinearFilter;
+      t.generateMipmaps = false;
+      t.needsUpdate = true;
+      var m = pictureMat();
+      m.map = t;
+      m.color.setRGB(1, 1, 1);
+      m.needsUpdate = true;
+    }
+    done();
+  }
+  img.onload = function () { finish(img.naturalWidth > 0); };
+  img.onerror = function () { finish(false); };
+  setTimeout(function () { finish(img.complete && img.naturalWidth > 0); }, 5000);
+  img.src = BALANCE_PNG;
+}
+
+/* ---------- the measured board ---------- */
+var BM = null;
+function boardMats() {
+  if (BM) return BM;
+  BM = {
+    glass: new THREE.MeshStandardMaterial({ color: lin('#0a0c10'), roughness: 0.12, metalness: 0, envMapIntensity: 1.2 }),
+    pcb: std('#17213a', 0.5),
+    brass: new THREE.MeshStandardMaterial({ color: lin('#d4ad5a'), roughness: 0.32, metalness: 0.9, envMapIntensity: 1.1 }),
+    acrylic: std('#0d0e11', 0.18, { envMapIntensity: 1.1 }),
+    holder: std('#1d1e22', 0.6),
+    cell: std('#2f6ccf', 0.38),
+    metal: new THREE.MeshStandardMaterial({ color: lin('#d5d9de'), roughness: 0.3, metalness: 0.9, envMapIntensity: 1.2 }),
+    btn: std('#8d929b', 0.5),
+    key: std('#e2a81f', 0.4),
+    speaker: std('#2b2e35', 0.75),
+    header: std('#111216', 0.6),
+    antenna: std('#24365a', 0.55)
+  };
+  return BM;
+}
+function makeBoard() {
+  var B = boardMats(), g = new THREE.Group();
+  function box(x0, x1, y0, y1, z0, z1, mat) { return mk(boxGeo(x0, x1, y0, y1, z0, z1), mat, g); }
+  box(-43.9, 47.1, -33.8, 33.8, -0.75, 0.75, B.glass);
+  var pic = new THREE.Mesh(new THREE.PlaneGeometry(84.8, 63.6), pictureMat());
+  pic.position.set(0, 0, 0.77);
+  g.add(pic);
+  box(-44.66, 47.86, -34.56, 34.56, -3.0, -1.4, B.pcb);
+  [-41.15, 44.35].forEach(function (x) { [-31.05, 31.05].forEach(function (y) { mk(cylZ(x, y, -10, -3, 2.75, 16), B.brass, g); }); });
+  // back plate with a cut-out for the battery holder
+  mk(slab(rrect(-44.65, 47.85, -35.55, 34.55, 1.2), [rrect(-42.4, 45.6, -30.45, -8.35, 1)], { zF: -10, zB: -12.75 }), B.acrylic, g);
+  // battery holder as an open tray so the cell shows
+  box(-41.9, 45.1, -29.95, -8.85, -4.6, -3, B.holder);
+  box(-41.9, -38.6, -29.95, -8.85, -18.2, -4.6, B.holder);
+  box(41.8, 45.1, -29.95, -8.85, -18.2, -4.6, B.holder);
+  box(-38.6, 41.8, -29.95, -28.0, -12.5, -4.6, B.holder);
+  box(-38.6, 41.8, -10.8, -8.85, -12.5, -4.6, B.holder);
+  mk(cylX(-19.4, -13.0, -30.9, 34.1, 9.2, 32), B.cell, g);
+  mk(cylX(-19.4, -13.0, -31.4, -30.9, 7.5, 24), B.metal, g);
+  mk(cylX(-19.4, -13.0, 34.1, 34.6, 7.5, 24), B.metal, g);
+  box(40.1, 47.8, -4.8, 4.8, -6.25, -2.1, B.metal);
+  box(31.8, 46.8, 11.1, 27.2, -4.85, -2.4, B.metal);
+  var keyBtn = box(-8.4 - 2.275, -8.4 + 2.275, 30.7, 34.4, -4.8, -2.6, B.key);
+  box(1.6 - 2.275, 1.6 + 2.275, 30.7, 34.4, -4.8, -2.6, B.btn);
+  box(11.6 - 2.275, 11.6 + 2.275, 30.7, 34.4, -4.8, -2.6, B.btn);
+  box(-18.4, 21.6, -4, 26, -10, -6.5, B.speaker);
+  box(-9, 12, -4, 2.6, -11.7, -3.1, B.header);
+  box(-44.15, -18.65, 3.5, 21.5, -6.1, -3.0, B.metal);
+  box(-44.15, -36.5, 3.5, 21.5, -6.25, -6.05, B.antenna);
+  g.userData.keyBtn = keyBtn;
+  return g;
+}
+
+function mk(geo, mat, parent, tag) {
+  var m = new THREE.Mesh(geo, mat);
+  m.castShadow = true; m.receiveShadow = true;
+  if (tag) m.userData[tag] = true;
+  if (parent) parent.add(m);
+  return m;
+}
+
+/* ---------- shared chassis pieces ---------- */
+function windowPts() { return rrect(-43.4, 43.4, -32.8, 32.8, 1.5, 4); }
+
+function backDetails(g, zB, M) {
+  // battery door and the four M2.5 screws, on the back face
+  mk(rboxGeo(-34, 38, -33, -5, zB - 0.9, zB + 0.2, 4, 0.5), M.bodyShade, g);
+  mk(rboxGeo(-6, 10, -9.5, -6.2, zB - 1.0, zB - 0.6, 1.5, 0.2), M.hole, g);
+  var screw = cylZ(0, 0, -0.6, 0, 2.3, 16);
+  var geos = [];
+  [-41.15, 44.35].forEach(function (x) { [-31.05, 31.05].forEach(function (y) { geos.push(placed(screw, x, y, zB)); }); });
+  mk(merge(geos), M.hole, g);
+}
+/* Dark rounded slot on a side wall facing +X. w along Y, h along Z. */
+function sideSlot(g, xWall, yc, zc, w, h, mat, depth, proud) {
+  var geo = slab(rrect(-(zc + h / 2), -(zc - h / 2), yc - w / 2, yc + w / 2, Math.min(2.6, h / 2 - 0.2), 6), [],
+    { zF: proud == null ? 0.3 : proud, zB: -(depth || 6), rF: proud ? Math.min(1.2, proud * 0.8) : 0, seg: 4 });
+  geo.rotateY(Math.PI / 2);
+  geo.translate(xWall, 0, 0);
+  return mk(geo, mat, g);
+}
+function usbSlot(g, xWall, M) { return sideSlot(g, xWall, 0, -4.2, 13, 7.5, M.hole, 8); }
+function pinHole(g, x, y, z, M, nx, ny) {
+  var grp = new THREE.Group();
+  mk(cylY(0, 0, -0.3, 0.25, 1.25, 16), M.hole, grp);
+  mk(new THREE.TorusGeometry(1.85, 0.42, 8, 24).rotateX(Math.PI / 2), M.bodyShade, grp);
+  grp.position.set(x, y, z);
+  if (nx || ny) grp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(nx || 0, ny || 1, 0).normalize());
+  g.add(grp);
+  return grp;
+}
+
+/* ---------- 1. Truffle ---------- */
+function buildTruffle(M) {
+  var g = new THREE.Group();
+  var outer = rrect(-64, 68, -48, 47, 40, 22);
+  mk(slab(outer, [windowPts()], { zF: ZF, zB: -34, rF: 3.5, dF: 9, rB: 12, dB: 12, ch: 1.5, seg: 9, backClosed: true }), M.body, g);
+  backDetails(g, -34, M);
+  // snout
+  mk(cylX(-6, -14, -80.5, -56, 11, 40), M.body, g);
+  var disc = discGeo(12.2, 2.6, 1.0, 48); disc.rotateZ(Math.PI / 2); disc.translate(-81.6, -6, -14);
+  mk(disc, M.bodyShade, g);
+  var nost = new THREE.SphereGeometry(1.7, 14, 10); nost.scale(0.45, 1.45, 1);
+  mk(merge([placed(nost, -82.9, -6, -18), placed(nost, -82.9, -6, -10)]), M.hole, g);
+  // eye with a glint
+  var white = new THREE.SphereGeometry(4.9, 24, 12); white.scale(1, 1, 0.3); white.translate(-49, 24, ZF);
+  mk(white, M.glint, g);
+  var eye = new THREE.SphereGeometry(3.5, 24, 16); eye.scale(1, 1, 0.6); eye.translate(-48.6, 23.8, ZF + 0.4);
+  mk(eye, M.hole, g);
+  mk(new THREE.SphereGeometry(0.9, 10, 8).translate(-49.8, 25.2, ZF + 2.3), M.glint, g);
+  // ears: near ear and a darker far ear set back
+  var earPts = roundPoly([[-54, 33], [-19, 40], [-38, 68]], [5, 5, 5], 8);
+  mk(slab(earPts, [], { zF: -3, zB: -11, rF: 2.2, rB: 2.2, seg: 4 }), M.body, g);
+  var inner = roundPoly([[-46, 41], [-26, 44.5], [-37.5, 61]], [3, 3, 2.5], 6);
+  mk(slab(inner, [], { zF: -2.4, zB: -3.5, rF: 0.6, rB: 0, seg: 3 }), M.bodyShade, g);
+  var far = earPts.map(function (p) { return [p[0] + 21, p[1] - 2]; });
+  mk(slab(far, [], { zF: -22, zB: -30, rF: 2.2, rB: 2.2, seg: 4 }), M.bodyDeep, g);
+  // curly tail: 1.5 turns, coil dia 16, tube dia 5
+  var pts = [new THREE.Vector3(60, 20, -15), new THREE.Vector3(64.5, 22.5, -15)];
+  for (var i = 0; i <= 36; i++) {
+    var t = i / 36, th = Math.PI - 3 * Math.PI * t, r = 8 - 3.6 * t;
+    pts.push(new THREE.Vector3(73 + r * Math.cos(th), 23 + r * Math.sin(th), -15 + 6 * t));
+  }
+  var curve = new THREE.CatmullRomCurve3(pts);
+  mk(new THREE.TubeGeometry(curve, 120, 2.5, 12, false), M.body, g);
+  var tip = curve.getPoint(1);
+  mk(new THREE.SphereGeometry(2.5, 14, 10).translate(tip.x, tip.y, tip.z), M.body, g);
+  // four stubby legs with darker trotters
+  [[-48, -26], [30, 52]].forEach(function (xr) {
+    [[-12, 0], [-32, -20]].forEach(function (zr) {
+      mk(rboxGeo(xr[0], xr[1], -61, -30, zr[0], zr[1], 6, 2.5), M.body, g, 'foot');
+      mk(rboxGeo(xr[0] - 0.3, xr[1] + 0.3, -62, -57, zr[0] - 0.3, zr[1] + 0.3, 5, 1.5), M.bodyShade, g, 'foot');
+    });
+  });
+  // KEY: a coin standing in a slot on the pig's back
+  mk(rboxGeo(-23.5, 4.5, 43, 48.2, BTN_Z - 4.4, BTN_Z + 4.4, 4, 1.4), M.bodyShade, g);
+  mk(rboxGeo(-20, 1, 45, 48.35, BTN_Z - 1.9, BTN_Z + 1.9, 1.8, 0.3), M.hole, g);
+  var coin = lathe([[0, 1.05], [7.3, 1.05], [7.5, 1.5], [8.4, 1.5], [9, 1.0, 1], [9, -1.0], [8.4, -1.5, 1], [7.5, -1.5], [7.3, -1.05], [0, -1.05]], 56);
+  coin.rotateX(Math.PI / 2); coin.translate(-9.5, 48.2, BTN_Z);
+  mk(coin, M.accent, g);
+  var star = starGeo(4.2, 1.8, 0.7); star.translate(-9.5, 48.8, BTN_Z + 1.05);
+  mk(star, M.accentShade, g);
+  pinHole(g, 1.6, 46.95, BTN_Z, M);
+  pinHole(g, 11.6, 46.95, BTN_Z, M);
+  // charging port on a small flat land under the tail
+  sideSlot(g, 67.6, 0, -5.6, 20, 13, M.body, 4, 1.6);
+  sideSlot(g, 68.95, 0, -4.2, 13, 7.5, M.hole, 8);
+  return { tilted: g };
+}
+
+function starGeo(R, r, h) {
+  var s = new THREE.Shape();
+  for (var i = 0; i < 10; i++) {
+    var a = Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R;
+    var x = rr * Math.cos(a), y = rr * Math.sin(a);
+    if (i) s.lineTo(x, y); else s.moveTo(x, y);
+  }
+  s.closePath();
+  var g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.25, bevelSegments: 1 });
+  return g;
+}
+
+/* ---------- 2. Vault ---------- */
+function buildVault(M) {
+  var g = new THREE.Group();
+  mk(slab(rrect(-84, 54, -44, 43, 6, 6), [windowPts()], { zF: ZF, zB: -34, rF: 2, rB: 2, ch: 0, seg: 4, backClosed: true }), M.body, g);
+  backDetails(g, -34, M);
+  // door plate with a thin shadow gap round it
+  mk(slab(rrect(-80.7, 50.7, -40.7, 39.7, 4.6, 5), [windowPts()], { zF: ZF + 0.08, zB: ZF - 0.4 }), M.hole, g);
+  mk(slab(rrect(-80, 50, -40, 39, 4, 5), [windowPts()], { zF: ZF + 1.5, zB: ZF - 0.3, rF: 0.8, ch: 1.5, seg: 3 }), M.body, g);
+  // rivets round the door
+  var dome = domeGeo(2, 0.7); dome.rotateX(Math.PI / 2);
+  var rv = [], zR = ZF + 1.5;
+  function addR(x, y) {
+    if (Math.hypot(x + 63, y - 8) < 19.5 || Math.hypot(x + 63, y + 24) < 15.5) return;
+    rv.push(placed(dome, x, y, zR));
+  }
+  var xs = [-77, 47.4], ys = [-37.3, 36.6], n, i;
+  n = Math.round((xs[1] - xs[0]) / 18);
+  for (i = 0; i <= n; i++) { var x = xs[0] + (xs[1] - xs[0]) * i / n; addR(x, ys[0]); addR(x, ys[1]); }
+  n = Math.round((ys[1] - ys[0]) / 18);
+  for (i = 1; i < n; i++) { var y = ys[0] + (ys[1] - ys[0]) * i / n; addR(xs[0], y); addR(xs[1], y); }
+  mk(merge(rv), M.bodyShade, g);
+  // combination dial: ring with ticks, knurled knob with pointer, index mark
+  var zD = ZF + 1.5;
+  var ring = discGeo(15, 2.2, 0.7, 64); ring.rotateX(Math.PI / 2); ring.translate(-63, 8, zD + 1.1);
+  mk(ring, M.accent, g);
+  var tick = boxGeo(-0.45, 0.45, 11.6, 14.2, 0, 0.7), tk = [];
+  for (i = 0; i < 20; i++) { var t = tick.clone(); t.rotateZ(i / 20 * Math.PI * 2); t.translate(-63, 8, zD + 2.2); tk.push(t); }
+  mk(merge(tk), M.accentShade, g);
+  var knob = knurlGeo(11, 10, 24, 0.045); knob.rotateX(Math.PI / 2); knob.translate(-63, 8, zD + 2.2 + 5);
+  var knobM = mk(knob, M.accent, g);
+  var cap2 = discGeo(8.6, 1.4, 0.5, 48); cap2.rotateX(Math.PI / 2); cap2.translate(-63, 8, zD + 2.2 + 10.4);
+  mk(cap2, M.accentShade, g);
+  mk(boxGeo(-63.6, -62.4, 9.5, 15.8, zD + 13.1, zD + 13.6), M.accent, g);
+  var idx = new THREE.ConeGeometry(1.8, 3.4, 3); idx.rotateZ(Math.PI); idx.translate(-63, 8 + 17.4, zD + 0.6);
+  mk(idx, M.accent, g);
+  // three-spoke handle wheel
+  var hx = -63, hy = -24, hz = zD + 6.5;
+  mk(cylZ(hx, hy, zD, hz + 1.2, 3.6, 24), M.accent, g);
+  var hubCap = discGeo(4.6, 2.4, 0.8, 32); hubCap.rotateX(Math.PI / 2); hubCap.translate(hx, hy, hz + 0.6);
+  mk(hubCap, M.accent, g);
+  var spokes = [];
+  [90, 210, 330].forEach(function (a) {
+    var sp = new THREE.CylinderGeometry(1.15, 1.15, 9.2, 12); sp.translate(0, 4.6, 0); sp.rotateZ((a - 90) * DEG); sp.translate(hx, hy, hz);
+    spokes.push(sp);
+    spokes.push(new THREE.SphereGeometry(1.9, 16, 12).translate(hx + 9.2 * Math.cos(a * DEG), hy + 9.2 * Math.sin(a * DEG), hz));
+  });
+  mk(merge(spokes), M.accent, g);
+  mk(new THREE.TorusGeometry(7.4, 1.15, 10, 48).translate(hx, hy, hz), M.accent, g);
+  // hinge barrels on the left edge
+  [-26, 26].forEach(function (y) {
+    var hb = discGeo(3.5, 16, 1.2, 24); hb.translate(-82.6, y, ZF + 1);
+    mk(hb, M.bodyShade, g);
+  });
+  // feet
+  [-72, 42].forEach(function (x) { [-6, -26].forEach(function (z) {
+    var f = discGeo(7, 6, 1.6, 32); f.translate(x, -47, z); mk(f, M.bodyDeep, g, 'foot');
+  }); });
+  // buttons on top as bolt heads
+  var big = hexGeo(12, 5); big.translate(-8.4, 43.8 + 2.5, BTN_Z);
+  mk(big, M.accent, g);
+  mk(discGeo(8, 0.9, 0.3, 32).translate(-8.4, 43.45, BTN_Z), M.accentShade, g);
+  var bigTop = new THREE.CylinderGeometry(5.2, 6.4, 0.8, 32); bigTop.translate(-8.4, 48.7, BTN_Z);
+  mk(bigTop, M.accent, g);
+  [1.6, 11.6].forEach(function (x) {
+    var sm = hexGeo(5, 0.9); sm.translate(x, 43.35, BTN_Z);
+    mk(sm, M.bodyShade, g);
+  });
+  usbSlot(g, 54, M);
+  g.userData.knob = knobM;
+  return { tilted: g };
+}
+
+/* ---------- 3. Mint ---------- */
+function buildMint(M) {
+  var g = new THREE.Group();
+  mk(slab(circle(0, 0, 69.2, 180), [windowPts()], { zF: ZF, zB: -30, rF: 1.2, rB: 1.5, ch: 1.5, seg: 4, backClosed: true }), M.body, g);
+  backDetails(g, -30, M);
+  // raised rim
+  mk(slab(circle(0, 0, 70, 180), [circle(0, 0, 64, 160)], { zF: ZF + 2, zB: ZF - 0.6, rF: 0.9, ch: 0.9, seg: 3 }), M.body, g);
+  // reeded edge
+  var rid = boxGeo(-0.35, 0.45, -0.5, 0.5, -29.2, ZF - 0.5), rs = [];
+  for (var i = 0; i < 90; i++) {
+    var a = i / 90 * Math.PI * 2, deg = a / DEG;
+    if (deg > 74 && deg < 106) continue;          // smooth band under the crown and pin holes
+    if (deg < 8 || deg > 352) continue;           // the USB slot at 3 o'clock
+    var r = rid.clone(); r.translate(69.35, 0, 0); r.rotateZ(a); rs.push(r);
+  }
+  mk(merge(rs), M.body, g);
+  // bead ring
+  var bead = domeGeo(1.35, 0.8); bead.rotateX(Math.PI / 2);
+  var bs = [];
+  for (i = 0; i < 44; i++) { var b = i / 44 * Math.PI * 2 + Math.PI / 44; bs.push(placed(bead, 60 * Math.cos(b), 60 * Math.sin(b), ZF)); }
+  mk(merge(bs), M.body, g);
+  // three stars below the screen
+  var st = [];
+  [[-15, -47], [0, -49], [15, -47]].forEach(function (p) { var s = starGeo(4.4, 1.8, 0.9); s.translate(p[0], p[1], ZF); st.push(s); });
+  mk(merge(st), M.body, g);
+  // KEY: watch-crown on the top of the rim
+  var topY = Math.sqrt(70 * 70 - 8.4 * 8.4);
+  mk(cylY(-8.4, BTN_Z, topY - 3, topY + 2.2, 3.1, 24), M.accentShade, g);
+  var crown = knurlGeo(7, 6.4, 16, 0.07); crown.scale(1, 1, 0.78); crown.translate(-8.4, topY + 2 + 3.2, BTN_Z);
+  mk(crown, M.accent, g);
+  var cdome = domeGeo(6.6, 0.28); cdome.scale(1, 1, 0.78); cdome.translate(-8.4, topY + 8.4, BTN_Z);
+  mk(cdome, M.accent, g);
+  [1.6, 11.6].forEach(function (x) {
+    var y = Math.sqrt(70 * 70 - x * x);
+    pinHole(g, x, y - 0.05, BTN_Z, M, x / 70, y / 70);
+  });
+  usbSlot(g, 69.9, M);
+  // cradle, in the world frame (not tilted), a darker neutral so the coin is the hero
+  var base = new THREE.Group();
+  var tilt = 10 * DEG, c = Math.cos(tilt), s = Math.sin(tilt);
+  var cy = -70 * c + (-13.6) * s, cz = 70 * s + (-13.6) * c;  // coin's lowest centre point after tilt
+  var yb = cy - 8, Rc = 71.5;
+  var sh = new THREE.Shape();
+  var yTop = -Math.sqrt(Rc * Rc - 43 * 43);
+  sh.moveTo(-41, yb); sh.lineTo(41, yb); sh.quadraticCurveTo(43, yb, 43, yb + 2);
+  sh.lineTo(43, yTop - 2.5); sh.quadraticCurveTo(43, yTop + 0.5, 40.5, -Math.sqrt(Rc * Rc - 40.5 * 40.5));
+  sh.absarc(0, 0, Rc, Math.atan2(-Math.sqrt(Rc * Rc - 40.5 * 40.5), 40.5), Math.atan2(-Math.sqrt(Rc * Rc - 40.5 * 40.5), -40.5), true);
+  sh.quadraticCurveTo(-43, yTop + 0.5, -43, yTop - 2.5); sh.lineTo(-43, yb + 2); sh.quadraticCurveTo(-43, yb, -41, yb);
+  var cg = new THREE.ExtrudeGeometry(sh, { depth: 50, bevelEnabled: true, bevelThickness: 2.5, bevelSize: 2, bevelSegments: 4, curveSegments: 48 });
+  cg.translate(0, 0, cz - 25);
+  mk(cg, M.bodyDeep, base, 'foot');
+  return { tilted: g, base: base };
+}
+
+/* ---------- 4. Pennybot ---------- */
+function buildPennybot(M) {
+  var g = new THREE.Group();
+  mk(slab(rrect(-56, 58, -44, 43, 10, 10), [windowPts()], { zF: ZF, zB: -34, rF: 4, rB: 4, ch: 0, seg: 5, backClosed: true }), M.body, g);
+  backDetails(g, -34, M);
+  mk(slab(rrect(-50.5, 52.5, -38.5, 37.5, 6, 6), [windowPts()], { zF: ZF + 0.9, zB: ZF - 0.5, rF: 0.6, ch: 1.5, seg: 3 }), M.bodyShade, g);
+  // ear bolts
+  [[-62.5, -55, 1], [57, 64.5, -1]].forEach(function (e) {
+    var d = discGeo(9, e[1] - e[0], 1.6, 40); d.rotateZ(Math.PI / 2); d.translate((e[0] + e[1]) / 2, 18, -15.6);
+    mk(d, M.bodyShade, g);
+    var hub = discGeo(4.6, 2.4, 0.7, 32); hub.rotateZ(Math.PI / 2);
+    hub.translate(e[2] > 0 ? e[0] - 0.6 : e[1] + 0.6, 18, -15.6);
+    mk(hub, M.accent, g);
+  });
+  usbSlot(g, 58, M);
+  // antenna is the KEY button
+  mk(cylY(-8.4, BTN_Z, 42.6, 45.4, 4.6, 32), M.bodyShade, g);
+  mk(cylY(-8.4, BTN_Z, 44, 57.5, 2.5, 20), M.accent, g);
+  mk(new THREE.SphereGeometry(5.5, 28, 18).translate(-8.4, 61.8, BTN_Z), M.accent, g);
+  // PWR and BOOT as flush rivets
+  [1.6, 11.6].forEach(function (x) { mk(domeGeo(2.1, 0.45).translate(x, 42.95, BTN_Z), M.bodyShade, g); });
+  // neck, body, chest panel, slot and dial
+  mk(cylY(0, -15.3, -51, -43.5, 11, 32), M.bodyShade, g);
+  mk(rboxGeo(-34, 34, -92, -50, -30, 0, 8, 4), M.body, g);
+  mk(rboxGeo(-25, 25, -86, -56, -1, 0.8, 5, 0.6), M.bodyShade, g);
+  mk(rboxGeo(-11, 11, -64.5, -61.5, -1.5, 1.1, 1.4, 0.3), M.hole, g);
+  var dial = discGeo(4.6, 2, 0.6, 32); dial.rotateX(Math.PI / 2); dial.translate(13, -76, 1.6);
+  mk(dial, M.accent, g);
+  mk(boxGeo(12.6, 13.4, -76, -72.2, 2.5, 2.9), M.bodyShade, g);
+  [[-13, -73], [-5, -73], [-13, -79], [-5, -79]].forEach(function (p) {
+    mk(domeGeo(1.4, 0.6).rotateX(Math.PI / 2).translate(p[0], p[1], 0.8), M.bodyDeep, g);
+  });
+  // arms (capsules) with hands
+  [-1, 1].forEach(function (sd) {
+    var arm = new THREE.Group();
+    var prof = [];
+    for (var k = 0; k <= 8; k++) { var a = -Math.PI / 2 + k / 8 * Math.PI / 2; prof.push([5 * Math.cos(a), -21 + 5 * Math.sin(a), 1]); }
+    for (k = 0; k <= 8; k++) { a = k / 8 * Math.PI / 2; prof.push([5 * Math.cos(a), 5 * Math.sin(a), 1]); }
+    prof[0][0] = 0; prof[prof.length - 1][0] = 0;
+    mk(lathe(prof, 24), M.body, arm);
+    mk(new THREE.SphereGeometry(5.6, 20, 14).translate(0, -24, 0), M.accent, arm);
+    arm.position.set(sd * 40.5, -56.5, -15);
+    arm.rotation.z = sd * 11 * DEG;
+    g.add(arm);
+    mk(new THREE.SphereGeometry(5.4, 20, 14).translate(sd * 36, -56.5, -15), M.bodyShade, g);
+  });
+  // feet
+  [[-30, -6], [6, 30]].forEach(function (xr) {
+    mk(rboxGeo(xr[0], xr[1], -100, -91.5, -34, 10, 4, 3), M.accent, g, 'foot');
+  });
+  return { tilted: g };
+}
+
+/* ---------- 5. Ledger ---------- */
+function buildLedger(M) {
+  var g = new THREE.Group();
+  mk(slab(rrect(-52, 55, -41, 40, 5, 5), [windowPts()], { zF: ZF, zB: -28, rF: 2, rB: 2, ch: 1.5, seg: 4, backClosed: true }), M.body, g);
+  // KEY bar in a shadow groove
+  mk(rboxGeo(-30.8, -0.2, 39.2, 40.08, BTN_Z - 4.8, BTN_Z + 4.8, 1.2, 0.2), M.hole, g);
+  var bar = slab(rrect(-30, -1, 39.4, 41.5, 0.9, 3), [], { zF: BTN_Z + 4, zB: BTN_Z - 4, rF: 1.4, rB: 1.4, seg: 4 });
+  mk(bar, M.accent, g);
+  pinHole(g, 1.6, 39.95, BTN_Z, M);
+  pinHole(g, 11.6, 39.95, BTN_Z, M);
+  usbSlot(g, 55, M);
+  // wedge base, in the world frame, profile extruded along X
+  var th = 18 * DEG, c = Math.cos(th), s = Math.sin(th);
+  function T(y, z) { return [y * c + z * s, -y * s + z * c]; }   // board (y,z) -> world (y', z')
+  var yg = T(-41, -28)[0];
+  var F0 = T(-41, ZF - 0.6);
+  var k = (F0[0] - yg) / c;
+  var P1 = [F0[1] + s * k, yg];
+  var p2 = T(-38, ZF - 0.6), p3 = T(39.2, -27.2);
+  var P2 = [p2[1], p2[0]], P3 = [p3[1], p3[0]];
+  var P4 = [P1[0] - 62, yg];
+  // contour in local (x = -worldZ, y = worldY)
+  var prof = [P1, P2, P3, P4].map(function (p) { return [-p[0], p[1]]; });
+  var radii = [2.4, 0, 0, 9];
+  var cont = roundPoly(prof, area(prof) < 0 ? radii.slice().reverse() : radii, 8);
+  var wedge = slab(cont, [], { zF: 54.5, zB: -51.5, rF: 3, rB: 3, seg: 5 });
+  wedge.rotateY(Math.PI / 2);
+  var base = new THREE.Group();
+  mk(wedge, M.body, base, 'foot');
+  // battery door on the sloping back of the wedge
+  var dzdy = (P3[0] - P4[0]) / (P3[1] - P4[1]);
+  var dy = yg + 34, dz = P4[0] + (dy - P4[1]) * dzdy;
+  var dm = mk(rboxGeo(-34, 38, -12, 12, -0.9, 0.35, 4, 0.5), M.bodyShade, base);
+  dm.position.set(0, dy, dz);
+  dm.rotation.x = Math.PI + Math.atan(dzdy);
+  return { tilted: g, base: base };
+}
+
+var BUILDERS = { truffle: buildTruffle, vault: buildVault, mint: buildMint, pennybot: buildPennybot, ledger: buildLedger };
+
+/* ---------- concept data ---------- */
+var LIB = [
+  { id: 'white', name: 'White', hex: '#ecebe6' },
+  { id: 'grey', name: 'Grey', hex: '#8d9299' },
+  { id: 'black', name: 'Black', hex: '#26282c' }
+];
+var PAINT = [
+  { id: 'pink', name: 'Pink', hex: '#f0a3b6' },
+  { id: 'gold', name: 'Gold', hex: '#e2a81f' },
+  { id: 'red', name: 'Red', hex: '#c8372f' },
+  { id: 'teal', name: 'Teal', hex: '#2f9c95' },
+  { id: 'blue', name: 'Blue', hex: '#3f6c8f' },
+  { id: 'orange', name: 'Orange', hex: '#f08a24' }
+];
+var BATTERY = 'Door on the back, cell swaps without tools';
+var CONCEPTS = [
+  { id: 'truffle', name: 'Truffle', tagline: 'Classic pig with a coin', tilt: 8, body: 'white', accent: 'grey', accentParts: 'coin',
+    pitch: 'A round, friendly piggy bank seen from the side, with the screen on its tummy and a coin on its back that flips the screen.',
+    size: '166 × 123 × 48 mm',
+    flip: 'Press the coin down into its slot on the pig’s back.',
+    cable: 'Plugs into the right side, just under the curly tail.',
+    sizeRow: '166 wide × 123 tall × 48 deep (mm)',
+    parts: '4: body, back door, coin button, pin caps',
+    grams: 110, weight: 'About 110 g of filament: front body 65 g, back and battery door 43 g, coin and pin caps 2 g.',
+    time: 'About 8.5 hours over 3 prints, longest about 5', ask: true,
+    fits: 'Yes. Largest part about 166 × 124 mm',
+    watch: 'The widest print of the five, at about 166 mm with snout and tail.' },
+  { id: 'vault', name: 'Vault', tagline: 'Toy safe with spinning dial', tilt: 0, body: 'grey', accent: 'black', accentParts: 'dial, handle and bolts',
+    pitch: 'A little bank safe with a combination dial that really clicks round, a handle wheel and a riveted door.',
+    size: '140 × 98 × 53 mm',
+    flip: 'Press the big bolt head on top.',
+    cable: 'Plugs into the right side.',
+    sizeRow: '140 wide × 98 tall × 53 deep (mm)',
+    parts: '6: body, back door, dial base, dial knob, handle, bolt caps. Small parts of one colour print together, so 3 prints.',
+    grams: 110, weight: 'About 110 g of filament: body 68 g, back and battery door 35 g, dial, handle and bolts 7 g.',
+    time: 'About 8.5 hours over 3 prints, longest about 5', ask: true,
+    fits: 'Yes. Largest part 138 × 87 mm',
+    watch: 'The most parts to print and fit together.' },
+  { id: 'mint', name: 'Mint', tagline: 'Screen set in giant coin', tilt: 10, body: 'grey', accent: 'black', accentParts: 'crown button',
+    pitch: 'A giant coin with the screen in the middle, standing in a small cradle. It prints as a silver coin in the library’s grey; gold needs paint.',
+    size: '140 × 36 coin, 159 tall',
+    flip: 'Press the crown on top of the coin, like a watch button.',
+    cable: 'Plugs into the coin’s edge at 3 o’clock. The socket sits 22 mm inside the rim, so it needs a cable with a slim plug.',
+    sizeRow: '140 across × 36 thick, 159 tall on its cradle (mm)',
+    parts: '4: coin, back door, crown, cradle',
+    grams: 135, weight: 'About 135 g of filament: coin front 68 g, back and battery door 42 g, cradle 24 g, crown 1 g.',
+    time: 'About 10.5 hours over 4 prints, longest about 5', ask: true,
+    fits: 'Yes. Largest part 140 × 140 mm',
+    watch: 'Needs a USB-C cable with a slim plug.' },
+  { id: 'pennybot', name: 'Pennybot', tagline: 'Friendly robot, screen for face', tilt: 0, body: 'white', accent: 'black', accentParts: 'antenna, hands, feet',
+    pitch: 'A small robot whose head is the screen. Press its antenna to change what it shows.',
+    size: '131 × 167 × 45 mm',
+    flip: 'Press the antenna down.',
+    cable: 'Plugs into the right side of the head, under the ear.',
+    sizeRow: '131 wide × 167 tall × 45 deep (mm)',
+    parts: '5: head, head back door, body, antenna, rivets',
+    grams: 130, weight: 'About 130 g of filament: head front 51 g, head back and battery door 28 g, body with arms and feet 49 g, antenna and rivets 2 g.',
+    time: 'About 10 hours over 4 prints, longest about 4', ask: false,
+    fits: 'Yes. Largest part 114 × 87 mm',
+    watch: 'The tallest, and the easiest to knock over.' },
+  { id: 'ledger', name: 'Ledger', tagline: 'Quiet desk wedge, grown-up taste', tilt: 18, body: 'white', accent: 'black', accentParts: 'button bar',
+    pitch: 'A clean wedge that leans the screen back on a desk or shelf. Calm enough for a grown-up’s room.',
+    size: '107 × 88 × 62 mm',
+    flip: 'Press the wide bar along the top.',
+    cable: 'Plugs into the right side.',
+    sizeRow: '107 wide × 88 tall × 62 deep (mm)',
+    parts: '4: front frame, wedge back, battery door, button bar',
+    grams: 70, weight: 'About 70 g of filament: front frame 35 g, wedge back and battery door 33 g, button bar 2 g.',
+    time: 'About 5.5 hours over 3 prints, longest about 3', ask: false,
+    fits: 'Yes. Largest part 107 × 81 mm',
+    watch: 'The least fun of the five.' }
+];
+var byId = {};
+CONCEPTS.forEach(function (c) { byId[c.id] = c; });
+var ALLC = {};
+LIB.concat(PAINT).forEach(function (c) { ALLC[c.id] = c; });
+
+var YAW0 = 25 * DEG, PITCH0 = 12 * DEG;
+var state = { id: null, yaw: YAW0, pitch: PITCH0, xray: false, body: null, accent: null };
+var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var $ = function (id) { return document.getElementById(id); };
+var stage = $('stage');
+
+/* ---------- 3D scene ---------- */
+var screenReady = false;
+var renderer = null, scene, camera, turntable, ground, contact, keyL, rimL, hemi, current = null, models = {};
+
+function studioScene() {
+  var s = new THREE.Scene();
+  var geo = new THREE.SphereGeometry(500, 32, 16), p = geo.attributes.position, cols = [];
+  for (var i = 0; i < p.count; i++) { var t = (p.getY(i) / 500 + 1) / 2, v = 0.12 + 0.6 * t * t; cols.push(v, v, v * 1.04); }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  s.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ side: THREE.BackSide, vertexColors: true })));
+  function panel(w, h, x, y, z, k) {
+    var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
+  }
+  panel(380, 280, -260, 330, 260, 2.6);
+  panel(520, 110, 40, 460, -40, 1.5);
+  panel(140, 380, 400, 60, -170, 1.7);
+  panel(200, 200, 380, 40, 300, 0.9);
+  return s;
+}
+
+function initGL() {
+  if (!HAS3D) return false;
+  try {
+    var probe = document.createElement('canvas');
+    if (!(probe.getContext('webgl2') || probe.getContext('webgl') || probe.getContext('experimental-webgl'))) return false;
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  } catch (e) { renderer = null; return false; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.3)];
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+  stage.insertBefore(renderer.domElement, stage.firstChild);
+
+  scene = new THREE.Scene();
+  var pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(studioScene(), 0.04).texture;
+  pm.dispose();
+
+  camera = new THREE.PerspectiveCamera(28, 4 / 3, 40, 5000);
+  hemi = new THREE.HemisphereLight(0xffffff, 0x8e9ab0, 0.35);
+  scene.add(hemi);
+  keyL = new THREE.DirectionalLight(0xfff5e8, 1.5);
+  keyL.position.set(-230, 400, 300);
+  keyL.castShadow = true;
+  keyL.shadow.mapSize.set(2048, 2048);
+  var sc = keyL.shadow.camera;
+  sc.left = -190; sc.right = 190; sc.top = 190; sc.bottom = -190; sc.near = 100; sc.far = 1200;
+  keyL.shadow.bias = -0.0008;
+  keyL.shadow.normalBias = 1.4;
+  scene.add(keyL);
+  rimL = new THREE.DirectionalLight(0xdbe6ff, 0.9);
+  rimL.position.set(280, 240, -380);
+  scene.add(rimL);
+  var fill = new THREE.DirectionalLight(0xffffff, 0.22);
+  fill.position.set(340, 60, 260);
+  scene.add(fill);
+
+  ground = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShadowMaterial({ opacity: 0.24 }));
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  turntable = new THREE.Group();
+  scene.add(turntable);
+  var cc = document.createElement('canvas'); cc.width = cc.height = 128;
+  var cx = cc.getContext('2d'), gr = cx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.55, 'rgba(0,0,0,0.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  cx.fillStyle = gr; cx.fillRect(0, 0, 128, 128);
+  contact = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cc), transparent: true, depthWrite: false, opacity: 0.34, toneMapped: false }));
+  contact.rotation.x = -Math.PI / 2;
+  contact.position.y = 0.2;
+  contact.renderOrder = -1;
+  turntable.add(contact);
+  return true;
+}
+
+function minY(obj) {
+  var m = Infinity, v = new THREE.Vector3();
+  obj.traverse(function (o) {
+    if (!o.isMesh) return;
+    var p = o.geometry.attributes.position;
+    for (var i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); if (v.y < m) m = v.y; }
+  });
+  return m;
+}
+
+function buildModel(id) {
+  var def = byId[id], M = caseMats();
+  M.glint = std('#f6f6f2', 0.3, { side: THREE.DoubleSide });
+  var built = BUILDERS[id](M);
+  var tg = built.tilted;
+  var board = makeBoard();
+  tg.add(board);
+  tg.rotation.x = -def.tilt * DEG;
+  var model = new THREE.Group();
+  model.add(tg);
+  if (built.base) model.add(built.base);
+  model.updateMatrixWorld(true);
+  var feet = [];
+  model.traverse(function (o) { if (o.isMesh && o.userData.foot) feet.push(o); });
+  var gy = -Infinity;
+  feet.forEach(function (f) { gy = Math.max(gy, minY(f)); });
+  if (!feet.length) gy = minY(model);
+  var box = new THREE.Box3().setFromObject(model);
+  var holder = new THREE.Group();
+  holder.add(model);
+  model.position.set(-(box.min.x + box.max.x) / 2, -gy, -(box.min.z + box.max.z) / 2);
+  holder.updateMatrixWorld(true);
+  var b = new THREE.Box3().setFromObject(holder);
+  b.min.y = Math.max(0, b.min.y);
+  var size = b.getSize(new THREE.Vector3());
+  return { def: def, M: M, holder: holder, size: size, center: b.getCenter(new THREE.Vector3()), radius: size.length() / 2 };
+}
+function getModel(id) { if (!models[id]) { models[id] = buildModel(id); applyXray(models[id]); } return models[id]; }
+
+function frame(aspect, tight) {
+  var m = current; if (!m) return;
+  camera.aspect = aspect;
+  var vf = camera.fov * DEG, hf = 2 * Math.atan(Math.tan(vf / 2) * aspect);
+  var dist = m.radius / Math.sin(Math.min(vf, hf) / 2) * (tight || 1.0);
+  var ty = m.center.y * 0.92;
+  camera.position.set(0, ty + dist * Math.sin(state.pitch), dist * Math.cos(state.pitch));
+  camera.lookAt(0, ty, 0);
+  camera.near = Math.max(10, dist - m.radius * 2); camera.far = dist + m.radius * 4 + 800;
+  camera.updateProjectionMatrix();
+}
+function render() {
+  if (!renderer || !current || !screenReady) return;
+  turntable.rotation.y = state.yaw;
+  var w = stage.clientWidth || 800, h = stage.clientHeight || 600;
+  frame(w / h);
+  renderer.render(scene, camera);
+}
+var rafId = 0;
+function requestRender() {
+  if (!renderer || rafId) return;
+  rafId = requestAnimationFrame(function () { rafId = 0; render(); });
+}
+function resize() {
+  if (!renderer) return;
+  renderer.setSize(stage.clientWidth || 800, stage.clientHeight || 600, false);
+  render();
+}
+
+function show(id) {
+  if (!renderer) return;
+  var m = getModel(id);
+  if (current && current !== m) turntable.remove(current.holder);
+  turntable.add(m.holder);
+  current = m;
+  contact.scale.set(m.size.x * 1.05, m.size.z * 1.3, 1);
+}
+function applyColours() {
+  if (!current) return;
+  paintMats(current.M, ALLC[state.body].hex, ALLC[state.accent].hex);
+  requestRender();
+}
+function applyXray(m) {
+  var on = state.xray;
+  Object.keys(m.M).forEach(function (k) {
+    var mat = m.M[k];
+    mat.transparent = on; mat.opacity = on ? 0.2 : 1; mat.depthWrite = !on; mat.needsUpdate = true;
+  });
+}
+function setXray(on) {
+  state.xray = on;
+  Object.keys(models).forEach(function (k) { applyXray(models[k]); });
+  var B = boardMats();
+  B.key.color.copy(lin(on ? '#ff2d7a' : '#e2a81f'));
+  B.key.emissive.copy(lin('#ff2d7a')).multiplyScalar(on ? 0.9 : 0);
+  $('see-inside').setAttribute('aria-pressed', on ? 'true' : 'false');
+  requestRender();
+}
+function readTheme() {
+  if (!renderer) return;
+  var cs = getComputedStyle(document.documentElement);
+  var n = function (k, d) { var v = parseFloat(cs.getPropertyValue(k)); return isNaN(v) ? d : v; };
+  ground.material.opacity = n('--shadow-a', 0.24);
+  contact.material.opacity = n('--contact-a', 0.34);
+  rimL.intensity = n('--rim', 0.9);
+  requestRender();
+}
+
+/* gentle sway until the first interaction */
+var autoOn = false, autoT0 = 0, onScreen = true;
+function startAuto() {
+  if (reduced || autoOn || !renderer) return;
+  autoOn = true; autoT0 = performance.now();
+  requestAnimationFrame(tick);
+}
+function tick(now) {
+  if (!autoOn) return;
+  if (onScreen && !document.hidden) {
+    state.yaw = YAW0 + 0.4 * Math.sin((now - autoT0) / 1000 * 0.55);
+    render();
+  }
+  requestAnimationFrame(tick);
+}
+function stopAuto() { autoOn = false; }
+
+function makeThumbs() {
+  var tw = 400, th = 300, keep = state.id;
+  renderer.setSize(tw, th, false);
+  CONCEPTS.forEach(function (c) {
+    state.body = c.body; state.accent = c.accent; state.yaw = YAW0; state.pitch = PITCH0;
+    show(c.id);
+    paintMats(current.M, ALLC[c.body].hex, ALLC[c.accent].hex);
+    turntable.rotation.y = state.yaw;
+    frame(tw / th, 0.8);
+    renderer.render(scene, camera);
+    var url = renderer.domElement.toDataURL('image/png');
+    var slot = $('thumb-' + c.id);
+    var img = document.createElement('img');
+    img.className = 'thumb'; img.alt = ''; img.width = tw; img.height = th; img.src = url;
+    slot.replaceWith(img);
+    img.id = 'thumb-' + c.id;
+  });
+  state.id = keep;
+  renderer.setSize(stage.clientWidth || 800, stage.clientHeight || 600, false);
+}
+
+/* ---------- page UI ---------- */
+var FLAG = '<span class="flag"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.2 11.2 10.6H.8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 4.6v2.7M6 8.8v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Ask staff</span>';
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+function buildPicker() {
+  var wrap = $('picker');
+  CONCEPTS.forEach(function (c) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pick'; b.id = 'pick-' + c.id;
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="thumb" id="thumb-' + c.id + '"></span><span class="pname">' + esc(c.name) + '</span><span class="ptag">' + esc(c.tagline) + '</span><span class="pweight num">\u2248 ' + c.grams + ' g</span>';
+    b.addEventListener('click', function () { select(c.id, true); });
+    wrap.appendChild(b);
+  });
+}
+function buildSwatches() {
+  [['body', 'Body'], ['accent', 'Accent']].forEach(function (row) {
+    [['lib', LIB, 'library filament'], ['paint', PAINT, 'paint it']].forEach(function (grp) {
+      var box = $('sw-' + row[0] + '-' + grp[0]);
+      grp[1].forEach(function (c) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sw ' + grp[0];
+        b.id = row[0] + '-' + c.id;
+        b.style.background = c.hex;
+        b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-label', row[1] + ' colour: ' + c.name + (grp[0] === 'lib' ? ', library filament' : ', paint it'));
+        b.title = c.name;
+        b.addEventListener('click', function () {
+          state[row[0]] = c.id;
+          syncSwatches();
+          applyColours();
+        });
+        box.appendChild(b);
+      });
+    });
+  });
+}
+function syncSwatches() {
+  ['body', 'accent'].forEach(function (r) {
+    LIB.concat(PAINT).forEach(function (c) {
+      var el = $(r + '-' + c.id);
+      if (el) el.setAttribute('aria-pressed', state[r] === c.id ? 'true' : 'false');
+    });
+  });
+}
+function renderInfo(c) {
+  $('info-name').textContent = c.name;
+  $('info-pitch').textContent = c.pitch;
+  var rows = [
+    ['Flip the screen', esc(c.flip)],
+    ['Charging cable', esc(c.cable)],
+    ['Battery', esc(BATTERY)],
+    ['Size', '<span class="num">' + esc(c.sizeRow) + '</span>'],
+    ['Printed parts', esc(c.parts)],
+    ['Supports', 'None'],
+    ['Weight (rough)', esc(c.weight)],
+    ['Print time (rough)', esc(c.time) + ' hours' + (c.ask ? ' ' + FLAG : '')],
+    ['Fits the printer', esc(c.fits)],
+    ['Watch out for', esc(c.watch)]
+  ];
+  $('info-facts').innerHTML = rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
+  $('stage-name').textContent = c.name;
+  $('stage-size').textContent = c.size;
+  $('accent-parts').textContent = '(' + c.accentParts + ')';
+}
+function select(id, fromUser) {
+  if (!byId[id]) return;
+  var c = byId[id];
+  var changed = state.id !== id;
+  state.id = id;
+  if (changed) {
+    state.body = c.body; state.accent = c.accent;
+    if (!autoOn) { state.yaw = state.xray ? -140 * DEG : YAW0; state.pitch = state.xray ? 26 * DEG : PITCH0; }
+  }
+  CONCEPTS.forEach(function (k) { $('pick-' + k.id).setAttribute('aria-pressed', k.id === id ? 'true' : 'false'); });
+  renderInfo(c);
+  syncSwatches();
+  if (renderer) { show(id); paintMats(current.M, ALLC[state.body].hex, ALLC[state.accent].hex); requestRender(); }
+  if (fromUser && location.hash !== '#' + id) location.hash = id;
+}
+function hashId() { var h = (location.hash || '').replace(/^#/, ''); return byId[h] ? h : null; }
+
+/* ---------- wire up ---------- */
+buildPicker();
+buildSwatches();
+var gl = false;
+try { gl = initGL(); } catch (e) { gl = false; renderer = null; }
+if (!gl) {
+  $('stage-msg').hidden = false;
+  $('stage-hint').textContent = 'The 3D preview needs WebGL. Everything else on the page still works.';
+  $('reset-view').hidden = true;
+  $('see-inside').hidden = true;
+  stage.style.cursor = 'default';
+}
+select(hashId() || 'truffle', false);
+if (gl) {
+  // first render and the thumbnails wait until the Balance face is decoded
+  loadScreen(function () {
+    screenReady = true;
+    var id = state.id;
+    state.id = null;
+    try { makeThumbs(); } catch (e) { /* thumbnails are a nicety */ }
+    select(id, false);
+    readTheme();
+    resize();
+    startAuto();
+  });
+  if (window.ResizeObserver) new ResizeObserver(function () { resize(); }).observe(stage);
+  else window.addEventListener('resize', resize);
+  if (window.IntersectionObserver) new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; }).observe(stage);
+  var mq = window.matchMedia('(prefers-color-scheme: dark)');
+  if (mq.addEventListener) mq.addEventListener('change', readTheme); else if (mq.addListener) mq.addListener(readTheme);
+  new MutationObserver(readTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+
+  var drag = null;
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, yaw: state.yaw, pitch: state.pitch, id: e.pointerId };
+    try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    stage.classList.add('dragging');
+    stopAuto();
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    state.yaw = drag.yaw + (e.clientX - drag.x) * 0.0105;
+    state.pitch = Math.max(2 * DEG, Math.min(48 * DEG, drag.pitch + (e.clientY - drag.y) * 0.006));
+    requestRender();
+  });
+  var endDrag = function () { drag = null; stage.classList.remove('dragging'); };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('keydown', function (e) {
+    var k = e.key, step = 10 * DEG;
+    if (k === 'ArrowLeft') state.yaw -= step;
+    else if (k === 'ArrowRight') state.yaw += step;
+    else if (k === 'ArrowUp') state.pitch = Math.min(48 * DEG, state.pitch + 4 * DEG);
+    else if (k === 'ArrowDown') state.pitch = Math.max(2 * DEG, state.pitch - 4 * DEG);
+    else return;
+    e.preventDefault();
+    stopAuto();
+    requestRender();
+  });
+  $('reset-view').addEventListener('click', function () { stopAuto(); state.yaw = YAW0; state.pitch = PITCH0; requestRender(); });
+  $('see-inside').addEventListener('click', function () {
+    stopAuto();
+    setXray(!state.xray);
+    // look from behind and above, so the battery, USB socket and KEY button show
+    if (state.xray) { state.yaw = -140 * DEG; state.pitch = 26 * DEG; }
+    else { state.yaw = YAW0; state.pitch = PITCH0; }
+    requestRender();
+  });
+}
+window.addEventListener('hashchange', function () { var id = hashId(); if (id && id !== state.id) select(id, false); });
+})();
+</script>
+
+</body></html>

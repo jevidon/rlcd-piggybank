@@ -49,6 +49,8 @@ The picture at the top is "Truffle", a 3D-printable pig-shaped case, rendered fr
 
 The print files and instructions are in [`case/`](case/README.md): STLs for every part, print settings, a 16-minute test ring to print first, and how to put it together. The design itself is editable there too.
 
+Truffle was picked from five early concepts: Truffle, Vault (a toy safe), Mint (a giant coin), Pennybot (a robot) and Ledger (a desk wedge). The [case concepts page](https://jevidon.github.io/rlcd-piggybank/case-concepts.html) shows each one in 3D, to turn round and try in the library's filament colours, with the measured board drawn to scale. Its print estimates are from before the final design, which is why Truffle shows a 5-hour print there. The page is a single file, [`docs/case-concepts.html`](docs/case-concepts.html), that also works opened straight from a download.
+
 ## How it works
 
 1. On the Wallet tab you add wallets one at a time, up to six. Paste whatever you have into one box; the device works out what it is and says so: a watch-only descriptor or bare xpub/ypub/zpub ("Bitcoin wallet, native SegWit"), a single Bitcoin address ("Single Bitcoin address"), or a Liquid `ct(...)` descriptor ("Liquid wallet"). If it is none of these, or has a typo, it says what is wrong.
